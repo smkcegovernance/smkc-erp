@@ -61,7 +61,9 @@ export function clearPermissions(): void {
 function getDefaultRights(): Record<string, string[]> {
   const gadGroups = DEPT_MENUS['general-administration'] ?? []
   const gadItems  = gadGroups.flatMap((g) => g.items.map((i) => i.key))
-  return gadItems.length > 0 ? { 'general-administration': gadItems } : {}
+  const rights: Record<string, string[]> = {}
+  if (gadItems.length > 0) rights['general-administration'] = gadItems
+  return rights
 }
 
 // ── Fetch from backend ────────────────────────────────────────────────────────
@@ -130,10 +132,20 @@ export function hasMenuAccess(
   if (
     deptKey === 'accounts' &&
     (
+      menuItemKey === 'primary-budget-entry' ||
+      menuItemKey === 'final-budget-entry' ||
+      menuItemKey === 'final-budget-revision' ||
+      menuItemKey === 'budget-book-list' ||
+      menuItemKey === 'budget-cap' ||
       menuItemKey === 'budget-liability-report' ||
       menuItemKey === 'fund-wise-budget-liability-report' ||
       menuItemKey === 'ward-wise-expenditure-report' ||
-      menuItemKey === 'bill-payment-report'
+      menuItemKey === 'department-expenditure-dashboard' ||
+      menuItemKey === 'bill-payment-report' ||
+      menuItemKey === 'bmt-dashboard' ||
+      menuItemKey === 'bmt-legacy-mapping' ||
+      menuItemKey === 'bmt-direct-bills' ||
+      menuItemKey === 'bmt-history'
     ) &&
     Array.isArray(allowed) &&
     allowed.length > 0

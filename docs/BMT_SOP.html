@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BMT SOP - Accounts Approval Draft</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2937; line-height: 1.45; font-size: 12px; }
+    h1 { font-size: 22px; margin: 0 0 8px; color: #7f1d1d; }
+    h2 { font-size: 15px; margin: 18px 0 6px; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+    h3 { font-size: 13px; margin: 12px 0 4px; color: #111827; }
+    p { margin: 6px 0; }
+    ul, ol { margin: 6px 0 8px 18px; }
+    .meta { background: #f9fafb; border: 1px solid #e5e7eb; padding: 8px 10px; border-radius: 6px; }
+    .muted { color: #6b7280; }
+    .rule { margin: 10px 0; border-left: 3px solid #991b1b; padding-left: 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .box { border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px; }
+    .flow { white-space: pre-line; background: #f9fafb; border: 1px solid #e5e7eb; padding: 10px; border-radius: 6px; }
+    .footer { margin-top: 28px; font-size: 11px; color: #6b7280; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+  <h1>Bill Mapping and Tracking (BMT)</h1>
+  <p class="muted">Standard Operating Procedure (SOP) for Accounts Department Approval</p>
+
+  <div class="meta">
+    <p><strong>Version:</strong> 1.0</p>
+    <p><strong>Status:</strong> Draft for Departmental Approval</p>
+    <p><strong>Prepared For:</strong> Accounts Department, SMKC ERP</p>
+    <p><strong>Date:</strong> 01-09-2026</p>
+  </div>
+
+  <h2>1. Purpose</h2>
+  <p>This SOP defines how Accounts will map approved legacy bills with finalized budget-booked files and track direct offline bills in one platform, without changing the legacy bill entry module immediately.</p>
+
+  <h2>2. Scope</h2>
+  <h3>In Scope</h3>
+  <ol>
+    <li>Map legacy bills (with Account Bill Number) to finalized file commitments.</li>
+    <li>Support one file to multiple part bills.</li>
+    <li>Capture direct offline bills where no file/Nasti exists.</li>
+    <li>Show mapped amount, remaining balance, and exception status.</li>
+  </ol>
+  <h3>Out of Scope</h3>
+  <ol>
+    <li>Online bank payment posting and treasury integration.</li>
+    <li>Replacement of legacy bill processing module.</li>
+  </ol>
+
+  <h2>3. Module Summary</h2>
+  <div class="rule">
+    <p><strong>Module Name:</strong> Bill Mapping and Tracking (BMT)</p>
+    <p><strong>Principle:</strong> Finalized commitment is the mapping parent; bills are mapped children; direct bills are tracked separately.</p>
+  </div>
+
+  <h2>4. Core Business Rules</h2>
+  <ol>
+    <li>Mapping to Nasti is allowed only when <strong>Final Book Entry Number</strong> exists.</li>
+    <li>Primary-only budget entry is not mappable.</li>
+    <li>Cumulative valid mapped bills must be less than or equal to final approved amount.</li>
+    <li>Direct bill path is mandatory for salary, pension, MSEB, insurance, and other no-file bills.</li>
+    <li>Rejected/cancelled/reversed mappings release consumed balance.</li>
+    <li>Duplicate mapping of same bill is blocked.</li>
+  </ol>
+
+  <h2>5. Roles</h2>
+  <div class="grid">
+    <div class="box">
+      <h3>Accounts Maker</h3>
+      <ul>
+        <li>Load bill list by FY and budget head</li>
+        <li>Initiate mapping and direct bill entries</li>
+        <li>Submit for approval</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Accounts Checker</h3>
+      <ul>
+        <li>Approve/return/reject mappings</li>
+        <li>Approve direct bill records</li>
+        <li>Authorize reversals with reason</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>6. End-to-End Workflow</h2>
+  <div class="flow">
+Select Financial Year + Budget Head
+  ↓
+System loads legacy bills where Account Bill No exists
+  ↓
+User action on each bill: [Map] or [Direct Bill]
+  ↓
+If Map:
+  Enter Nasti No → Validate Final Book Entry
+  If valid, show file details + available balance
+  Confirm mapping only if cumulative mapped <= final amount
+  Save mapping and reduce available balance
+  ↓
+If Direct Bill:
+  Mark as direct (no Nasti required)
+  Save under direct bill bucket
+  ↓
+Checker approval
+  ↓
+Included in BMT reporting
+  </div>
+
+  <h2>7. Screen-Level SOP</h2>
+  <h3>7.1 Legacy Bill Mapping List</h3>
+  <p>Columns: Department Bill No, Account Bill No, Vendor/Party, Amount, Mapped Status, Action.</p>
+  <p>Actions: Map, Direct Bill, View History.</p>
+
+  <h3>7.2 Map Popup</h3>
+  <p>User enters Nasti No. System validates final booking and shows:</p>
+  <ul>
+    <li>File/Work Name</li>
+    <li>Final Book Entry No</li>
+    <li>Final Approved Amount</li>
+    <li>Already Mapped Amount</li>
+    <li>Available Balance</li>
+  </ul>
+
+  <h3>7.3 Direct Bill Entry</h3>
+  <p>For offline/non-file bills. Mandatory fields:</p>
+  <ul>
+    <li>Account Bill No, Bill Date, Department, Budget Head</li>
+    <li>Bill Type (Salary/Pension/MSEB/Insurance/Other)</li>
+    <li>Gross Amount, Deduction rows, Net Amount</li>
+  </ul>
+
+  <h2>8. Validation Matrix</h2>
+  <ol>
+    <li>Map blocked if FinalBookEntryNo missing.</li>
+    <li>Map blocked if commitment is cancelled/inactive.</li>
+    <li>Map blocked on over-allocation.</li>
+    <li>Direct bill save blocked if mandatory fields missing.</li>
+    <li>Deduction total cannot exceed gross amount.</li>
+    <li>Duplicate Account Bill No blocked by FY+Department policy.</li>
+  </ol>
+
+  <div class="page-break"></div>
+
+  <h2>9. Exception Handling</h2>
+  <ol>
+    <li><strong>Nasti not found:</strong> Block and show validation message.</li>
+    <li><strong>Final booking missing:</strong> Block and route to budget-book completion.</li>
+    <li><strong>Over-allocation:</strong> Block and display available balance.</li>
+    <li><strong>Wrong mapping:</strong> Use reversal/unmap with reason and approval.</li>
+  </ol>
+
+  <h2>10. Reporting Outputs</h2>
+  <ol>
+    <li>Budget Head-wise Mapping Summary</li>
+    <li>File-wise Final Amount vs Mapped vs Balance</li>
+    <li>Direct Bill Summary by Type and Department</li>
+    <li>Unmapped Legacy Bill Register</li>
+    <li>Reversal and Exception Register</li>
+  </ol>
+
+  <h2>11. Daily Operating Cycle</h2>
+  <ol>
+    <li>Maker loads bills and performs mapping/direct tagging.</li>
+    <li>Checker validates and approves submitted records.</li>
+    <li>Exceptions reviewed and corrected with audit trail.</li>
+    <li>Daily summary exported for Accounts monitoring.</li>
+  </ol>
+
+  <h2>12. Governance and Audit</h2>
+  <ol>
+    <li>All map/unmap/approve/reject/reverse actions are logged.</li>
+    <li>Maker-checker segregation is mandatory.</li>
+    <li>Override requires reason and approver identity.</li>
+    <li>Historical reconciliation decisions are versioned and auditable.</li>
+  </ol>
+
+  <h2>13. Approval Sign-Off</h2>
+  <p>Prepared By: ____________________________</p>
+  <p>Reviewed By (Accounts): ____________________________</p>
+  <p>Approved By: ____________________________</p>
+  <p>Approval Date: ____________________________</p>
+
+  <div class="footer">
+    SMKC ERP | Bill Mapping and Tracking (BMT) | SOP v1.0 Draft
+  </div>
+</body>
+</html>

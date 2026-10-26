@@ -415,30 +415,30 @@ const DEPT_STATS: Partial<Record<string, Record<DashboardViewKey, StatItem[]>>> 
     ],
   },
 
-  pms: {
+'central-establishment-cell': {
     commissioner: [
-      { value: '1,842',    label: 'Total Employees',               icon: 'bi-people-fill',          color: '#1565C0', trend: 'neutral'                     },
-      { value: '₹3.24 Cr', label: 'Current Month Salary',          icon: 'bi-currency-rupee',       color: '#2E7D32', trend: 'up',   trendValue: '+₹0.12Cr' },
-      { value: '8',        label: 'Recently Retired (This Month)',  icon: 'bi-person-dash-fill',     color: '#5D4037', trend: 'neutral'                     },
-      { value: '14',       label: 'Upcoming Retirements (90 days)',icon: 'bi-hourglass-split',      color: '#F57F17', trend: 'neutral'                     },
+      { value: '1,842', label: 'Total Employees', icon: 'bi-people-fill', color: '#1565C0', trend: 'neutral' },
+      { value: '45', label: 'Departments Covered', icon: 'bi-building-fill', color: '#4A148C', trend: 'up', trendValue: '+3' },
+      { value: '148', label: 'Official Designations', icon: 'bi-diagram-3-fill', color: '#0077B6', trend: 'neutral' },
+      { value: '₹3.24 Cr', label: 'Current Month Salary', icon: 'bi-currency-rupee', color: '#2E7D32', trend: 'up', trendValue: '+₹0.12Cr' },
     ],
     hod: [
-      { value: '1,842',    label: 'Total Employees',               icon: 'bi-people-fill',          color: '#1565C0', trend: 'neutral'                     },
-      { value: '₹3.24 Cr', label: 'Current Month Salary',          icon: 'bi-currency-rupee',       color: '#2E7D32', trend: 'up',   trendValue: '+₹0.12Cr' },
-      { value: '8',        label: 'Recently Retired (This Month)',  icon: 'bi-person-dash-fill',     color: '#5D4037', trend: 'neutral'                     },
-      { value: '14',       label: 'Upcoming Retirements (90 days)',icon: 'bi-hourglass-split',      color: '#F57F17', trend: 'neutral'                     },
+      { value: '1,842', label: 'Total Employees', icon: 'bi-people-fill', color: '#1565C0', trend: 'neutral' },
+      { value: '12', label: 'Vacancies to Fill', icon: 'bi-person-exclamation', color: '#F57F17', trend: 'down', trendValue: '-4' },
+      { value: '14', label: 'Upcoming Retirements', icon: 'bi-hourglass-split', color: '#E65100', trend: 'neutral' },
+      { value: '₹3.24 Cr', label: 'Current Month Salary', icon: 'bi-currency-rupee', color: '#2E7D32', trend: 'up', trendValue: '+₹0.12Cr' },
     ],
     accounts: [
-      { value: '₹3.24 Cr', label: 'Current Month Salary',          icon: 'bi-currency-rupee',       color: '#2E7D32', trend: 'up',   trendValue: '+₹0.12Cr' },
-      { value: '₹18.9 L',  label: 'Deductions This Month',         icon: 'bi-dash-circle-fill',     color: '#E65100', trend: 'neutral'                     },
-      { value: '₹4.2 L',   label: 'Arrears Paid This Month',       icon: 'bi-clock-history',        color: '#F57F17', trend: 'neutral'                     },
-      { value: '23',        label: 'Salary Advances Outstanding',   icon: 'bi-wallet2',              color: '#4A148C', trend: 'down', trendValue: '-3'       },
+      { value: '₹3.24 Cr', label: 'Current Month Salary', icon: 'bi-currency-rupee', color: '#2E7D32', trend: 'up', trendValue: '+₹0.12Cr' },
+      { value: '₹18.9 L', label: 'Deductions This Month', icon: 'bi-dash-circle-fill', color: '#E65100', trend: 'neutral' },
+      { value: '₹4.2 L', label: 'Arrears Paid This Month', icon: 'bi-clock-history', color: '#F57F17', trend: 'neutral' },
+      { value: '23', label: 'Salary Advances Outstanding', icon: 'bi-wallet2', color: '#4A148C', trend: 'down', trendValue: '-3' },
     ],
     operations: [
-      { value: '1,842',    label: 'Total Employees',               icon: 'bi-people-fill',          color: '#1565C0', trend: 'neutral'                     },
-      { value: '8',        label: 'Recently Retired (This Month)',  icon: 'bi-person-dash-fill',     color: '#5D4037', trend: 'neutral'                     },
-      { value: '14',       label: 'Upcoming Retirements (90 days)',icon: 'bi-hourglass-split',      color: '#F57F17', trend: 'neutral'                     },
-      { value: '₹3.24 Cr', label: 'Current Month Salary',          icon: 'bi-currency-rupee',       color: '#2E7D32', trend: 'up',   trendValue: '+₹0.12Cr' },
+      { value: '1,842', label: 'Total Employees', icon: 'bi-people-fill', color: '#1565C0', trend: 'neutral' },
+      { value: '8', label: 'Recently Retired', icon: 'bi-person-dash-fill', color: '#5D4037', trend: 'neutral' },
+      { value: '14', label: 'Upcoming Retirements (90 days)', icon: 'bi-hourglass-split', color: '#F57F17', trend: 'neutral' },
+      { value: '₹3.24 Cr', label: 'Current Month Salary', icon: 'bi-currency-rupee', color: '#2E7D32', trend: 'up', trendValue: '+₹0.12Cr' },
     ],
   },
 
@@ -485,8 +485,9 @@ export default function DashboardPage({ departmentKey }: DashboardPageProps) {
   const role = (user?.role ?? 'unknown') as UserRole
   const { T, tStat } = useLanguage()
 
-  const dept = DEPARTMENTS.find((d) => d.key === departmentKey)
-  const deptT = T.depts[departmentKey]
+  const resolvedDepartmentKey = departmentKey === 'pms' ? 'central-establishment-cell' : departmentKey
+  const dept = DEPARTMENTS.find((d) => d.key === resolvedDepartmentKey)
+  const deptT = T.depts[resolvedDepartmentKey]
 
   // ── Build translated view defs ────────────────────────────────────────────
   const VIEW_DEFS_T = [
@@ -556,14 +557,14 @@ export default function DashboardPage({ departmentKey }: DashboardPageProps) {
     )
   }
 
-  const stats   = getStats(departmentKey, activeView)
+  const stats   = getStats(resolvedDepartmentKey, activeView)
   const columns = VIEW_TABLE_COLUMNS_T[activeView]
   const activeViewDef = VIEW_DEFS_T.find((v) => v.key === activeView)
 
   return (
     <div className="dept-layout">
       <DeptSidebar
-        deptKey={departmentKey}
+        deptKey={resolvedDepartmentKey}
         isOpen={sidebarOpen}
         onToggle={() => setSidebarOpen((v) => !v)}
       />

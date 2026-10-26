@@ -7,7 +7,6 @@ const documentLabels: Record<string, string> = {
   aadhaarDoc: 'आधार कार्ड प्रत',
   rationCardDoc: 'रेशन कार्ड प्रत',
   bankDoc: 'बँक पासबुक / खाते तपशील',
-  incomeCertificateDoc: 'उत्पन्न दाखला',
   photoDoc: 'फोटो प्रत',
   applicantSignature: 'अर्जदार सही',
   surveyorSignature: 'सर्वेक्षक सही',

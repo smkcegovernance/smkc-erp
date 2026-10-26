@@ -222,6 +222,7 @@ const en: Translations = {
     'accounts':              { label: 'Accounts',                 description: 'Municipal finance, budgets & expenditure' },
     'property-tax':          { label: 'Property Tax',             description: 'Property assessment, demand & collection' },
     'general-administration':{ label: 'General Administration',   description: 'Administrative services & civic governance' },
+    'central-establishment-cell': { label: 'Central Establishment Cell', description: 'Employee management, postings, hierarchy & establishment control' },
     'marriage':              { label: 'Marriage',                 description: 'Marriage registrations & certificates' },
     'women-child-welfare':   { label: 'Women & Child Welfare',    description: 'Welfare schemes for women & children' },
     'estate':                { label: 'Estate',                   description: 'Municipal properties, rentals & leases' },
@@ -234,6 +235,15 @@ const en: Translations = {
   },
 
   menuItems: {
+    'central-establishment-cell': {
+      'employee-directory': 'Employee Directory',
+      'officer-hierarchy': 'Officer Hierarchy',
+      'department-strength': 'Department Strength',
+      'designations': 'Designations / Cadre',
+      'postings': 'Postings / Additional Charges',
+      'order-register': 'Order Register',
+      'payroll-processing': 'Payroll Processing (PMS)',
+    },
     'water-tax': {
       'meter-reading':        'Meter Reading Entry',
       'bill-generation':      'Bill Generation',
@@ -266,6 +276,7 @@ const en: Translations = {
       'cheque-issuance':      'Cheque Issuance',
       'primary-budget-entry': 'Primary Budget Entry',
       'final-budget-entry':   'Final Budget Entry',
+      'final-budget-revision': 'Final Budget Revision',
       'budget-book-list':     'Budget Book List',
       'budget-cap':           'Budget Cap Settings',
       'advance-request':      'Advance Request',
@@ -810,6 +821,7 @@ const mr: Translations = {
     'accounts':              { label: 'लेखा',                  description: 'महानगरपालिका वित्त, अर्थसंकल्प आणि खर्च' },
     'property-tax':          { label: 'मालमत्ता कर',           description: 'मालमत्ता मूल्यांकन, मागणी आणि वसुली' },
     'general-administration':{ label: 'सामान्य प्रशासन',       description: 'प्रशासकीय सेवा आणि नागरी शासन' },
+    'central-establishment-cell': { label: 'मध्यवर्ती आस्थापना कक्ष', description: 'कर्मचारी व्यवस्थापन, पोस्टिंग, पदानुक्रम आणि आस्थापना नियंत्रण' },
     'marriage':              { label: 'विवाह',                 description: 'विवाह नोंदणी आणि प्रमाणपत्रे' },
     'women-child-welfare':   { label: 'महिला व बालकल्याण',     description: 'महिला आणि बालकांसाठी कल्याण योजना' },
     'estate':                { label: 'स्थावर संपत्ती',        description: 'महानगरपालिका मालमत्ता, भाडे आणि लीज' },
@@ -854,6 +866,7 @@ const mr: Translations = {
       'cheque-issuance':      'धनादेश जारी करणे',
       'primary-budget-entry': 'प्राथमिक अर्थसंकल्प नोंद',
       'final-budget-entry':   'अंतिम अर्थसंकल्प नोंद',
+      'final-budget-revision': 'अंतिम अर्थसंकल्प सुधार',
       'budget-book-list':     'अर्थसंकल्प नोंदवही यादी',
       'budget-cap':           'अर्थसंकल्प मर्यादा सेटिंग्ज',
       'advance-request':      'अग्रिम विनंती',
@@ -926,6 +939,15 @@ const mr: Translations = {
       'department':           'विभाग / पद',
       'leave-type':           'रजा प्रकार',
       'asset-category':       'मालमत्ता श्रेणी',
+    },
+    'central-establishment-cell': {
+      'employee-directory': 'कर्मचारी यादी',
+      'officer-hierarchy': 'अधिकारी पदानुक्रम',
+      'department-strength': 'विभाग कर्मचारी क्षमता',
+      'designations': 'पदनाम / कॅडर',
+      'postings': 'पोस्टिंग / अतिरिक्त कामे',
+      'order-register': 'ऑर्डर रजिस्टर',
+      'payroll-processing': 'वेतन प्रक्रिया (PMS)',
     },
     'marriage': {
       'registration-entry':    'नोंदणी नोंद',

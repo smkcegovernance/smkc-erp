@@ -87,7 +87,6 @@ function getPersistableFormData(formData: FormData): FormData {
     aadhaarDoc: null,
     rationCardDoc: null,
     bankDoc: null,
-    incomeCertificateDoc: null,
     photoDoc: null,
     applicantSignature: null,
     surveyorSignature: null,
@@ -390,7 +389,6 @@ export default function Home() {
       if (!formData.aadhaarDoc) newErrors.aadhaarDoc = 'कृपया आधारकार्ड अपलोड करा'
       if (!formData.rationCardDoc) newErrors.rationCardDoc = 'कृपया रेशनकार्ड अपलोड करा'
       if (!formData.bankDoc) newErrors.bankDoc = 'कृपया बँक खाते झेरॉक्स अपलोड करा'
-      if (!formData.incomeCertificateDoc) newErrors.incomeCertificateDoc = 'कृपया उत्पन्न दाखला / वार्षिक आय प्रमाणपत्र अपलोड करा'
       if (!formData.photoDoc) newErrors.photoDoc = 'कृपया फोटो अपलोड करा'
       if (!formData.applicantSignature && isBlank(formData.applicantSignaturePreview)) {
         newErrors.applicantSignature = 'कृपया अर्जदाराची सही अपलोड करा'
@@ -401,7 +399,7 @@ export default function Home() {
       if (!formData.termsAccepted) {
         newErrors.termsAccepted = 'कृपया अटी व शर्ती मान्य करा'
       }
-      ;['udidDoc', 'aadhaarDoc', 'rationCardDoc', 'bankDoc', 'incomeCertificateDoc', 'photoDoc', 'applicantSignature'].forEach((field) => {
+      ;['udidDoc', 'aadhaarDoc', 'rationCardDoc', 'bankDoc', 'photoDoc', 'applicantSignature'].forEach((field) => {
         if (errors[field]) {
           newErrors[field] = errors[field]
         }

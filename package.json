@@ -2,7 +2,8 @@
   "name": "smkc-erp",
   "private": true,
   "workspaces": [
-    "apps/*",
+    "apps/smkc-erp-shell",
+    "apps/deposit-manager",
     "packages/*",
     "SMKC_Disabilities_Registration/nextjs-app"
   ],

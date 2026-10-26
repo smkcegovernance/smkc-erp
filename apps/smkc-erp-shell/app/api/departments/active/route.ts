@@ -2,10 +2,25 @@ import { NextRequest, NextResponse } from 'next/server'
 import { apiServer } from '@smkc/api-client'
 import { DEPARTMENTS } from '@smkc/types'
 
+const normalizeRouteKey = (routeKey: string) => {
+  const key = (routeKey || '').trim().toLowerCase()
+  if (key === 'pms' || key === 'central-establishment' || key === 'municipal-central-establishment') {
+    return 'central-establishment-cell'
+  }
+  return key
+}
+
 export async function GET(_req: NextRequest) {
   try {
-    const data = await apiServer.get('/api/departments/active')
-    return NextResponse.json({ success: true, data }, { status: 200 })
+    const data = await apiServer.get('/api/departments/active') as Array<Record<string, unknown>>
+    const normalized = Array.isArray(data)
+      ? data.map((row) => ({
+          ...row,
+          routeKey: normalizeRouteKey(String(row.routeKey ?? '')),
+        }))
+      : data
+
+    return NextResponse.json({ success: true, data: normalized }, { status: 200 })
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)
 

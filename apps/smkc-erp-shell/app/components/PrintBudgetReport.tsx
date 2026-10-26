@@ -22,6 +22,10 @@ export interface PrintData {
   remainingAfter: number
   /** ISO date string of the entry (primary or final entry date) */
   entryDate: string
+  previousFinalAmount?: number
+  revisedFinalAmount?: number
+  revisionRemark?: string
+  revisionDate?: string
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -71,6 +75,10 @@ export default function PrintBudgetReport({ data, onClose }: Props) {
     `${data.deptName} / ${data.acSubhead} / ${data.bookEntryNo} / ${data.finYear}`
   const finalEntryNo =
     `${data.deptName} / ${data.acSubhead} / ${data.finalBookEntryNo} / ${data.finYear}`
+  const hasRevisionDetail = !!(
+    data.revisedFinalAmount !== undefined && data.revisedFinalAmount !== null && data.revisedFinalAmount > 0
+  ) || !!(data.revisionRemark && data.revisionRemark.trim())
+  const revisionDelta = (data.revisedFinalAmount ?? 0) - (data.previousFinalAmount ?? 0)
 
   // Rows that have the value stacked below the label (full width)
   const stackedRows: [string, string][] = [
@@ -324,7 +332,7 @@ export default function PrintBudgetReport({ data, onClose }: Props) {
             borderLeft: '4px solid #c0392b',
             borderRadius: 4,
             fontSize: '10.5pt',
-            marginBottom: '32px',
+            marginBottom: hasRevisionDetail ? '18px' : '32px',
           }}>
             <span style={{ fontWeight: 700, color: '#1a3a5c' }}>
               {isPrimary ? 'प्राथमिक' : 'अंतिम'}{' '}
@@ -334,6 +342,60 @@ export default function PrintBudgetReport({ data, onClose }: Props) {
               {isPrimary ? primaryEntryNo : finalEntryNo}
             </span>
           </div>
+
+          {hasRevisionDetail && (
+            <div style={{
+              border: '1px solid #efd7af',
+              borderRadius: 4,
+              background: '#fffaf1',
+              padding: '12px 14px',
+              marginBottom: '24px',
+              boxSizing: 'border-box',
+            }}>
+              <div style={{
+                fontSize: '10.5pt',
+                fontWeight: 800,
+                color: '#7a4b00',
+                marginBottom: '10px',
+                borderBottom: '1px solid #f1d9a8',
+                paddingBottom: '4px',
+              }}>
+                सुधारणा तपशील (अंतिम रक्कम बदललेली)
+              </div>
+
+              <div style={{ display: 'grid', gap: 8 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                  <span style={{ fontWeight: 700, color: '#5e7388' }}>जुनी अंतिम रक्कम</span>
+                  <span style={{ fontWeight: 700, color: '#18324a', fontVariantNumeric: 'tabular-nums' }}>
+                    ₹ {fmtAmt(data.previousFinalAmount ?? 0)}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                  <span style={{ fontWeight: 700, color: '#5e7388' }}>सुधारित अंतिम रक्कम</span>
+                  <span style={{ fontWeight: 700, color: '#c0392b', fontVariantNumeric: 'tabular-nums' }}>
+                    ₹ {fmtAmt(data.revisedFinalAmount ?? 0)}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                  <span style={{ fontWeight: 700, color: '#5e7388' }}>तफावत</span>
+                  <span style={{ fontWeight: 700, color: revisionDelta >= 0 ? '#117a5d' : '#c0392b', fontVariantNumeric: 'tabular-nums' }}>
+                    {revisionDelta >= 0 ? '+' : '-'}₹ {fmtAmt(Math.abs(revisionDelta))}
+                  </span>
+                </div>
+                <div style={{ paddingTop: '6px', borderTop: '1px dashed #efd7af' }}>
+                  <div style={{ fontWeight: 700, color: '#5e7388', marginBottom: 4 }}>सुधारणा कारण / remark</div>
+                  <div style={{ color: '#18324a', whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
+                    {data.revisionRemark || '—'}
+                  </div>
+                </div>
+                {data.revisionDate && (
+                  <div style={{ fontSize: '9.5pt', color: '#5e7388', textAlign: 'right' }}>
+                    सुधारणा दिनांक: {fmtDatetime(data.revisionDate)}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* ── Signature ── */}
           <div style={{ textAlign: 'right', fontSize: '10.5pt', marginTop: 8 }}>

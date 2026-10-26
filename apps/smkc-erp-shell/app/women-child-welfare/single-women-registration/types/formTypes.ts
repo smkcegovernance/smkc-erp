@@ -1,60 +1,119 @@
+export type YesNo = 'YES' | 'NO' | ''
+
+export interface ChildInfo {
+  childName: string
+  age: string
+  school: string
+  isDivyang: YesNo
+}
+
 export interface SWRFormData {
-  // Personal
+  registrationNumber: string
+  formDate: string
+  officePrabhag: string
+
   fullName: string
   dob: string
-  mobileNumber: string
+  age: string
   aadhaarNumber: string
+  mobileNumber: string
+  rationCardNumber: string
+  voterIdNumber: string
+  rationCardType: 'SHUBHRA' | 'PIVALE' | 'KESARI' | 'OTHER' | ''
+  rationCardTypeOther: string
+  education: string
+  livelihoodSource: string
+  monthlyIncome: string
+  email: string
 
-  // Location
-  district: string
-  village: string
-  ward: string
+  singleWomanType: 'WIDOW' | 'DESERTED' | 'DIVORCED' | 'UNMARRIED_35_PLUS' | 'OTHER' | ''
+  isDivyangSingleWoman: YesNo
+  singleWomanTypeOther: string
+  proofDocumentNumber: string
+  proofDocumentDate: string
 
-  // Category
-  womenCategory: string   // RURAL | URBAN | DOMESTIC | ADDITIONAL
-  ageGroup: string        // 18-29 | 30-44 | 45-54 | 55-64+
+  singleWomanProofName: string
+  fullAddress: string
+  cityAreaPrabhag: string
+  pinCode: string
+  residenceType: 'OWN' | 'RENTED' | 'RELATIVE_OTHER' | 'PLOT' | ''
+  landStatus: 'HAS_FARM' | 'LANDLESS' | ''
+  landAreaAcre: string
+  familyMemberCount: string
+  isBpl: YesNo
 
-  // Livelihood
-  occupation: string
-  annualIncome: string
+  totalChildren: string
+  boysCount: string
+  girlsCount: string
+  childrenBelow18Count: string
+  childrenInEducation: YesNo
+  getsBalSangopanScholarship: YesNo
+  children: ChildInfo[]
 
-  // Children
-  childrenBelow6: string
-  children6To14: string
-  otherInfo: string
+  educationQualification: string
+  currentOccupation: string
+  womanMonthlyIncome: string
+  familyAnnualIncome: string
+  isSelfHelpGroupMember: YesNo
 
-  // Schemes (Y/N per scheme)
-  E_SHRAM: 'Y' | 'N'
-  LIC_TERM: 'Y' | 'N'
-  KVIC: 'Y' | 'N'
-  MAVIM: 'Y' | 'N'
-  MSBLM: 'Y' | 'N'
-  SKILL_PROG: 'Y' | 'N'
-  PMMVY: 'Y' | 'N'
-  STREE: 'Y' | 'N'
-  LOAN_SCHEME: 'Y' | 'N'
-  MH_GRA_VIKAS: 'Y' | 'N'
-  ATMABHAR: 'Y' | 'N'
-  MGNREGA: 'Y' | 'N'
-  FOOD_GRAIN: 'Y' | 'N'
-  NPS: 'Y' | 'N'
-  BAL_KALYAN: 'Y' | 'N'
-  PMAY: 'Y' | 'N'
-  TANTAMUKTA: 'Y' | 'N'
-  GRAMODHYOG: 'Y' | 'N'
-  ARTH_MAHA: 'Y' | 'N'
-  BACHAT_GAT: 'Y' | 'N'
-  ASHA: 'Y' | 'N'
-  SHIMPIKAM: 'Y' | 'N'
-  LADAKI_BAHIN: 'Y' | 'N'
-  GRAMVIKAS: 'Y' | 'N'
-  DARIDRA: 'Y' | 'N'
-  SMKC_SCHEME: 'Y' | 'N'
-  WCWC_SCHEME: 'Y' | 'N'
-  FOOD_SEC: 'Y' | 'N'
+  skills: string[]
+  skillsOther: string
+  wantsSelfEmployment: YesNo
+  expectedBusinessType: string
 
-  // Terms
-  termsAccepted: boolean
+  isAvailingGovtScheme: YesNo
+  govtSchemeName: string
+  requiredSupport: string[]
+  requiredSupportOther: string
+
+  bankName: string
+  branchName: string
+  accountNumber: string
+  ifscCode: string
+  accountHolderName: string
+
+  docSingleWomanProof: boolean
+  docAadhaarCopy: boolean
+  docRationCopy: boolean
+  docVoterCopy: boolean
+  docBankPassbookOrCheque: boolean
+  docIncomeCertificate: boolean
+  docDisabilityCertificate: boolean
+  docOther: boolean
+  docOtherText: string
+
+  singleWomanProofFile: File | null
+  aadhaarCopyFile: File | null
+  rationCopyFile: File | null
+  voterCopyFile: File | null
+  bankPassbookFile: File | null
+  incomeCertificateFile: File | null
+  disabilityCertificateFile: File | null
+  otherDocumentFile: File | null
+
+  existingSingleWomanProofFileName?: string
+  existingAadhaarCopyFileName?: string
+  existingRationCopyFileName?: string
+  existingVoterCopyFileName?: string
+  existingBankPassbookFileName?: string
+  existingIncomeCertificateFileName?: string
+  existingDisabilityCertificateFileName?: string
+  existingOtherDocumentFileName?: string
+
+  majorNeedSupport: string
+
+  declarationAccepted: boolean
+  declarationPlace: string
+  declarationDate: string
+
+  applicantSignatureName: string
+  operatorSignatureName: string
+  verifyingOfficerSignatureName: string
+  verificationOutcome: 'ELIGIBLE' | 'INELIGIBLE' | 'MORE_DOCS_REQUIRED' | ''
+  verificationRemarks: string
+  verificationDate: string
+  verificationOfficerNameDesignation: string
+  officeSealNote: string
 }
 
 export interface ApiResponse {
@@ -65,176 +124,129 @@ export interface ApiResponse {
   errorCode?: string
 }
 
-export const OCCUPATION_OPTIONS = [
-  'शेती / शेतमजुरी',
-  'घरगुती व्यवसाय',
-  'हातमाग उद्योग',
-  'दुकान / व्यापार',
-  'सरकारी / निमशासकीय नोकरी',
-  'खाजगी नोकरी',
-  'बांधकाम मजुरी',
-  'घरकामगार',
-  'आशा / अंगनवाडी सेविका',
+export const SKILL_OPTIONS = [
+  'शिवणकाम',
+  'ब्युटी पार्लर',
+  'खाद्यपदार्थ निर्मिती',
+  'संगणक',
+  'हस्तकला',
+  'शेतीपूरक व्यवसाय',
   'इतर',
 ]
 
-export const SCHEMES_CONFIG = [
-  [
-    "E_SHRAM",
-    "E-Shram Card Yojana"
-  ],
-  [
-    "LIC_TERM",
-    "LIC टर्म एश्युरन्स पूर्ण आयुष्य योजना"
-  ],
-  [
-    "KVIC",
-    "Maharashtra State Khadi and Village Industries Board"
-  ],
-  [
-    "MAVIM",
-    "Mobile Ambika Vikas Mahamandal (MAViM)"
-  ],
-  [
-    "MSBLM",
-    "Mahila Bachat Gat (MSBLM)"
-  ],
-  [
-    "SKILL_PROG",
-    "महिलांसाठी विशेष उपजीविका प्रशिक्षण कार्यक्रम"
-  ],
-  [
-    "PMMVY",
-    "Pradhan Mantri Matru Yojana (PMMVY)"
-  ],
-  [
-    "STREE",
-    "Stree 1-5 India Yojana"
-  ],
-  [
-    "LOAN_SCHEME",
-    "कर्ज योजना"
-  ],
-  [
-    "MH_GRA_VIKAS",
-    "महाराष्ट्र राज्य ग्रामविकास"
-  ],
-  [
-    "ATMABHAR",
-    "आत्मभरण"
-  ],
-  [
-    "MGNREGA",
-    "MGNREGA महात्मा गांधी"
-  ],
-  [
-    "FOOD_GRAIN",
-    "अन्न / धान्य योजना"
-  ],
-  [
-    "NPS",
-    "राष्ट्रीय पेन्शन"
-  ],
-  [
-    "BAL_KALYAN",
-    "बाल कल्याण"
-  ],
-  [
-    "PMAY",
-    "Pradhan Mantri Awas Yojana (PMAY)"
-  ],
-  [
-    "TANTAMUKTA",
-    "महात्मा गांधी तंटमुक्त"
-  ],
-  [
-    "GRAMODHYOG",
-    "ग्रामोद्योग बोर्ड"
-  ],
-  [
-    "ARTH_MAHA",
-    "आर्थिक विकास महामंडळ"
-  ],
-  [
-    "BACHAT_GAT",
-    "महिला बचत गट योजना"
-  ],
-  [
-    "ASHA",
-    "आशा कार्यक्रम"
-  ],
-  [
-    "SHIMPIKAM",
-    "शिंपीकाम"
-  ],
-  [
-    "LADAKI_BAHIN",
-    "मुख्यमंत्री लाडकी बहिण योजना"
-  ],
-  [
-    "GRAMVIKAS",
-    "राज्य ग्रामविकास"
-  ],
-  [
-    "DARIDRA",
-    "दारिद्र्य निर्मूलन"
-  ],
-  [
-    "SMKC_SCHEME",
-    "सांगली मिरज कुपवाड महानगरपालिका योजना"
-  ],
-  [
-    "WCWC_SCHEME",
-    "बालविकास महिला व बालकल्याण विभाग"
-  ],
-  [
-    "FOOD_SEC",
-    "अन्न सुरक्षा योजना"
-  ]
+export const SUPPORT_OPTIONS = [
+  'आर्थिक सहाय्य',
+  'घरकुल',
+  'रोजगार / स्वयंरोजगार',
+  'कौशल्य प्रशिक्षण',
+  'शैक्षणिक सहाय्य',
+  'आरोग्य सुविधा',
+  'बचत गट / स्वयं-सहायता गट',
+  'इतर',
 ]
 
 export const initialFormData: SWRFormData = {
+  registrationNumber: '',
+  formDate: '',
+  officePrabhag: '',
+
   fullName: '',
   dob: '',
+  age: '',
+  rationCardNumber: '',
+  voterIdNumber: '',
+  rationCardType: '',
+  rationCardTypeOther: '',
+  education: '',
+  livelihoodSource: '',
+  monthlyIncome: '',
+  email: '',
+
+  singleWomanType: '',
+  isDivyangSingleWoman: '',
+  singleWomanTypeOther: '',
+  proofDocumentNumber: '',
+  proofDocumentDate: '',
+
+  singleWomanProofName: '',
+  fullAddress: '',
+  cityAreaPrabhag: '',
+  pinCode: '',
+  residenceType: '',
+  landStatus: '',
+  landAreaAcre: '',
+  familyMemberCount: '',
+  isBpl: '',
+
+  totalChildren: '',
+  boysCount: '',
+  girlsCount: '',
+  childrenBelow18Count: '',
+  childrenInEducation: '',
+  getsBalSangopanScholarship: '',
+  children: [
+    { childName: '', age: '', school: '', isDivyang: '' },
+    { childName: '', age: '', school: '', isDivyang: '' },
+    { childName: '', age: '', school: '', isDivyang: '' },
+    { childName: '', age: '', school: '', isDivyang: '' },
+  ],
+
+  educationQualification: '',
+  currentOccupation: '',
+  womanMonthlyIncome: '',
+  familyAnnualIncome: '',
+  isSelfHelpGroupMember: '',
+
+  skills: [],
+  skillsOther: '',
+  wantsSelfEmployment: '',
+  expectedBusinessType: '',
+
+  isAvailingGovtScheme: '',
+  govtSchemeName: '',
+  requiredSupport: [],
+  requiredSupportOther: '',
+
+  bankName: '',
+  branchName: '',
+  accountNumber: '',
+  ifscCode: '',
+  accountHolderName: '',
+
+  docSingleWomanProof: false,
+  docAadhaarCopy: false,
+  docRationCopy: false,
+  docVoterCopy: false,
+  docBankPassbookOrCheque: false,
+  docIncomeCertificate: false,
+  docDisabilityCertificate: false,
+  docOther: false,
+  docOtherText: '',
+
+  singleWomanProofFile: null,
+  aadhaarCopyFile: null,
+  rationCopyFile: null,
+  voterCopyFile: null,
+  bankPassbookFile: null,
+  incomeCertificateFile: null,
+  disabilityCertificateFile: null,
+  otherDocumentFile: null,
+
+  majorNeedSupport: '',
+
+  declarationAccepted: false,
+  declarationPlace: '',
+  declarationDate: '',
+
+  applicantSignatureName: '',
+  operatorSignatureName: '',
+  verifyingOfficerSignatureName: '',
+  verificationOutcome: '',
+  verificationRemarks: '',
+  verificationDate: '',
+  verificationOfficerNameDesignation: '',
+  officeSealNote: '',
+
   mobileNumber: '',
   aadhaarNumber: '',
-  district: 'Sangli',
-  village: '',
-  ward: '',
-  womenCategory: '',
-  ageGroup: '',
-  occupation: '',
-  annualIncome: '',
-  childrenBelow6: '0',
-  children6To14: '0',
-  otherInfo: '',
-  E_SHRAM: 'N',
-  LIC_TERM: 'N',
-  KVIC: 'N',
-  MAVIM: 'N',
-  MSBLM: 'N',
-  SKILL_PROG: 'N',
-  PMMVY: 'N',
-  STREE: 'N',
-  LOAN_SCHEME: 'N',
-  MH_GRA_VIKAS: 'N',
-  ATMABHAR: 'N',
-  MGNREGA: 'N',
-  FOOD_GRAIN: 'N',
-  NPS: 'N',
-  BAL_KALYAN: 'N',
-  PMAY: 'N',
-  TANTAMUKTA: 'N',
-  GRAMODHYOG: 'N',
-  ARTH_MAHA: 'N',
-  BACHAT_GAT: 'N',
-  ASHA: 'N',
-  SHIMPIKAM: 'N',
-  LADAKI_BAHIN: 'N',
-  GRAMVIKAS: 'N',
-  DARIDRA: 'N',
-  SMKC_SCHEME: 'N',
-  WCWC_SCHEME: 'N',
-  FOOD_SEC: 'N',
-  termsAccepted: false,
 }

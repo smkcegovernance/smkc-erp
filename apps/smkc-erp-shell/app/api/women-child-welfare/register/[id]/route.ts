@@ -13,5 +13,5 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
 
 export async function DELETE(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params
-  return proxyWcwcRequest('DELETE', buildWcwcPath(`/register/${encodeURIComponent(id)}`, req.nextUrl.search))
+  return proxyWcwcRequest('DELETE', buildWcwcPath(`/register/${encodeURIComponent(id)}`, req.nextUrl.search), req)
 }

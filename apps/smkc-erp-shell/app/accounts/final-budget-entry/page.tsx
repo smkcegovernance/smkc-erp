@@ -31,6 +31,10 @@ interface PrimaryEntry {
   workName: string
   nastiNo: number
   fileType: string
+  previousFinalAmount?: number
+  revisedFinalAmount?: number
+  revisionRemark?: string
+  revisionDate?: string
 }
 
 function fmtCurrency(n: number): string {
@@ -272,8 +276,8 @@ export default function FinalBudgetEntryPage() {
             const e = detailJson.data as PrimaryEntry
             // remainingBefore for final = remaining AFTER primary = BEFORE final entry
             const remainingBefore = e.remainingBudgetAmount
-            // remainingAfter for final = totalBudget - finalAmount (primary freed, final committed)
-            const remainingAfter = e.remainingBudgetAmount + e.proposedWorkAmount - finalNum
+            // For finalized entries, API returns remainingBeforeFinal in remainingBudgetAmount.
+            const remainingAfter = e.remainingBudgetAmount - finalNum
             setPrintData({
               type: 'final',
               bookEntryNo: e.bookEntryNo,
@@ -288,6 +292,10 @@ export default function FinalBudgetEntryPage() {
               proposedAmount: finalNum,
               remainingAfter,
               entryDate: e.finalEntryDate ?? e.entryDate,
+              previousFinalAmount: e.previousFinalAmount,
+              revisedFinalAmount: e.revisedFinalAmount,
+              revisionRemark: e.revisionRemark,
+              revisionDate: e.revisionDate,
             })
           }
         } catch { /* print not critical */ }

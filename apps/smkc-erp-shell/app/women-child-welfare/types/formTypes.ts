@@ -74,7 +74,6 @@ export interface FormData {
   aadhaarDoc: File | null
   rationCardDoc: File | null
   bankDoc: File | null
-  incomeCertificateDoc: File | null
   photoDoc: File | null
   applicantSignature: File | null
   applicantSignaturePreview: string
@@ -165,7 +164,6 @@ export const initialFormData: FormData = {
   aadhaarDoc: null,
   rationCardDoc: null,
   bankDoc: null,
-  incomeCertificateDoc: null,
   photoDoc: null,
   applicantSignature: null,
   applicantSignaturePreview: '',

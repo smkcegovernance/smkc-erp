@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
       request.headers.get('x-real-ip') ??
       null
 
-    const upstreamUrl = `${SMKC_API_BASE}/api/auth/login`
+    const upstreamUrl = `${SMKC_API_BASE}/api/erp-auth/login`
     console.log(`[ERP-AUTH/LOGIN] → POST ${upstreamUrl} (userId=${userId}, ip=${ipAddr ?? 'unknown'})`)
 
     const requestBody = JSON.stringify({ userId, password, ipAddr })
@@ -59,7 +59,16 @@ export async function POST(request: NextRequest) {
     if (!upstream.ok) {
       const text = await upstream.text().catch(() => '')
       console.error(`[ERP-AUTH/LOGIN] ✗ Backend returned HTTP ${upstream.status}: ${text.slice(0, 500)}`)
-      const data = text ? JSON.parse(text) : { success: false, message: 'Login failed' }
+
+      let data: unknown = { success: false, message: 'Login failed' }
+      if (text) {
+        try {
+          data = JSON.parse(text)
+        } catch {
+          data = { success: false, message: text.slice(0, 200) || 'Login failed' }
+        }
+      }
+
       return NextResponse.json(data, { status: upstream.status })
     }
 

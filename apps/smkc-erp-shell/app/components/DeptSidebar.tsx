@@ -9,7 +9,7 @@ import { useLanguage } from '../lib/i18n/LanguageContext'
 import { usePermissions, hasMenuAccess } from '../lib/permissions'
 import { useDepts } from '../lib/DeptContext'
 
-const GROUP_ORDER: Array<MenuGroup['key']> = ['transactions', 'departmental-samaj', 'departmental-workorders', 'applications', 'reports', 'masters']
+const GROUP_ORDER: Array<MenuGroup['key']> = ['transactions', 'bmt', 'departmental-samaj', 'departmental-workorders', 'applications', 'reports', 'masters']
 
 interface DeptSidebarProps {
   deptKey: string
@@ -22,12 +22,13 @@ export default function DeptSidebar({ deptKey, isOpen, onToggle }: DeptSidebarPr
   const { T, tMenu, lang } = useLanguage()
   const { permissions } = usePermissions()
   const { getDept } = useDepts()
-  const dept = DEPARTMENTS.find((d) => d.key === deptKey)
-  const dbDept = getDept(deptKey)
+  const resolvedDeptKey = deptKey === 'pms' ? 'central-establishment-cell' : deptKey
+  const dept = DEPARTMENTS.find((d) => d.key === resolvedDeptKey)
+  const dbDept = getDept(resolvedDeptKey)
   const deptLabel = lang === 'mr'
-    ? (dbDept?.nameMr || dbDept?.nameEn || T.depts[deptKey]?.label || dept?.label || deptKey)
-    : (dbDept?.nameEn || T.depts[deptKey]?.label || dept?.label || deptKey)
-  const groups = DEPT_MENUS[deptKey] ?? []
+    ? (dbDept?.nameMr || dbDept?.nameEn || T.depts[resolvedDeptKey]?.label || dept?.label || resolvedDeptKey)
+    : (dbDept?.nameEn || T.depts[resolvedDeptKey]?.label || dept?.label || resolvedDeptKey)
+  const groups = DEPT_MENUS[resolvedDeptKey] ?? []
 
   // Track which groups are expanded (all open by default)
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
@@ -60,6 +61,17 @@ export default function DeptSidebar({ deptKey, isOpen, onToggle }: DeptSidebarPr
 
   return (
     <>
+      {!isOpen && (
+        <button
+          type="button"
+          className="dept-sidebar-toggle-float"
+          onClick={onToggle}
+          aria-label={T.nav.openSidebar}
+        >
+          <i className="bi bi-list" aria-hidden="true" />
+        </button>
+      )}
+
       {/* Mobile backdrop */}
       {isOpen && (
         <div
@@ -94,8 +106,8 @@ export default function DeptSidebar({ deptKey, isOpen, onToggle }: DeptSidebarPr
         {/* ── Dashboard link ── */}
         <div className="dept-sidebar-top-link">
           <Link
-            href={`/${deptKey}/dashboard`}
-            className={`dept-sidebar-dashboard-link${pathname === `/${deptKey}/dashboard` ? ' active' : ''}`}
+            href={`/${resolvedDeptKey}/dashboard`}
+            className={`dept-sidebar-dashboard-link${pathname === `/${resolvedDeptKey}/dashboard` ? ' active' : ''}`}
           >
             <i className="bi bi-speedometer2" aria-hidden="true" />
             <span>{T.nav.dashboard}</span>
@@ -124,7 +136,7 @@ export default function DeptSidebar({ deptKey, isOpen, onToggle }: DeptSidebarPr
                 {isExpanded && (
                   <ul className="dept-sidebar-group-items" role="list">
                     {group.items.map((item) => {
-                      const href = item.href ?? `/${deptKey}/${item.key}`
+                      const href = item.href ?? `/${resolvedDeptKey}/${item.key}`
                       const isActive = !item.href && pathname === href
                       return (
                         <li key={item.key} role="listitem">
@@ -134,7 +146,7 @@ export default function DeptSidebar({ deptKey, isOpen, onToggle }: DeptSidebarPr
                             {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           >
                             <i className={`bi ${item.icon}`} aria-hidden="true" />
-                            <span>{tMenu(deptKey, item.key, item.label)}</span>
+                            <span>{tMenu(resolvedDeptKey, item.key, item.label)}</span>
                           </Link>
                         </li>
                       )

@@ -9,6 +9,8 @@ import {
   listRegistrations,
   updateRegistrationStatus,
   getRegistration,
+  deleteRegistration,
+  updateRegistration,
 } from '../services/api'
 import type { RegistrationSummary, ApiResponse } from '../types/formTypes'
 import { useLanguage } from '@/app/lib/i18n/LanguageContext'
@@ -52,11 +54,16 @@ const DOC_LABELS: Record<string, string> = {
   PHOTO_DOC:            'फोटो',
   AADHAAR_DOC:          'आधार कार्ड',
   RATION_CARD_DOC:      'रेशन कार्ड',
+  INCOME_CERTIFICATE_DOC:'रेशन कार्ड',
   UDID_DOC:             'UDID दस्तऐवज',
   BANK_DOC:             'बँक दस्तऐवज',
-  INCOME_CERTIFICATE_DOC: 'उत्पन्न दाखला',
   APPLICANT_SIGNATURE:  'अर्जदाराची सही',
   SURVEYOR_SIGNATURE:   'सर्वेक्षकाची सही',
+}
+
+function normalizeDocCode(code: string): string {
+  // Legacy rows may still carry INCOME_CERTIFICATE_DOC for ration-card uploads.
+  return code === 'INCOME_CERTIFICATE_DOC' ? 'RATION_CARD_DOC' : code
 }
 
 const MODE_META: Record<string, { label: string; bg: string }> = {
@@ -217,7 +224,282 @@ function RejectModal({ target, onCancel, onConfirm, submitting }: RejectModalPro
   )
 }
 
-// ─── Duplicate Modal ─────────────────────────────────────────────────────────
+// ─── Delete Modal ───────────────────────────────────────────────────────────
+
+interface DeleteModalProps {
+  target: RegistrationSummary
+  onCancel: () => void
+  onConfirm: (reason: string) => void
+  submitting: boolean
+}
+
+function DeleteModal({ target, onCancel, onConfirm, submitting }: DeleteModalProps) {
+  const [reason, setReason] = useState('')
+
+  return (
+    <div style={OVERLAY_STYLE} onClick={onCancel}>
+      <div style={{ ...MODAL_STYLE, maxWidth: 480 }} onClick={e => e.stopPropagation()}>
+        <div style={MODAL_HEADER_STYLE}>
+          <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#c63b31' }}>
+            <i className="bi bi-trash3-fill me-2" />नोंदणी हटवा
+          </h4>
+          <button type="button" style={CLOSE_BTN_STYLE} onClick={onCancel} disabled={submitting}
+            aria-label="बंद करा">
+            <i className="bi bi-x-lg" />
+          </button>
+        </div>
+
+        <div style={{ padding: '18px 22px 0' }}>
+          <p style={{ margin: '0 0 6px', fontSize: '0.88rem', color: '#5e7388' }}>
+            नोंदणी क्र.: <strong style={{ color: '#18324a' }}>{target.REGISTRATION_NO}</strong>
+            {' — '}{fullName(target)}
+          </p>
+          <p style={{ margin: '0 0 12px', fontSize: '0.82rem', color: '#7a2020', background: '#fff5f5', padding: '8px 12px', borderRadius: 8, border: '1px solid #fecaca' }}>
+            <i className="bi bi-exclamation-triangle-fill me-1" />हा अर्ज हटवल्यानंतर संबंधित सर्व माहिती आणि दस्तऐवज हटवले जातील आणि अर्जदार पुन्हा नव्याने अर्ज सादर करू शकतो.
+          </p>
+
+          <label style={{ display: 'block', marginBottom: 6, fontWeight: 600, fontSize: '0.9rem', color: '#18324a' }}>
+            हटवण्याचे कारण <span style={{ color: '#c63b31' }}>*</span>
+          </label>
+          <textarea
+            value={reason}
+            onChange={e => setReason(e.target.value)}
+            maxLength={500}
+            rows={4}
+            placeholder="कारण लिहा... (किमान 10 अक्षरे आवश्यक)"
+            disabled={submitting}
+            style={{
+              width: '100%', padding: '10px 12px', borderRadius: 10, resize: 'vertical',
+              border: '1.5px solid #d5e1ea', fontSize: '0.92rem', fontFamily: 'inherit',
+              color: '#18324a', outline: 'none',
+            }}
+          />
+          <p style={{ margin: '4px 0 0', fontSize: '0.75rem', color: '#5e7388', textAlign: 'right' }}>
+            {reason.length}/500
+          </p>
+        </div>
+
+        <div style={{ padding: '14px 22px 18px', display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+          <button type="button" className="btn btn-outline-secondary btn-sm" onClick={onCancel} disabled={submitting}>
+            रद्द करा
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            style={{ background: '#c63b31', color: '#fff', border: 'none', minWidth: 120 }}
+            disabled={submitting || reason.trim().length < 10}
+            onClick={() => onConfirm(reason.trim())}
+          >
+            {submitting
+              ? <><span className="spinner-border spinner-border-sm me-1" role="status" />थांबा...</>
+              : <><i className="bi bi-trash3 me-1" />हटवा</>}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Duplicate Approval Conflict Modal ───────────────────────────────────────
+
+interface DuplicateApproveModalProps {
+  current: RegistrationSummary
+  candidates: RegistrationSummary[]
+  onCancel: () => void
+  onConfirm: (
+    keepRegistrationNo: string,
+    editedMobile: string,
+    reason: string,
+    otherEditedMobiles: Record<string, string>
+  ) => void
+  submitting: boolean
+}
+
+function DuplicateApproveModal({ current, candidates, onCancel, onConfirm, submitting }: DuplicateApproveModalProps) {
+  const [selectedRegNo, setSelectedRegNo] = useState(current.REGISTRATION_NO)
+  const [editedMobile, setEditedMobile] = useState(current.MOBILE_NUMBER || '')
+  const [otherEditedMobiles, setOtherEditedMobiles] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      candidates
+        .filter(r => r.REGISTRATION_NO !== current.REGISTRATION_NO)
+        .map(r => [r.REGISTRATION_NO, r.MOBILE_NUMBER || ''])
+    )
+  )
+  const [reason, setReason] = useState('')
+
+  const keepTarget = candidates.find(r => r.REGISTRATION_NO === selectedRegNo) ?? current
+  const otherCandidates = candidates.filter(r => r.REGISTRATION_NO !== selectedRegNo)
+
+  useEffect(() => {
+    const target = candidates.find(r => r.REGISTRATION_NO === selectedRegNo) ?? current
+    setEditedMobile(target.MOBILE_NUMBER || '')
+  }, [selectedRegNo, candidates, current])
+
+  useEffect(() => {
+    setOtherEditedMobiles(
+      Object.fromEntries(
+        candidates
+          .filter(r => r.REGISTRATION_NO !== selectedRegNo)
+          .map(r => [r.REGISTRATION_NO, r.MOBILE_NUMBER || ''])
+      )
+    )
+  }, [candidates, selectedRegNo])
+
+  const editedMobileValid = editedMobile.replace(/\D/g, '').length >= 10
+  const allOtherMobilesValid = otherCandidates.every(
+    r => (otherEditedMobiles[r.REGISTRATION_NO] ?? '').replace(/\D/g, '').length === 10
+  )
+
+  return (
+    <div style={OVERLAY_STYLE} onClick={onCancel}>
+      <div style={{ ...MODAL_STYLE, maxWidth: 620 }} onClick={e => e.stopPropagation()}>
+        <div style={MODAL_HEADER_STYLE}>
+          <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#5b21b6' }}>
+            <i className="bi bi-people-fill me-2" />समन्वयित डुप्लिकेट रेकॉर्ड
+          </h4>
+          <button type="button" style={CLOSE_BTN_STYLE} onClick={onCancel} disabled={submitting}
+            aria-label="बंद करा">
+            <i className="bi bi-x-lg" />
+          </button>
+        </div>
+
+        <div style={{ padding: '18px 22px 0' }}>
+          <p style={{ margin: '0 0 12px', fontSize: '0.9rem', color: '#5e7388' }}>
+            या मोबाइल क्रमांकासोबत <strong>{candidates.length}</strong> अर्ज आहेत. कोणता अर्ज मंजूर करायचा आहे ते निवडा, निवडलेल्या अर्जाचा मोबाईल क्रमांक योग्य करा, आणि उर्वरित अर्जांचे मोबाईल क्रमांक सुधारित करा. हे कुटुंबातील वेगवेगळ्या व्यक्तींना समान मोबाइल नंबरचा त्रास टाळण्यासाठी आहे.
+          </p>
+
+          <div style={{ display: 'grid', gap: 10, marginBottom: 16 }}>
+            {candidates.map((r) => {
+              const isSelected = selectedRegNo === r.REGISTRATION_NO
+              return (
+                <button
+                  key={r.REGISTRATION_NO}
+                  type="button"
+                  onClick={() => setSelectedRegNo(r.REGISTRATION_NO)}
+                  style={{
+                    width: '100%', textAlign: 'left', borderRadius: 12, border: isSelected ? '2px solid #5b21b6' : '1px solid #dfe7ef',
+                    background: isSelected ? '#f5f3ff' : '#fff', padding: '12px 14px', cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <strong style={{ color: '#18324a' }}>{r.REGISTRATION_NO}</strong>
+                    <StatusBadge status={r.STATUS} />
+                  </div>
+                  <div style={{ marginTop: 6, fontSize: '0.82rem', color: '#5e7388' }}>
+                    {fullName(r)} • {r.MOBILE_NUMBER} • {formatDate(r.CREATED_AT)}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          <label style={{ display: 'block', marginBottom: 6, fontWeight: 600, fontSize: '0.9rem', color: '#18324a' }}>
+            निवडलेल्या अर्जाचा मोबाईल क्रमांक <span style={{ color: '#c63b31' }}>*</span>
+          </label>
+          <input
+            type="text"
+            value={editedMobile}
+            onChange={e => setEditedMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
+            placeholder="10-digit mobile number"
+            disabled={submitting}
+            style={{
+              width: '100%', padding: '10px 12px', borderRadius: 10,
+              border: '1.5px solid #d5e1ea', fontSize: '0.92rem', fontFamily: 'inherit',
+              color: '#18324a', outline: 'none',
+            }}
+          />
+          {!editedMobileValid && editedMobile.length > 0 && (
+            <div style={{ marginTop: 6, fontSize: '0.75rem', color: '#c63b31' }}>मोबाईल क्रमांक 10 अंकांचा असावा.</div>
+          )}
+
+          {otherCandidates.length > 0 && (
+            <div style={{ marginTop: 18, display: 'grid', gap: 10 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#18324a' }}>
+                इतर अर्जांचे मोबाईल क्रमांक सुधारित करा
+              </div>
+              {otherCandidates.map((r) => (
+                <div key={r.REGISTRATION_NO} style={{ border: '1px solid #dfe7ef', borderRadius: 10, padding: '10px 12px', background: '#f8fafc' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center', marginBottom: 8, flexWrap: 'wrap' }}>
+                    <strong style={{ color: '#18324a', fontSize: '0.9rem' }}>{r.REGISTRATION_NO}</strong>
+                    <span style={{ fontSize: '0.75rem', color: '#5e7388' }}>{fullName(r)}</span>
+                  </div>
+                  <input
+                    type="text"
+                    value={otherEditedMobiles[r.REGISTRATION_NO] ?? ''}
+                    onChange={e =>
+                      setOtherEditedMobiles(prev => ({
+                        ...prev,
+                        [r.REGISTRATION_NO]: e.target.value.replace(/\D/g, '').slice(0, 10),
+                      }))
+                    }
+                    placeholder="10-digit mobile number"
+                    disabled={submitting}
+                    style={{
+                      width: '100%', padding: '9px 10px', borderRadius: 8,
+                      border: '1.5px solid #d5e1ea', fontSize: '0.9rem', fontFamily: 'inherit',
+                      color: '#18324a', outline: 'none',
+                    }}
+                  />
+                  {((otherEditedMobiles[r.REGISTRATION_NO] ?? '').replace(/\D/g, '').length > 0 &&
+                    (otherEditedMobiles[r.REGISTRATION_NO] ?? '').replace(/\D/g, '').length !== 10) && (
+                    <div style={{ marginTop: 6, fontSize: '0.73rem', color: '#c63b31' }}>मोबाईल क्रमांक 10 अंकांचा असावा.</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          <label style={{ display: 'block', marginTop: 16, marginBottom: 6, fontWeight: 600, fontSize: '0.9rem', color: '#18324a' }}>
+            कारण <span style={{ color: '#c63b31' }}>*</span>
+          </label>
+          <textarea
+            value={reason}
+            onChange={e => setReason(e.target.value)}
+            maxLength={500}
+            rows={4}
+            placeholder="डुप्लिकेट अर्ज हटवण्याचे कारण लिहा... (किमान 10 अक्षरे आवश्यक)"
+            disabled={submitting}
+            style={{
+              width: '100%', padding: '10px 12px', borderRadius: 10, resize: 'vertical',
+              border: '1.5px solid #d5e1ea', fontSize: '0.92rem', fontFamily: 'inherit',
+              color: '#18324a', outline: 'none',
+            }}
+          />
+          <p style={{ margin: '4px 0 0', fontSize: '0.75rem', color: '#5e7388', textAlign: 'right' }}>
+            {reason.length}/500
+          </p>
+
+          <div style={{ marginTop: 12, padding: '10px 12px', background: '#fff7f4', border: '1px solid #fecac3', borderRadius: 10, color: '#7a2020', fontSize: '0.82rem' }}>
+            <i className="bi bi-exclamation-triangle-fill me-1" />निवडलेले अर्ज मंजूर केले जाईल आणि इतर डुप्लिकेट अर्जांचे मोबाईल क्रमांक सुधारित केले जातील; ते हटवले जाणार नाहीत.
+          </div>
+        </div>
+
+        <div style={{ padding: '14px 22px 18px', display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+          <button type="button" className="btn btn-outline-secondary btn-sm" onClick={onCancel} disabled={submitting}>
+            रद्द करा
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            style={{ background: '#5b21b6', color: '#fff', border: 'none', minWidth: 180 }}
+            disabled={
+              submitting ||
+              reason.trim().length < 10 ||
+              !keepTarget ||
+              !editedMobileValid ||
+              !allOtherMobilesValid
+            }
+            onClick={() => onConfirm(keepTarget.REGISTRATION_NO, editedMobile.trim(), reason.trim(), otherEditedMobiles)}
+          >
+            {submitting
+              ? <><span className="spinner-border spinner-border-sm me-1" role="status" />प्रक्रिया चालू...</>
+              : <><i className="bi bi-check-circle me-1" />निवडलेले मंजूर करा</>}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 interface DuplicateModalProps {
   target: RegistrationSummary
@@ -385,11 +667,10 @@ function DetailModal({ summary, detail, loading, onClose }: DetailModalProps) {
       'AADHAAR_DOC',
       'RATION_CARD_DOC',
       'BANK_DOC',
-      'INCOME_CERTIFICATE_DOC',
       'PHOTO_DOC',
       'APPLICANT_SIGNATURE',
     ]
-    const present = new Set(documents.map(d => String(d['DOCUMENT_CODE'] ?? '')))
+    const present = new Set(documents.map(d => normalizeDocCode(String(d['DOCUMENT_CODE'] ?? ''))))
     return required.filter(code => !present.has(code))
   }, [documents])
 
@@ -557,10 +838,11 @@ function DetailModal({ summary, detail, loading, onClose }: DetailModalProps) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(148px, 1fr))', gap: 12 }}>
                     {documents.map((doc, i) => {
                       const code = String(doc['DOCUMENT_CODE'] ?? '')
+                      const normalizedCode = normalizeDocCode(code)
                       const fileName = String(doc['FILE_NAME'] ?? '')
                       const mimeType = String(doc['MIME_TYPE'] ?? '')
                       const fileSize = doc['FILE_SIZE'] as number | null | undefined
-                      const label = DOC_LABELS[code] ?? code
+                      const label = DOC_LABELS[normalizedCode] ?? DOC_LABELS[code] ?? code
                       const isImage = mimeType.startsWith('image/')
                       const inlineUrl = docDownloadUrl(summary.REGISTRATION_NO, code, fileName, true)
                       const downloadUrl = docDownloadUrl(summary.REGISTRATION_NO, code, fileName, false)
@@ -748,6 +1030,11 @@ export default function RegistrationsPage() {
   // Approve confirm
   const [approveTarget, setApproveTarget] = useState<RegistrationSummary | null>(null)
 
+  // Duplicate approve resolution
+  const [approveConflictTarget, setApproveConflictTarget] = useState<RegistrationSummary[] | null>(null)
+  const [approveConflictKeepNo, setApproveConflictKeepNo] = useState<string | null>(null)
+  const [approveConflictSubmitting, setApproveConflictSubmitting] = useState(false)
+
   // Reject modal
   const [rejectTarget, setRejectTarget] = useState<RegistrationSummary | null>(null)
   const [rejectSubmitting, setRejectSubmitting] = useState(false)
@@ -755,6 +1042,10 @@ export default function RegistrationsPage() {
   // Duplicate modal
   const [duplicateTarget, setDuplicateTarget] = useState<RegistrationSummary | null>(null)
   const [duplicateSubmitting, setDuplicateSubmitting] = useState(false)
+
+  // Delete modal
+  const [deleteTarget, setDeleteTarget] = useState<RegistrationSummary | null>(null)
+  const [deleteSubmitting, setDeleteSubmitting] = useState(false)
 
   // Detail modal
   const [detailTarget, setDetailTarget] = useState<RegistrationSummary | null>(null)
@@ -912,7 +1203,108 @@ export default function RegistrationsPage() {
   }
 
   function handleApprove(r: RegistrationSummary) {
+    const duplicateMatches = registrations.filter(candidate => {
+      if (candidate.REGISTRATION_NO === r.REGISTRATION_NO) return false
+      if (!candidate.MOBILE_NUMBER || !r.MOBILE_NUMBER) return false
+      return candidate.MOBILE_NUMBER.trim() === r.MOBILE_NUMBER.trim() && candidate.STATUS !== 'CANCELLED'
+    })
+
+    if (duplicateMatches.length > 0) {
+      setApproveConflictTarget([r, ...duplicateMatches])
+      setApproveConflictKeepNo(r.REGISTRATION_NO)
+      return
+    }
+
     setApproveTarget(r)
+  }
+
+  async function handleApproveConflictConfirm(
+    keepRegistrationNo: string,
+    editedMobile: string,
+    reason: string,
+    otherEditedMobiles: Record<string, string>
+  ) {
+    const candidates = approveConflictTarget ?? []
+    const keep = candidates.find(r => r.REGISTRATION_NO === keepRegistrationNo)
+    if (!keep) return
+
+    const cleanedMobile = editedMobile.replace(/\D/g, '').slice(0, 10)
+    if (!cleanedMobile || cleanedMobile.length !== 10) {
+      setPopup({
+        open: true,
+        tone: 'error',
+        title: 'मोबाईल क्रमांक अ योग्य आहे',
+        description: 'मोबाईल क्रमांक 10 अंकांचा असावा.',
+      })
+      return
+    }
+
+    const otherCandidates = candidates.filter(r => r.REGISTRATION_NO !== keepRegistrationNo)
+    const otherUpdateMap = otherCandidates.map(r => {
+      const cleaned = (otherEditedMobiles[r.REGISTRATION_NO] ?? r.MOBILE_NUMBER ?? '').replace(/\D/g, '').slice(0, 10)
+      return { record: r, mobile: cleaned }
+    })
+
+    const invalidOther = otherUpdateMap.find(item => !item.mobile || item.mobile.length !== 10)
+    if (invalidOther) {
+      setPopup({
+        open: true,
+        tone: 'error',
+        title: 'इतर अर्जांचा मोबाइल क्रमांक अ योग्य आहे',
+        description: `${invalidOther.record.REGISTRATION_NO} चा मोबाइल क्रमांक 10 अंकांचा असावा.`,
+      })
+      return
+    }
+
+    setApproveConflictSubmitting(true)
+
+    let otherUpdateFailures = 0
+    const updatedOtherMap = new Map<string, string>()
+
+    for (const item of otherUpdateMap) {
+      const updateResponse = await updateRegistration(item.record.REGISTRATION_NO, { mobileNumber: item.mobile })
+      if (!updateResponse.success) {
+        otherUpdateFailures += 1
+      } else {
+        updatedOtherMap.set(item.record.REGISTRATION_NO, item.mobile)
+      }
+    }
+
+    const approveResponse = await updateRegistrationStatus(keep.REGISTRATION_NO, 'APPROVED', reason)
+    setApproveConflictSubmitting(false)
+    setApproveConflictTarget(null)
+    setApproveConflictKeepNo(null)
+
+    if (approveResponse.success) {
+      setRegistrations(prev =>
+        prev.map(r => {
+          if (r.REGISTRATION_NO === keep.REGISTRATION_NO) {
+            return { ...r, STATUS: 'APPROVED', MOBILE_NUMBER: cleanedMobile, STATUS_REMARKS: r.STATUS_REMARKS ?? '' }
+          }
+          if (updatedOtherMap.has(r.REGISTRATION_NO)) {
+            return { ...r, MOBILE_NUMBER: updatedOtherMap.get(r.REGISTRATION_NO) ?? r.MOBILE_NUMBER }
+          }
+          return r
+        })
+      )
+
+      setPopup({
+        open: true,
+        tone: otherUpdateFailures > 0 ? 'warning' : 'success',
+        title: otherUpdateFailures > 0 ? 'मंजूर केले, परंतु काही मोबाइल बदलणे अयशस्वी' : 'डुप्लिकेट सोडवले',
+        description: otherUpdateFailures > 0
+          ? `${keep.REGISTRATION_NO} मंजूर केले. काही इतर अर्जांचे मोबाइल क्रमांक सुधारित करता आले नाहीत. कृपया तपासा.`
+          : `${keep.REGISTRATION_NO} मंजूर केले आणि ${otherCandidates.length} इतर अर्जांचे मोबाईल क्रमांक सुधारित केले.`,
+      })
+    } else {
+      const isNetworkIssue = approveResponse.errorCode === 'SERVER_UNREACHABLE' || approveResponse.errorCode === 'GATEWAY_TIMEOUT'
+      setPopup({
+        open: true,
+        tone: isNetworkIssue ? 'warning' : 'error',
+        title: isNetworkIssue ? 'नेटवर्क समस्या' : 'मंजुरी देत नाही',
+        description: approveResponse.message ?? 'मंजुरी देताना त्रुटी आली.',
+      })
+    }
   }
 
   function handleRejectOpen(r: RegistrationSummary) {
@@ -944,6 +1336,32 @@ export default function RegistrationsPage() {
     const t = approveTarget
     setApproveTarget(null)
     await performStatusUpdate(t, 'APPROVED')
+  }
+
+  async function handleDeleteConfirm(reason: string) {
+    if (!deleteTarget) return
+    setDeleteSubmitting(true)
+    const res = await deleteRegistration(deleteTarget.REGISTRATION_NO, reason)
+    setDeleteSubmitting(false)
+    setDeleteTarget(null)
+
+    if (res.success) {
+      setPopup({
+        open: true,
+        tone: 'success',
+        title: 'नोंदणी हटवली गेली',
+        description: `${deleteTarget.REGISTRATION_NO} — ${fullName(deleteTarget)} यांची नोंदणी हटवली गेली. अर्जदार पुन्हा नवीन अर्ज सादर करू शकतो.`,
+      })
+      setRegistrations(prev => prev.filter(r => r.REGISTRATION_NO !== deleteTarget.REGISTRATION_NO))
+    } else {
+      const isNetworkIssue = res.errorCode === 'SERVER_UNREACHABLE' || res.errorCode === 'GATEWAY_TIMEOUT'
+      setPopup({
+        open: true,
+        tone: isNetworkIssue ? 'warning' : 'error',
+        title: isNetworkIssue ? 'नेटवर्क समस्या' : 'नोंदणी हटवता आली नाही',
+        description: res.message ?? 'नोंदणी हटवताना त्रुटी आली.',
+      })
+    }
   }
 
   // ── Detail view ───────────────────────────────────────────────────────────
@@ -1044,6 +1462,21 @@ export default function RegistrationsPage() {
             {busy
               ? <span className="spinner-border spinner-border-sm" role="status" />
               : <i className="bi bi-files" />}
+          </button>
+        )}
+
+        {/* Delete */}
+        {(s === 'SUBMITTED' || s === 'REJECTED' || s === 'DUPLICATE' || s === 'DRAFT') && (
+          <button
+            type="button" title="नोंदणी हटवा"
+            className="btn btn-sm"
+            style={{ padding: '4px 9px', fontSize: '0.8rem', background: '#ffe5e1', border: '1px solid #f5a99a', color: '#7a2020' }}
+            disabled={busy}
+            onClick={() => setDeleteTarget(r)}
+          >
+            {busy
+              ? <span className="spinner-border spinner-border-sm" role="status" />
+              : <i className="bi bi-trash3-fill" />}
           </button>
         )}
       </div>
@@ -1294,6 +1727,20 @@ export default function RegistrationsPage() {
         />
       )}
 
+      {/* ── Duplicate approval conflict modal ── */}
+      {approveConflictTarget && (
+        <DuplicateApproveModal
+          current={approveConflictTarget[0]}
+          candidates={approveConflictTarget}
+          onCancel={() => {
+            setApproveConflictTarget(null)
+            setApproveConflictKeepNo(null)
+          }}
+          onConfirm={handleApproveConflictConfirm}
+          submitting={approveConflictSubmitting}
+        />
+      )}
+
       {/* ── Reject modal ── */}
       {rejectTarget && (
         <RejectModal
@@ -1311,6 +1758,16 @@ export default function RegistrationsPage() {
           onCancel={() => setDuplicateTarget(null)}
           onConfirm={handleDuplicateConfirm}
           submitting={duplicateSubmitting}
+        />
+      )}
+
+      {/* ── Delete modal ── */}
+      {deleteTarget && (
+        <DeleteModal
+          target={deleteTarget}
+          onCancel={() => setDeleteTarget(null)}
+          onConfirm={handleDeleteConfirm}
+          submitting={deleteSubmitting}
         />
       )}
 

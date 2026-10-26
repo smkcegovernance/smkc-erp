@@ -12,7 +12,6 @@ const DOC_LABELS: Record<string, string> = {
   RATION_CARD_DOC: 'रेशन कार्ड',
   UDID_DOC: 'UDID दस्तऐवज',
   BANK_DOC: 'बँक दस्तऐवज',
-  INCOME_CERTIFICATE_DOC: 'उत्पन्न दाखला',
   APPLICANT_SIGNATURE: 'अर्जदाराची सही',
   SURVEYOR_SIGNATURE: 'सर्वेक्षकाची सही',
 }
@@ -275,7 +274,6 @@ export default function DepartmentPrintableFormPage() {
           <InfoRow label="आधारकार्ड" value={documentCodes.has('AADHAAR_DOC') ? 'होय' : 'नाही'} />
           <InfoRow label="रेशनकार्ड" value={documentCodes.has('RATION_CARD_DOC') ? 'होय' : 'नाही'} />
           <InfoRow label="बँक दस्तऐवज" value={documentCodes.has('BANK_DOC') ? 'होय' : 'नाही'} />
-          <InfoRow label="उत्पन्न दाखला" value={documentCodes.has('INCOME_CERTIFICATE_DOC') ? 'होय' : 'नाही'} />
           <InfoRow label="फोटो" value={documentCodes.has('PHOTO_DOC') ? 'होय' : 'नाही'} />
           <InfoRow label="अर्जदाराची सही" value={documentCodes.has('APPLICANT_SIGNATURE') ? 'होय' : 'नाही'} />
           <InfoRow label="सर्वेक्षक सही" value={documentCodes.has('SURVEYOR_SIGNATURE') ? 'होय' : 'नाही'} />

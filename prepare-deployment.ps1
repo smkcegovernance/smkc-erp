@@ -42,21 +42,36 @@ Write-Host "  Dependencies OK" -ForegroundColor Green
 # -----------------------------------------------
 Write-Host ""
 Write-Host "[2/5] Building smkc-erp-shell..." -ForegroundColor Yellow
-npm run build --workspace=apps/smkc-erp-shell
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: smkc-erp-shell build failed!" -ForegroundColor Red
-    exit 1
+$previousNodeOptions = $env:NODE_OPTIONS
+$buildNodeOptions = '--max-old-space-size=6144'
+if ([string]::IsNullOrWhiteSpace($previousNodeOptions)) {
+    $env:NODE_OPTIONS = $buildNodeOptions
+} else {
+    $env:NODE_OPTIONS = "$previousNodeOptions $buildNodeOptions"
 }
-Write-Host "  smkc-erp-shell built OK" -ForegroundColor Green
 
-Write-Host ""
-Write-Host "[3/5] Building deposit-manager..." -ForegroundColor Yellow
-npm run build --workspace=apps/deposit-manager
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: deposit-manager build failed!" -ForegroundColor Red
-    exit 1
+Write-Host "  Using NODE_OPTIONS=$($env:NODE_OPTIONS)" -ForegroundColor DarkGray
+
+try {
+    npm run build --workspace=apps/smkc-erp-shell -- --experimental-build-mode compile
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "ERROR: smkc-erp-shell build failed!" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "  smkc-erp-shell built OK" -ForegroundColor Green
+
+    Write-Host ""
+    Write-Host "[3/5] Building deposit-manager..." -ForegroundColor Yellow
+    npm run build --workspace=apps/deposit-manager
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "ERROR: deposit-manager build failed!" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "  deposit-manager built OK" -ForegroundColor Green
 }
-Write-Host "  deposit-manager built OK" -ForegroundColor Green
+finally {
+    $env:NODE_OPTIONS = $previousNodeOptions
+}
 
 # -----------------------------------------------
 # Step 4: Create deployment-package folder

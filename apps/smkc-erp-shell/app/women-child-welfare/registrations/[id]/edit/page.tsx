@@ -166,7 +166,6 @@ function mapApiToForm(
     aadhaarDoc: null,
     rationCardDoc: null,
     bankDoc: null,
-    incomeCertificateDoc: null,
     photoDoc: null,
 
     // Signatures
@@ -209,7 +208,7 @@ export default function EditRegistrationPage() {
   const [currentSection, setCurrentSection] = useState<SectionId>(1)
   // Mobile is pre-verified for dept edit
   const [mobileVerified] = useState(true)
-  // Track which doc codes already exist on the server
+  // Track existing server-side docs for section UI/status only (not compulsory in edit mode)
   const [existingDocCodes, setExistingDocCodes] = useState<Set<string>>(new Set())
 
   // Submission
@@ -356,21 +355,12 @@ export default function EditRegistrationPage() {
       if (isBlank(formData.needsAssistiveDevice)) e.needsAssistiveDevice = 'कृपया साहाय्यक साधन हवे आहे का ते निवडा'
       if (formData.needsAssistiveDevice === 'होय' && formData.assistiveDevices.length === 0) e.assistiveDevices = 'किमान एक साहित्य निवडा'
       if (isBlank(formData.documentsSubmitted)) e.documentsSubmitted = 'कागदपत्रे सादर केली आहेत का ते निवडा'
-      // Documents: required only if NOT already on server and no new file chosen
-      if (!formData.udidDoc && !existingDocCodes.has('UDID_DOC')) e.udidDoc = 'कृपया UDID / दिव्यांग प्रमाणपत्र अपलोड करा'
-      if (!formData.aadhaarDoc && !existingDocCodes.has('AADHAAR_DOC')) e.aadhaarDoc = 'कृपया आधारकार्ड अपलोड करा'
-      if (!formData.rationCardDoc && !existingDocCodes.has('RATION_CARD_DOC')) e.rationCardDoc = 'कृपया रेशनकार्ड अपलोड करा'
-      if (!formData.bankDoc && !existingDocCodes.has('BANK_DOC')) e.bankDoc = 'कृपया बँक खाते झेरॉक्स अपलोड करा'
-      if (!formData.incomeCertificateDoc && !existingDocCodes.has('INCOME_CERTIFICATE_DOC')) e.incomeCertificateDoc = 'कृपया उत्पन्न दाखला / वार्षिक आय प्रमाणपत्र अपलोड करा'
-      if (!formData.photoDoc && !existingDocCodes.has('PHOTO_DOC')) e.photoDoc = 'कृपया फोटो अपलोड करा'
-      if (!formData.applicantSignature && isBlank(formData.applicantSignaturePreview)) e.applicantSignature = 'कृपया अर्जदाराची सही अपलोड करा'
-      if (!formData.applicantSignDate) e.applicantSignDate = 'अर्जदाराची सही दिनांक आवश्यक आहे'
-      if (!formData.termsAccepted) e.termsAccepted = 'कृपया अटी व शर्ती मान्य करा'
+      // Edit mode: do not force re-upload/re-sign/re-accept; allow partial corrections (e.g., Aadhaar digits).
     }
 
     setErrors(e)
     return Object.keys(e).length === 0
-  }, [formData, existingDocCodes, errors])
+  }, [formData, errors])
 
   const handleNext = useCallback(() => {
     if (validateSection(currentSection)) {
@@ -536,21 +526,6 @@ export default function EditRegistrationPage() {
           <i className="bi bi-pencil-square" />
           <span>विभागीय संपादन मोड — नवीन फाइल अपलोड केली तरच जुनी बदलली जाईल. अपूर्ण कागदपत्रे असल्यास खाली Step 4 मध्ये थेट री-अपलोड करू शकता.</span>
         </div>
-
-        {/* Existing-document status pills */}
-        {existingDocCodes.size > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: '1.25rem' }}>
-            {Array.from(existingDocCodes).map(code => (
-              <span key={code} style={{
-                padding: '2px 10px', borderRadius: 14, fontSize: '0.72rem', fontWeight: 600,
-                background: '#d9f4ec', color: '#0a5240', border: '1px solid #86d9be',
-              }}>
-                <i className="bi bi-paperclip me-1" />
-                {code.replace(/_/g, ' ')}
-              </span>
-            ))}
-          </div>
-        )}
 
         {/* Form sections */}
         <div className="erp-card" style={{ padding: 0, overflow: 'visible' }}>

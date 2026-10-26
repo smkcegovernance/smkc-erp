@@ -35,32 +35,6 @@ function hasValidBudgetEntry(row: WardWiseExpenditureRow): boolean {
   return book > 0 || finalBook > 0
 }
 
-function dedupeEntryRows(rows: WardWiseExpenditureRow[]): { rows: WardWiseExpenditureRow[]; removed: number } {
-  const unique: WardWiseExpenditureRow[] = []
-  const seen = new Set<string>()
-
-  for (const row of rows || []) {
-    const finYear = (row.finYear || '').trim()
-    const deptName = (row.deptName || '').trim().toLowerCase()
-    const nastiNo = Number(row.nastiNo || 0)
-    const bookEntryNo = Number(row.bookEntryNo || 0)
-    const finalBookEntryNo = Number(row.finalBookEntryNo || 0)
-
-    const key = `${finYear}|${deptName}|${nastiNo}|${bookEntryNo}|${finalBookEntryNo}`
-    if (seen.has(key)) {
-      continue
-    }
-
-    seen.add(key)
-    unique.push(row)
-  }
-
-  return {
-    rows: unique,
-    removed: Math.max(0, (rows || []).length - unique.length),
-  }
-}
-
 interface WardWiseExpenditurePayload {
   fromDate: string
   toDate: string
@@ -84,25 +58,6 @@ interface WardCard {
   wardValue: string
   wardScope: string
 }
-
-interface PartyLeaderHeadCard {
-  code: string
-  name: string
-  amount: number
-  count: number
-}
-
-const PARTY_LEADER_BUDGET_HEADS: Array<{ code: string; name: string }> = [
-  { code: 'E-2011', name: 'मा. महापौर निधी' },
-  { code: 'E-2012', name: 'मा. उपमहापौर निधी' },
-  { code: 'E-2013', name: 'मा. सभापती स्था. समिती निधी' },
-  { code: 'E-2015', name: 'मा.सभागृह नेता' },
-  { code: 'E-2016', name: 'मा.विरोधी गट नेता निधी' },
-  { code: 'E-2018', name: 'सर्व सन्मा.सदस्य 30 लक्ष प्रमाणे (मा.पदाधिकारीसोडून)' },
-  { code: 'E-2019', name: 'मा.सभागृह गट नेता (श.प.)' },
-  { code: 'E-2020', name: 'मा.सभागृह गट नेता (अ.प.)' },
-  { code: 'E-2021', name: 'मा.सभागृह गट नेता (शिवसेना)' },
-]
 
 function normalizeWardRaw(value: string): string {
   return (value || '').replace(/\s+/g, '').toUpperCase()
@@ -208,10 +163,6 @@ function normalizeFundName(value: string): string {
   return (value || '').trim()
 }
 
-function normalizeBudgetHeadCode(value: string): string {
-  return (value || '').trim().toUpperCase()
-}
-
 function isGeneralFundName(value: string): boolean {
   const normalized = normalizeFundName(value).toLowerCase()
   return normalized.includes('general') || normalized.includes('sadharan') || normalized.includes('सर्वसाधारण')
@@ -281,64 +232,6 @@ const KPI_VALUE_STYLE: React.CSSProperties = {
   lineHeight: 1.2,
 }
 
-const STICKY_TOP_PANEL_STYLE: React.CSSProperties = {
-  position: 'relative',
-  zIndex: 60,
-  background: '#f0f4f8',
-  borderBottom: '1px solid #dbe6ef',
-  boxShadow: '0 8px 22px rgba(15, 23, 42, 0.08)',
-  paddingTop: 8,
-  paddingBottom: 12,
-  paddingLeft: 24,
-  paddingRight: 24,
-  isolation: 'isolate',
-  flexShrink: 0,
-}
-
-const ACTION_BUTTON_BASE: React.CSSProperties = {
-  borderRadius: 10,
-  border: 'none',
-  padding: '10px 16px',
-  fontSize: '0.9rem',
-  fontWeight: 700,
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 7,
-  cursor: 'pointer',
-  boxShadow: '0 4px 10px rgba(15, 23, 42, 0.08)',
-}
-
-const ACTION_REFRESH_STYLE: React.CSSProperties = {
-  ...ACTION_BUTTON_BASE,
-  color: '#ffffff',
-  background: 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)',
-}
-
-const ACTION_EXCEL_STYLE: React.CSSProperties = {
-  ...ACTION_BUTTON_BASE,
-  color: '#ffffff',
-  background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
-}
-
-const ACTION_CSV_STYLE: React.CSSProperties = {
-  ...ACTION_BUTTON_BASE,
-  color: '#0b5d3f',
-  background: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
-  border: '1px solid #6ee7b7',
-}
-
-const ACTION_DASHBOARD_PDF_STYLE: React.CSSProperties = {
-  ...ACTION_BUTTON_BASE,
-  color: '#ffffff',
-  background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-}
-
-const ACTION_PRINT_STYLE: React.CSSProperties = {
-  ...ACTION_BUTTON_BASE,
-  color: '#ffffff',
-  background: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)',
-}
-
 export default function WardWiseExpenditureReportPage() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [loading, setLoading] = useState(false)
@@ -353,7 +246,6 @@ export default function WardWiseExpenditureReportPage() {
   const [wardFilter, setWardFilter] = useState<string>('')
   const [deptNameFilter, setDeptNameFilter] = useState<string>('')
   const [fundFilter, setFundFilter] = useState<string>('')
-  const [selectedPartyLeaderHead, setSelectedPartyLeaderHead] = useState<string>('')
 
   const loadDepartments = useCallback(async () => {
     try {
@@ -437,19 +329,9 @@ export default function WardWiseExpenditureReportPage() {
       || Object.prototype.hasOwnProperty.call(sample, 'finalBookEntryNo')
   }, [dashboardData])
 
-  const dedupedDataRowsInfo = useMemo(() => {
-    const entryRows = (data?.rows || []).filter(hasValidBudgetEntry)
-    return dedupeEntryRows(entryRows)
-  }, [data])
-
-  const dedupedDashboardRowsInfo = useMemo(() => {
-    const entryRows = (dashboardData?.rows || []).filter(hasValidBudgetEntry)
-    return dedupeEntryRows(entryRows)
-  }, [dashboardData])
-
-  const baseFilteredRows = useMemo(() => {
+  const filteredRows = useMemo(() => {
     if (!data) return [] as WardWiseExpenditureRow[]
-    let rows = dedupedDataRowsInfo.rows
+    let rows = (data.rows || []).filter(hasValidBudgetEntry)
 
     if (deptNameFilter) {
       const deptNeedle = deptNameFilter.trim().toLowerCase()
@@ -478,12 +360,7 @@ export default function WardWiseExpenditureReportPage() {
     }
 
     return rows
-  }, [data, dedupedDataRowsInfo.rows, deptNameFilter, wardFilter, fundFilter])
-
-  const filteredRows = useMemo(() => {
-    if (!selectedPartyLeaderHead) return baseFilteredRows
-    return baseFilteredRows.filter((row) => normalizeBudgetHeadCode(row.budgetHeadCode) === selectedPartyLeaderHead)
-  }, [baseFilteredRows, selectedPartyLeaderHead])
+  }, [data, deptNameFilter, wardFilter, fundFilter])
 
   const filteredTotalProposedCost = useMemo(() => {
     let total = 0
@@ -511,13 +388,13 @@ export default function WardWiseExpenditureReportPage() {
   }, [filteredRows])
 
   const fundOptions = useMemo(() => {
-    const sourceRows = dedupedDashboardRowsInfo.rows.length > 0 ? dedupedDashboardRowsInfo.rows : dedupedDataRowsInfo.rows
+    const sourceRows = (dashboardData?.rows || data?.rows || []).filter(hasValidBudgetEntry)
     const unique = new Set<string>()
     for (const row of sourceRows) {
       unique.add(normalizeFundName(row.fundName || 'Fund Not Mapped'))
     }
     return Array.from(unique).sort((a, b) => a.localeCompare(b))
-  }, [dedupedDashboardRowsInfo.rows, dedupedDataRowsInfo.rows])
+  }, [dashboardData, data])
 
   const exportCsv = useCallback(() => {
     if (!data || filteredRows.length === 0) return
@@ -608,101 +485,6 @@ export default function WardWiseExpenditureReportPage() {
     XLSX.writeFile(workbook, `ward-wise-expenditure-report-${new Date().toISOString().slice(0, 10)}.xlsx`)
   }, [data, filteredRows, filteredTotalProposedCost])
 
-  const exportDashboardsPdf = useCallback(async () => {
-    if (!data) {
-      alert('Load report data before exporting dashboards.')
-      return
-    }
-
-    const kpiSection = document.getElementById('kpi-dashboard-section')
-    const wardSection = document.getElementById('ward-dashboard-section')
-    const leaderSection = document.getElementById('party-leader-dashboard-section')
-    if (!kpiSection || !wardSection || !leaderSection) {
-      alert('Dashboard sections not found for PDF export.')
-      return
-    }
-
-    try {
-      const html2canvasModule = await import('html2canvas')
-      const jsPdfModule = await import('jspdf')
-      const html2canvas = html2canvasModule.default
-      const JsPDF = jsPdfModule.jsPDF
-
-      // Ensure browser paints and fonts resolve before canvas snapshot.
-      if (typeof document !== 'undefined' && 'fonts' in document) {
-        await (document as Document & { fonts?: { ready?: Promise<unknown> } }).fonts?.ready
-      }
-      await new Promise((resolve) => window.requestAnimationFrame(() => resolve(null)))
-      await new Promise((resolve) => window.requestAnimationFrame(() => resolve(null)))
-
-      const captureOpts = {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff',
-        scrollX: 0,
-        scrollY: 0,
-      }
-
-      const kpiCanvas = await html2canvas(kpiSection, captureOpts)
-      const wardCanvas = await html2canvas(wardSection, captureOpts)
-      const leaderCanvas = await html2canvas(leaderSection, captureOpts)
-
-      const blockGap = 20
-      const outerPad = 24
-      const titleHeight = 86
-
-      const maxContentWidth = Math.max(kpiCanvas.width, wardCanvas.width, leaderCanvas.width)
-      const outputWidth = maxContentWidth + (outerPad * 2)
-      const outputHeight = titleHeight + kpiCanvas.height + blockGap + wardCanvas.height + blockGap + leaderCanvas.height + outerPad
-
-      const composite = document.createElement('canvas')
-      composite.width = outputWidth
-      composite.height = outputHeight
-      const ctx = composite.getContext('2d')
-      if (!ctx) throw new Error('Canvas 2D context not available')
-
-      ctx.fillStyle = '#ffffff'
-      ctx.fillRect(0, 0, outputWidth, outputHeight)
-
-      ctx.fillStyle = '#1f3f57'
-      ctx.font = 'bold 34px Segoe UI'
-      ctx.fillText('Ward-wise Expenditure Dashboard Summary', outerPad, 42)
-
-      ctx.fillStyle = '#4e6478'
-      ctx.font = '22px Segoe UI'
-      ctx.fillText(`Financial Year: ${data.finYear || '—'}   Period: ${fmtDate(data?.fromDate || '')} to ${fmtDate(data?.toDate || '')}`, outerPad, 74)
-
-      let drawY = titleHeight
-      const drawCentered = (canvas: HTMLCanvasElement) => {
-        const x = outerPad + Math.round((maxContentWidth - canvas.width) / 2)
-        ctx.drawImage(canvas, x, drawY)
-        drawY += canvas.height + blockGap
-      }
-
-      drawCentered(kpiCanvas)
-      drawCentered(wardCanvas)
-      drawCentered(leaderCanvas)
-
-      const pdf = new JsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
-      const pageWidth = pdf.internal.pageSize.getWidth()
-      const pageHeight = pdf.internal.pageSize.getHeight()
-      const imageData = composite.toDataURL('image/jpeg', 0.97)
-
-      const fitScale = Math.min(pageWidth / outputWidth, pageHeight / outputHeight)
-      const finalW = outputWidth * fitScale
-      const finalH = outputHeight * fitScale
-      const x = (pageWidth - finalW) / 2
-      const y = (pageHeight - finalH) / 2
-
-      pdf.addImage(imageData, 'JPEG', x, y, finalW, finalH, undefined, 'FAST')
-      pdf.save(`ward-wise-expenditure-dashboards-${new Date().toISOString().slice(0, 10)}.pdf`)
-    } catch (err) {
-      // Keep console details for debugging runtime export failures.
-      console.error('Dashboard PDF export failed', err)
-      alert('Failed to export dashboard PDF. Please try again.')
-    }
-  }, [data])
-
   const rowsCountLabel = useMemo(() => {
     return `${filteredRows.length} rows`
   }, [filteredRows])
@@ -715,36 +497,8 @@ export default function WardWiseExpenditureReportPage() {
     return new Set(filteredRows.map((row) => row.fundName || 'Fund Not Mapped')).size
   }, [filteredRows])
 
-  const partyLeaderHeadCards = useMemo<PartyLeaderHeadCard[]>(() => {
-    const byCode = new Map<string, PartyLeaderHeadCard>()
-    for (const head of PARTY_LEADER_BUDGET_HEADS) {
-      byCode.set(head.code, {
-        code: head.code,
-        name: head.name,
-        amount: 0,
-        count: 0,
-      })
-    }
-
-    for (const row of baseFilteredRows) {
-      const code = normalizeBudgetHeadCode(row.budgetHeadCode)
-      const bucket = byCode.get(code)
-      if (!bucket) continue
-      bucket.amount += Number(row.proposedCost || 0)
-      bucket.count += 1
-    }
-
-    return PARTY_LEADER_BUDGET_HEADS.map((head) => byCode.get(head.code) as PartyLeaderHeadCard)
-  }, [baseFilteredRows])
-
-  const partyLeaderHeadTotal = useMemo(() => {
-    let total = 0
-    for (const card of partyLeaderHeadCards) total += Number(card.amount || 0)
-    return total
-  }, [partyLeaderHeadCards])
-
   const wardCards = useMemo<WardCard[]>(() => {
-    const sourceRows = dedupedDashboardRowsInfo.rows.length > 0 ? dedupedDashboardRowsInfo.rows : dedupedDataRowsInfo.rows
+    const sourceRows = (dashboardData?.rows || data?.rows || []).filter(hasValidBudgetEntry)
     const rows = fundFilter
       ? sourceRows.filter((row) => normalizeFundName(row.fundName || 'Fund Not Mapped') === fundFilter)
       : sourceRows
@@ -902,7 +656,7 @@ export default function WardWiseExpenditureReportPage() {
     })
 
     return cards
-  }, [dedupedDashboardRowsInfo.rows, dedupedDataRowsInfo.rows, fundFilter])
+  }, [dashboardData, data, fundFilter])
 
   const activeWardScope = wardFilter === '__MULTI__' ? 'MULTI' : wardFilter === '__UNMAPPED__' ? 'UNMAPPED' : wardFilter ? 'SINGLE' : 'ALL'
   const activeWardNo = activeWardScope === 'SINGLE' ? wardFilter : ''
@@ -912,15 +666,6 @@ export default function WardWiseExpenditureReportPage() {
     if (activeWardScope === 'UNMAPPED') return card.wardScope === 'UNMAPPED'
     if (activeWardScope === 'SINGLE') return card.wardScope === 'SINGLE' && card.wardValue === activeWardNo
     return false
-  }, [activeWardNo, activeWardScope])
-
-  const handleWardCardClick = useCallback((card: WardCard) => {
-    const active =
-      (card.wardScope === 'MULTI' && activeWardScope === 'MULTI')
-      || (card.wardScope === 'UNMAPPED' && activeWardScope === 'UNMAPPED')
-      || (card.wardScope === 'SINGLE' && activeWardScope === 'SINGLE' && card.wardValue === activeWardNo)
-
-    setWardFilter(active ? '' : card.wardValue)
   }, [activeWardNo, activeWardScope])
 
   const getWardCardTheme = useCallback((scope: string, active: boolean) => {
@@ -965,63 +710,62 @@ export default function WardWiseExpenditureReportPage() {
     <div style={{ display: 'flex', minHeight: '100vh', background: '#f0f4f8', fontFamily: "'Segoe UI', 'Noto Sans Devanagari', sans-serif" }}>
       <DeptSidebar deptKey="accounts" isOpen={sidebarOpen} onToggle={() => setSidebarOpen(v => !v)} />
 
-      <div style={{ flex: 1, minWidth: 0, height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        <div style={STICKY_TOP_PANEL_STYLE}>
-          <nav className="dash-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/" className="dash-breadcrumb-home">
-              <i className="bi bi-house-door-fill" aria-hidden="true" /> Home
-            </Link>
-            <span className="dash-breadcrumb-sep" aria-hidden="true">›</span>
-            <Link href="/accounts/dashboard" className="dash-breadcrumb-home">Accounts</Link>
-            <span className="dash-breadcrumb-sep" aria-hidden="true">›</span>
-            <span className="dash-breadcrumb-current">Ward-wise Expenditure Report</span>
-          </nav>
+      <div style={{ flex: 1, padding: '28px 24px', minWidth: 0, maxHeight: '100vh', overflowY: 'auto', overflowX: 'auto' }}>
+        <nav className="dash-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/" className="dash-breadcrumb-home">
+            <i className="bi bi-house-door-fill" aria-hidden="true" /> Home
+          </Link>
+          <span className="dash-breadcrumb-sep" aria-hidden="true">›</span>
+          <Link href="/accounts/dashboard" className="dash-breadcrumb-home">Accounts</Link>
+          <span className="dash-breadcrumb-sep" aria-hidden="true">›</span>
+          <span className="dash-breadcrumb-current">Ward-wise Expenditure Report</span>
+        </nav>
 
-          <div style={{
-            background: 'linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%)',
-            borderRadius: 16,
-            padding: '22px 28px',
-            marginBottom: 14,
-            color: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            boxShadow: '0 4px 20px rgba(45,106,79,0.3)',
-          }}>
-            <div style={{ width: 50, height: 50, borderRadius: 12, background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <i className="bi bi-buildings-fill" style={{ fontSize: '1.5rem' }} />
-            </div>
-            <div>
-              <div style={{ fontSize: '0.78rem', opacity: 0.85, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                Accounts Department
-              </div>
-              <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}>
-                Ward-wise Expenditure Report
-              </h1>
-              <div style={{ fontSize: '0.88rem', opacity: 0.92 }}>
-                Entry-validated ward expenditure with fund-wise visibility.
-              </div>
-            </div>
-            <button
-              type="button"
-              style={{
-                marginLeft: 'auto',
-                background: 'rgba(255,255,255,0.16)',
-                border: '1px solid rgba(255,255,255,0.3)',
-                color: '#fff',
-                borderRadius: 8,
-                padding: '6px 11px',
-                cursor: 'pointer',
-                fontSize: '0.85rem',
-              }}
-              onClick={() => setSidebarOpen(v => !v)}
-            >
-              <i className={`bi bi-layout-sidebar${sidebarOpen ? '-reverse' : ''}`} />
-            </button>
+        <div style={{
+          background: 'linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%)',
+          borderRadius: 16,
+          padding: '22px 28px',
+          marginBottom: 24,
+          color: '#fff',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          boxShadow: '0 4px 20px rgba(45,106,79,0.3)',
+        }}>
+          <div style={{ width: 50, height: 50, borderRadius: 12, background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <i className="bi bi-buildings-fill" style={{ fontSize: '1.5rem' }} />
           </div>
+          <div>
+            <div style={{ fontSize: '0.78rem', opacity: 0.85, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Accounts Department
+            </div>
+            <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}>
+              Ward-wise Expenditure Report
+            </h1>
+            <div style={{ fontSize: '0.88rem', opacity: 0.92 }}>
+              Entry-validated ward expenditure with fund-wise visibility.
+            </div>
+          </div>
+          <button
+            type="button"
+            style={{
+              marginLeft: 'auto',
+              background: 'rgba(255,255,255,0.16)',
+              border: '1px solid rgba(255,255,255,0.3)',
+              color: '#fff',
+              borderRadius: 8,
+              padding: '6px 11px',
+              cursor: 'pointer',
+              fontSize: '0.85rem',
+            }}
+            onClick={() => setSidebarOpen(v => !v)}
+          >
+            <i className={`bi bi-layout-sidebar${sidebarOpen ? '-reverse' : ''}`} />
+          </button>
+        </div>
 
-          <div className="filters-panel no-print">
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+        <div className="filters-panel no-print">
+          <div className="d-flex flex-wrap align-items-end gap-3">
             <div>
               <label style={LABEL_STYLE}>Financial Year</label>
               <select
@@ -1085,19 +829,16 @@ export default function WardWiseExpenditureReportPage() {
               </select>
             </div>
 
-            <button type="button" style={ACTION_REFRESH_STYLE} onClick={() => loadReport(finYear, wardFilter, deptNameFilter)} disabled={loading}>
+            <button type="button" className="btn btn-success" onClick={() => loadReport(finYear, wardFilter, deptNameFilter)} disabled={loading}>
               <i className="bi bi-arrow-clockwise me-1" /> Refresh
             </button>
-            <button type="button" style={ACTION_EXCEL_STYLE} onClick={exportExcel} disabled={filteredRows.length === 0}>
+            <button type="button" className="btn btn-success" onClick={exportExcel} disabled={filteredRows.length === 0}>
               <i className="bi bi-file-earmark-excel me-1" /> Export Excel (.xlsx)
             </button>
-            <button type="button" style={ACTION_CSV_STYLE} onClick={exportCsv} disabled={filteredRows.length === 0}>
+            <button type="button" className="btn btn-outline-success" onClick={exportCsv} disabled={filteredRows.length === 0}>
               <i className="bi bi-file-earmark-spreadsheet me-1" /> Export CSV
             </button>
-            <button type="button" style={ACTION_DASHBOARD_PDF_STYLE} onClick={exportDashboardsPdf} disabled={loading || !data}>
-              <i className="bi bi-filetype-pdf me-1" /> Export Dashboard PDF
-            </button>
-            <button type="button" style={ACTION_PRINT_STYLE} onClick={() => window.print()} disabled={filteredRows.length === 0}>
+            <button type="button" className="btn btn-danger" onClick={() => window.print()} disabled={filteredRows.length === 0}>
               <i className="bi bi-printer me-1" /> Print A4 / Save PDF
             </button>
           </div>
@@ -1112,51 +853,6 @@ export default function WardWiseExpenditureReportPage() {
           </div>
         </div>
 
-          {!loading && !error && data && (
-            <div id="kpi-dashboard-section" style={KPI_GRID_STYLE}>
-              <div style={KPI_CARD_STYLE}>
-                <div style={KPI_LABEL_STYLE}>Financial Year</div>
-                <div style={KPI_VALUE_STYLE}>{data.finYear || '—'}</div>
-              </div>
-              <div style={KPI_CARD_STYLE}>
-                <div style={KPI_LABEL_STYLE}>Ward Filter</div>
-                <div style={KPI_VALUE_STYLE}>
-                  {activeWardScope === 'SINGLE' && data.wardNo
-                    ? `Ward ${data.wardNo}`
-                    : activeWardScope === 'MULTI'
-                      ? 'Multiple Wards'
-                      : activeWardScope === 'UNMAPPED'
-                        ? 'Other/NA Ward'
-                        : 'All Records'}
-                </div>
-              </div>
-              <div style={KPI_CARD_STYLE}>
-                <div style={KPI_LABEL_STYLE}>Total Proposed Cost</div>
-                <div style={{ ...KPI_VALUE_STYLE, lineHeight: 1.2 }}>{fmtCompactInr(filteredTotalProposedCost)}</div>
-                <div style={{ marginTop: 6, borderTop: '1px dashed #d9e4ef', paddingTop: 6, display: 'grid', gap: 3 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#466079' }}>
-                    <span style={{ fontWeight: 600 }}>General Fund</span>
-                    <span style={{ fontWeight: 700 }}>{fmtCompactInr(filteredFundSplit.generalAmount)}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#466079' }}>
-                    <span style={{ fontWeight: 600 }}>Other Funds</span>
-                    <span style={{ fontWeight: 700 }}>{fmtCompactInr(filteredFundSplit.otherAmount)}</span>
-                  </div>
-                </div>
-              </div>
-              <div style={KPI_CARD_STYLE}>
-                <div style={KPI_LABEL_STYLE}>Funds Covered</div>
-                <div style={KPI_VALUE_STYLE}>{uniqueFunds}</div>
-              </div>
-              <div style={KPI_CARD_STYLE}>
-                <div style={KPI_LABEL_STYLE}>Departments Covered</div>
-                <div style={KPI_VALUE_STYLE}>{departmentCount}</div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain', padding: '12px 24px 28px 24px' }}>
         <section className="table-shell" id="ward-wise-expenditure-report-sheet">
 
           {loading && <div className="alert alert-info mb-0">Loading report...</div>}
@@ -1171,22 +867,51 @@ export default function WardWiseExpenditureReportPage() {
               Ward dashboard is using strict exclusion for files without entry numbers. Restart backend API so card totals include only valid entry-linked files.
             </div>
           )}
-          {!loading && !error && (dedupedDataRowsInfo.removed > 0 || dedupedDashboardRowsInfo.removed > 0) && (
-            <div className="alert alert-info mb-3">
-              Duplicate rows were automatically removed using Financial Year + Department + Nasti No + Book Entry No + Final Book Entry No.
-              Removed from table source: {dedupedDataRowsInfo.removed}, removed from dashboard source: {dedupedDashboardRowsInfo.removed}.
-            </div>
-          )}
 
           {!loading && !error && data && (
             <>
-              <div id="dashboard-pdf-export-root">
-                <div id="dashboard-pdf-export-title" style={{ display: 'none' }}>
-                  <h2>Ward-wise Expenditure Dashboard Summary</h2>
-                  <p>Financial Year: {data.finYear || '—'} | Period: {fmtDate(data?.fromDate || '')} to {fmtDate(data?.toDate || '')}</p>
+              <div style={KPI_GRID_STYLE}>
+                <div style={KPI_CARD_STYLE}>
+                  <div style={KPI_LABEL_STYLE}>Financial Year</div>
+                  <div style={KPI_VALUE_STYLE}>{data.finYear || '—'}</div>
                 </div>
+                <div style={KPI_CARD_STYLE}>
+                  <div style={KPI_LABEL_STYLE}>Ward Filter</div>
+                  <div style={KPI_VALUE_STYLE}>
+                    {activeWardScope === 'SINGLE' && data.wardNo
+                      ? `Ward ${data.wardNo}`
+                      : activeWardScope === 'MULTI'
+                        ? 'Multiple Wards'
+                        : activeWardScope === 'UNMAPPED'
+                          ? 'Other/NA Ward'
+                          : 'All Records'}
+                  </div>
+                </div>
+                <div style={KPI_CARD_STYLE}>
+                  <div style={KPI_LABEL_STYLE}>Total Proposed Cost</div>
+                  <div style={{ ...KPI_VALUE_STYLE, lineHeight: 1.2 }}>{fmtCompactInr(filteredTotalProposedCost)}</div>
+                  <div style={{ marginTop: 6, borderTop: '1px dashed #d9e4ef', paddingTop: 6, display: 'grid', gap: 3 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#466079' }}>
+                      <span style={{ fontWeight: 600 }}>General Fund</span>
+                      <span style={{ fontWeight: 700 }}>{fmtCompactInr(filteredFundSplit.generalAmount)}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#466079' }}>
+                      <span style={{ fontWeight: 600 }}>Other Funds</span>
+                      <span style={{ fontWeight: 700 }}>{fmtCompactInr(filteredFundSplit.otherAmount)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style={KPI_CARD_STYLE}>
+                  <div style={KPI_LABEL_STYLE}>Funds Covered</div>
+                  <div style={KPI_VALUE_STYLE}>{uniqueFunds}</div>
+                </div>
+                <div style={KPI_CARD_STYLE}>
+                  <div style={KPI_LABEL_STYLE}>Departments Covered</div>
+                  <div style={KPI_VALUE_STYLE}>{departmentCount}</div>
+                </div>
+              </div>
 
-                <div id="ward-dashboard-section" className="ward-dashboard-wrap mb-3" style={{ background: '#ffffff', border: '1px solid #e0eaf2', borderRadius: 14, padding: 14 }}>
+              <div className="ward-dashboard-wrap mb-3" style={{ background: '#ffffff', border: '1px solid #e0eaf2', borderRadius: 14, padding: 14 }}>
                 <div className="ward-dashboard-title-row" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 10 }}>
                   <h2 className="ward-dashboard-title" style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#1f3f57' }}>Ward-wise Expenditure Dashboard</h2>
                   <span className="ward-dashboard-subtitle" style={{ fontSize: '0.76rem', color: '#71869a' }}>Click ward cards for details, and compare General vs Other funds at a glance</span>
@@ -1201,13 +926,11 @@ export default function WardWiseExpenditureReportPage() {
                         key={card.key}
                         type="button"
                         className={`ward-card ${active ? 'active' : ''}`}
-                        onClick={() => handleWardCardClick(card)}
+                        onClick={() => setWardFilter(card.wardValue)}
                         onMouseEnter={() => setHoveredWardCard(card.key)}
                         onMouseLeave={() => setHoveredWardCard(null)}
                         disabled={loading}
-                        title={active
-                          ? `Click to clear ${card.label} filter`
-                          : `${card.label} - Total ${fmtAmount(card.amount)} | General ${fmtAmount(card.generalAmount)} | Other ${fmtAmount(card.otherAmount)}`}
+                        title={`${card.label} - Total ${fmtAmount(card.amount)} | General ${fmtAmount(card.generalAmount)} | Other ${fmtAmount(card.otherAmount)}`}
                         style={{
                           border: `1px solid ${theme.border}`,
                           background: theme.bg,
@@ -1242,93 +965,22 @@ export default function WardWiseExpenditureReportPage() {
                     )
                   })}
                 </div>
-                </div>
-
-                <div id="party-leader-dashboard-section" className="party-leader-dashboard-wrap mb-3" style={{ background: '#ffffff', border: '1px solid #e0eaf2', borderRadius: 14, padding: 14 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 10 }}>
-                  <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#1f3f57' }}>Party Leader Budget Head Expenditure Dashboard</h2>
-                  <span style={{ fontSize: '0.76rem', color: '#71869a' }}>
-                    Click a card to filter by that head. Click again to reset default records.
-                  </span>
-                </div>
-
-                {selectedPartyLeaderHead && (
-                  <div style={{ marginBottom: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                    <span style={{ background: '#ecfdf3', color: '#1f5137', border: '1px solid #ccefd9', borderRadius: 999, padding: '4px 10px', fontSize: '0.74rem', fontWeight: 700 }}>
-                      Head Filter Active: {selectedPartyLeaderHead}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-secondary"
-                      onClick={() => setSelectedPartyLeaderHead('')}
-                    >
-                      Clear Head Filter
-                    </button>
-                  </div>
-                )}
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
-                  {partyLeaderHeadCards.map((card) => {
-                    const active = selectedPartyLeaderHead === card.code
-                    return (
-                    <button
-                      type="button"
-                      key={card.code}
-                      onClick={() => setSelectedPartyLeaderHead((prev) => (prev === card.code ? '' : card.code))}
-                      title={active ? 'Click to clear this filter' : `Filter by ${card.code}`}
-                      style={{
-                        border: active ? '1px solid #16a34a' : '1px solid #d9e2ec',
-                        background: active ? 'linear-gradient(145deg, #ecfdf3 0%, #d9fbe8 100%)' : 'linear-gradient(145deg, #ffffff 0%, #f6f9fc 100%)',
-                        borderRadius: 12,
-                        padding: 12,
-                        boxShadow: active ? '0 8px 18px rgba(22, 163, 74, 0.20)' : '0 4px 10px rgba(15, 23, 42, 0.05)',
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
-                        transform: active ? 'translateY(-2px)' : 'translateY(0)',
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 800, color: active ? '#14532d' : '#1f3a56', letterSpacing: '0.03em' }}>{card.code}</span>
-                        <span style={{ background: active ? '#dcfce7' : '#eef5fb', color: active ? '#166534' : '#334e68', borderRadius: 999, padding: '2px 8px', fontSize: '0.69rem', fontWeight: 700 }}>
-                          {card.count} files
-                        </span>
-                      </div>
-                      <div style={{ marginTop: 4, fontSize: '0.79rem', fontWeight: 600, color: '#40586f', minHeight: 34 }}>
-                        {card.name}
-                      </div>
-                      <div style={{ marginTop: 7, fontSize: '1.02rem', fontWeight: 800, color: '#15324f' }}>
-                        {fmtCompactInr(card.amount)}
-                      </div>
-                    </button>
-                  )})}
-                </div>
-
-                <div style={{ marginTop: 10, borderTop: '1px dashed #d9e4ef', paddingTop: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.78rem', color: '#466079', fontWeight: 700 }}>
-                    Total for above party-leader heads
-                  </span>
-                  <span style={{ fontSize: '0.96rem', color: '#15324f', fontWeight: 800 }}>
-                    {fmtCompactInr(partyLeaderHeadTotal)}
-                  </span>
-                </div>
-                </div>
               </div>
 
               <div className="table-responsive" style={{ maxHeight: '52vh', overflow: 'auto', border: '1px solid #e0eaf2', borderRadius: 10 }}>
                 <table className="table table-bordered align-middle mb-0 report-table" style={{ minWidth: 1340 }}>
                   <thead className="table-light">
                     <tr>
-                      <th style={{ minWidth: 120, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Financial Year</th>
-                      <th style={{ minWidth: 210, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Department Name</th>
-                      <th className="text-end" style={{ minWidth: 120, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Nasti Number</th>
-                      <th className="text-end" style={{ minWidth: 130, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Book Entry No</th>
-                      <th className="text-end" style={{ minWidth: 150, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Final Book Entry No</th>
-                      <th style={{ minWidth: 320, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Work Name</th>
-                      <th style={{ minWidth: 120, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Ward Number</th>
-                      <th className="text-end" style={{ minWidth: 150, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Proposed Cost</th>
-                      <th style={{ minWidth: 260, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Budget Head</th>
-                      <th style={{ minWidth: 180, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Fund Name</th>
+                      <th style={{ minWidth: 120 }}>Financial Year</th>
+                      <th style={{ minWidth: 210 }}>Department Name</th>
+                      <th className="text-end" style={{ minWidth: 120 }}>Nasti Number</th>
+                      <th className="text-end" style={{ minWidth: 130 }}>Book Entry No</th>
+                      <th className="text-end" style={{ minWidth: 150 }}>Final Book Entry No</th>
+                      <th style={{ minWidth: 320 }}>Work Name</th>
+                      <th style={{ minWidth: 120 }}>Ward Number</th>
+                      <th className="text-end" style={{ minWidth: 150 }}>Proposed Cost</th>
+                      <th style={{ minWidth: 260 }}>Budget Head</th>
+                      <th style={{ minWidth: 180 }}>Fund Name</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1337,8 +989,8 @@ export default function WardWiseExpenditureReportPage() {
                         <td colSpan={10} className="text-center text-muted py-4">No records found for selected filters.</td>
                       </tr>
                     )}
-                    {filteredRows.map((row) => (
-                      <tr key={`${row.finYear}-${row.deptName}-${row.nastiNo}-${Number(row.bookEntryNo || 0)}-${Number(row.finalBookEntryNo || 0)}`}>
+                    {filteredRows.map((row, idx) => (
+                      <tr key={`${row.finYear}-${row.nastiNo}-${row.budgetHeadCode}-${idx}`}>
                         <td>{row.finYear}</td>
                         <td>{row.deptName || '—'}</td>
                         <td className="text-end">{row.nastiNo || 0}</td>
@@ -1367,7 +1019,6 @@ export default function WardWiseExpenditureReportPage() {
             </>
           )}
         </section>
-        </div>
       </div>
 
 

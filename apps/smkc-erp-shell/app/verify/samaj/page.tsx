@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'दस्तएवज सत्यापित | SMKMC',
 }
@@ -10,9 +12,9 @@ export default async function VerifySamajPage({
   searchParams: Promise<{ no?: string; dept?: string; fy?: string }>
 }) {
   const params = await searchParams
-  const no   = params.no   ?? ''
+  const no = params.no ?? ''
   const dept = params.dept ?? ''
-  const fy   = params.fy   ?? ''
+  const fy = params.fy ?? ''
   const isValid = !!(no && dept && fy)
 
   return (

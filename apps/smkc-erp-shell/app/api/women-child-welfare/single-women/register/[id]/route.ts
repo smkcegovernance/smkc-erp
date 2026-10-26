@@ -21,3 +21,8 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
   const { id } = await ctx.params
   return proxyWcwcRequest('PATCH', buildPath(id, '/status'), req)
 }
+
+export async function DELETE(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params
+  return proxyWcwcRequest('DELETE', buildPath(id, ''), req)
+}

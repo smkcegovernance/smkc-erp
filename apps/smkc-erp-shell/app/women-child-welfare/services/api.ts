@@ -154,8 +154,11 @@ export function updateRegistration(id: string, formData: Partial<FormData>): Pro
   return uploadForm('PUT', `${BASE}/register/${encodeURIComponent(id)}`, toMultipart(formData))
 }
 
-export function deleteRegistration(id: string): Promise<ApiResponse> {
-  return requestJson('DELETE', `${BASE}/register/${encodeURIComponent(id)}`)
+export function deleteRegistration(id: string, remarks?: string): Promise<ApiResponse> {
+  return requestJson('DELETE', `${BASE}/register/${encodeURIComponent(id)}`, {
+    remarks: remarks ?? '',
+    status: 'CANCELLED',
+  })
 }
 
 export function searchRegistrations(query: string, field = 'all'): Promise<ApiResponse> {

@@ -139,7 +139,7 @@ const ACTION_PRINT_STYLE: React.CSSProperties = {
 }
 
 export default function BudgetLiabilityReportPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [data, setData] = useState<LiabilityPayload | null>(null)
@@ -163,6 +163,7 @@ export default function BudgetLiabilityReportPage() {
   }, [])
 
   useEffect(() => {
+    setSidebarOpen(window.innerWidth > 720)
     loadReport()
   }, [loadReport])
 
@@ -253,9 +254,19 @@ export default function BudgetLiabilityReportPage() {
     <div style={{ display: 'flex', minHeight: '100vh', background: '#f0f4f8', fontFamily: "'Segoe UI', 'Noto Sans Devanagari', sans-serif" }}>
       <DeptSidebar deptKey="accounts" isOpen={sidebarOpen} onToggle={() => setSidebarOpen(v => !v)} />
 
-      <main style={{ flex: 1, minWidth: 0, height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        <div style={STICKY_TOP_PANEL_STYLE}>
+      <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <div className="report-content-scroll" style={{ padding: '12px 24px 28px 24px' }}>
+        <div className="report-top-panel" style={STICKY_TOP_PANEL_STYLE}>
           <nav className="dash-breadcrumb" aria-label="Breadcrumb">
+            <button
+              type="button"
+              className="report-sidebar-toggle-inline"
+              onClick={() => setSidebarOpen(v => !v)}
+              aria-label={sidebarOpen ? 'Hide sidebar menu' : 'Show sidebar menu'}
+            >
+              <i className={`bi ${sidebarOpen ? 'bi-layout-sidebar-inset-reverse' : 'bi-list'}`} aria-hidden="true" />
+              <span>{sidebarOpen ? 'Hide Menu' : 'Menu'}</span>
+            </button>
             <Link href="/" className="dash-breadcrumb-home">
               <i className="bi bi-house-door-fill" aria-hidden="true" /> Home
             </Link>
@@ -265,7 +276,7 @@ export default function BudgetLiabilityReportPage() {
             <span className="dash-breadcrumb-current">Budget Liability Report</span>
           </nav>
 
-          <div style={{
+          <div className="report-hero" style={{
             background: 'linear-gradient(135deg, #1a3a5c 0%, #112540 100%)',
             borderRadius: 16,
             padding: '22px 28px',
@@ -290,26 +301,10 @@ export default function BudgetLiabilityReportPage() {
                 ABAS budget entry based expenditure from 1-Apr to current date.
               </div>
             </div>
-            <button
-              type="button"
-              style={{
-                marginLeft: 'auto',
-                background: 'rgba(255,255,255,0.16)',
-                border: '1px solid rgba(255,255,255,0.3)',
-                color: '#fff',
-                borderRadius: 8,
-                padding: '6px 11px',
-                cursor: 'pointer',
-                fontSize: '0.85rem',
-              }}
-              onClick={() => setSidebarOpen(v => !v)}
-            >
-              <i className={`bi bi-layout-sidebar${sidebarOpen ? '-reverse' : ''}`} />
-            </button>
           </div>
 
           <div className="filters-panel no-print">
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
+            <div className="report-filter-row" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'end', gap: 12 }}>
               <div>
                 <label style={LABEL_STYLE}>Report Period</label>
                 <div style={{ background: '#eef5fb', color: '#334e68', border: '1px solid #d7e3ef', borderRadius: 10, padding: '9px 12px', fontSize: '0.86rem', fontWeight: 700 }}>
@@ -329,7 +324,7 @@ export default function BudgetLiabilityReportPage() {
                 <i className="bi bi-printer me-1" /> Print A4 / Save PDF
               </button>
             </div>
-            <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            <div className="report-meta-row" style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               <span style={{ background: '#ecfdf3', color: '#1f5137', border: '1px solid #ccefd9', borderRadius: 999, padding: '4px 10px', fontSize: '0.75rem', fontWeight: 700 }}>
                 {rowCountLabel}
               </span>
@@ -357,8 +352,6 @@ export default function BudgetLiabilityReportPage() {
             </div>
           )}
         </div>
-
-        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain', padding: '12px 24px 28px 24px' }}>
         <section className="card p-3 p-md-4 shadow-sm border-0" id="liability-report-sheet" style={{ borderRadius: 12, background: '#fff' }}>
 
           {loading && <div className="alert alert-info mb-0">Loading report...</div>}
@@ -370,12 +363,12 @@ export default function BudgetLiabilityReportPage() {
                 <table className="table table-bordered align-middle mb-0 report-table" style={{ minWidth: 980 }}>
                   <thead className="table-light">
                     <tr>
-                      <th style={{ minWidth: 110, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Financial Year</th>
-                      <th style={{ minWidth: 110, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Budget Code</th>
-                      <th style={{ minWidth: 360, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Account Head Name</th>
-                      <th className="text-end" style={{ minWidth: 160, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Total Budget Amount</th>
-                      <th className="text-end" style={{ minWidth: 170, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Total Expenditure</th>
-                      <th className="text-end" style={{ minWidth: 160, position: 'sticky', top: 0, zIndex: 5, background: '#f8fafc' }}>Budget Balance</th>
+                      <th style={{ minWidth: 110, background: '#f8fafc' }}>Financial Year</th>
+                      <th style={{ minWidth: 110, background: '#f8fafc' }}>Budget Code</th>
+                      <th style={{ minWidth: 360, background: '#f8fafc' }}>Account Head Name</th>
+                      <th className="text-end" style={{ minWidth: 160, background: '#f8fafc' }}>Total Budget Amount</th>
+                      <th className="text-end" style={{ minWidth: 170, background: '#f8fafc' }}>Total Expenditure</th>
+                      <th className="text-end" style={{ minWidth: 160, background: '#f8fafc' }}>Budget Balance</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -412,6 +405,62 @@ export default function BudgetLiabilityReportPage() {
       </main>
 
       <style jsx global>{`
+        .erp-shell-header {
+          position: static !important;
+        }
+
+        .dept-sidebar {
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          height: 100dvh !important;
+          z-index: 220 !important;
+          overflow: hidden !important;
+          box-shadow: none !important;
+        }
+
+        .dept-sidebar.open {
+          width: min(82vw, 280px) !important;
+          min-width: min(82vw, 280px) !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+          box-shadow: 10px 0 30px rgba(15, 23, 42, 0.22) !important;
+        }
+
+        .dept-sidebar-header {
+          position: static !important;
+        }
+
+        .dept-sidebar-nav {
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+        }
+
+        .dept-sidebar-backdrop {
+          display: block !important;
+          position: fixed !important;
+          inset: 0 !important;
+          background: rgba(15, 23, 42, 0.42) !important;
+          z-index: 219 !important;
+        }
+
+        .report-sidebar-toggle-inline {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          border: 1px solid #d7e3ef;
+          background: #ffffff;
+          color: #17324d;
+          border-radius: 999px;
+          padding: 6px 12px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          line-height: 1;
+          box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+          cursor: pointer;
+          margin-right: 8px;
+        }
+
         .report-kpi-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -439,15 +488,101 @@ export default function BudgetLiabilityReportPage() {
           color: #16324f;
         }
 
-        .report-table thead th {
-          position: sticky;
-          top: 0;
-          z-index: 2;
-          background: #eff4fa;
-        }
-
         .report-table tbody tr:nth-child(even) td {
           background: #fbfdff;
+        }
+
+        @media (max-height: 820px) {
+          .report-top-panel {
+            padding-bottom: 10px !important;
+          }
+
+          .report-content-scroll {
+            padding-top: 10px !important;
+          }
+
+          .report-top-panel .filters-panel > div {
+            gap: 8px !important;
+          }
+        }
+
+        @media (max-width: 1200px) {
+          .report-top-panel {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+          }
+
+          .report-content-scroll {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+          }
+        }
+
+        @media (max-width: 992px) {
+          .report-hero {
+            padding: 16px 18px !important;
+            border-radius: 12px !important;
+            flex-wrap: wrap !important;
+            align-items: flex-start !important;
+          }
+
+          .report-hero > button {
+            margin-left: 0 !important;
+          }
+
+          .report-filter-row {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+          }
+
+          .report-filter-row > * {
+            min-width: 0 !important;
+          }
+
+          .report-filter-row button {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .report-sidebar-toggle-inline {
+            padding: 6px 10px;
+            font-size: 0.76rem;
+            margin-right: 6px;
+          }
+
+          .report-top-panel {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+          }
+
+          .report-content-scroll {
+            padding: 8px 10px 20px !important;
+          }
+
+          .report-hero {
+            padding: 14px !important;
+            margin-bottom: 10px !important;
+          }
+
+          .report-hero h1 {
+            font-size: 1.08rem !important;
+          }
+
+          .report-filter-row {
+            grid-template-columns: 1fr !important;
+          }
+
+          .report-meta-row {
+            margin-top: 8px !important;
+          }
+
+          .report-content-scroll .table-responsive {
+            max-height: none !important;
+          }
         }
 
         @media print {

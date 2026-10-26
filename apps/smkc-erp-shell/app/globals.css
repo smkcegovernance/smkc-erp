@@ -1134,7 +1134,40 @@ body {
 
 /* ── Mobile backdrop ── */
 .dept-sidebar-backdrop {
-  display: none;
+  display: block;
+  position: fixed;
+  inset: 64px 0 0 0;
+  background: rgba(26, 37, 47, 0.24);
+  z-index: 80;
+}
+
+/* Floating sidebar toggle for collapsed state */
+.dept-sidebar-toggle-float {
+  position: fixed;
+  top: 88px;
+  left: 18px;
+  z-index: 110;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--color-heading);
+  box-shadow: 0 8px 22px rgba(26, 37, 47, 0.12);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.dept-sidebar-toggle-float:hover {
+  background: var(--surface-soft);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.dept-sidebar-toggle-float i {
+  font-size: 1.2rem;
 }
 
 /* ── Sidebar toggle button (in DashboardPage header area) ── */
@@ -2595,7 +2628,34 @@ body {
   }
 
   .erp-shell-header-inner {
-    padding: 0 1rem;
+    padding: 0.55rem 1rem;
+    min-height: 64px;
+    height: auto;
+    align-items: flex-start;
+  }
+
+  .erp-brand {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .erp-brand-text strong {
+    font-size: 0.94rem;
+  }
+
+  .erp-brand-text span {
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+
+  .profile-card {
+    gap: 0.35rem;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+  }
+
+  .lang-toggle-group {
+    margin-left: 0;
   }
 
   .profile-info {
@@ -2617,6 +2677,40 @@ body {
 }
 
 @media (max-width: 480px) {
+  .erp-shell-header-inner {
+    padding: 0.45rem 0.75rem;
+    gap: 0.6rem;
+  }
+
+  .erp-brand {
+    gap: 0.6rem;
+    flex: 1 1 150px;
+  }
+
+  .erp-brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .erp-brand-text strong {
+    font-size: 0.88rem;
+  }
+
+  .erp-brand-text span {
+    display: none;
+  }
+
+  .lang-toggle-btn {
+    padding: 0.16rem 0.48rem;
+    font-size: 0.68rem;
+  }
+
+  .header-icon-btn,
+  .admin-settings-trigger {
+    width: 30px;
+    height: 30px;
+  }
+
   .dept-grid {
     grid-template-columns: 1fr 1fr;
   }

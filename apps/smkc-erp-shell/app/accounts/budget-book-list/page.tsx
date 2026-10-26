@@ -25,6 +25,10 @@ interface BudgetEntry {
   deptCode: number
   deptName: string
   workName: string
+  previousFinalAmount?: number
+  revisedFinalAmount?: number
+  revisionRemark?: string
+  revisionDate?: string
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -127,7 +131,7 @@ export default function BudgetBookListPage() {
         const e = json.data as BudgetEntry
         const isPrimary = !e.status || e.status.toLowerCase() !== 'y'
         const remainingBefore = e.remainingBudgetAmount + e.proposedWorkAmount
-        const remainingAfterFinal = remainingBefore - (e.finalProposedWorkAmount || 0)
+        const remainingAfterFinal = e.remainingBudgetAmount - (e.finalProposedWorkAmount || 0)
 
         setPrintData({
           type: isPrimary ? 'primary' : 'final',
@@ -145,6 +149,10 @@ export default function BudgetBookListPage() {
           proposedAmount: isPrimary ? e.proposedWorkAmount : (e.finalProposedWorkAmount || 0),
           remainingAfter: isPrimary ? e.remainingBudgetAmount : remainingAfterFinal,
           entryDate: isPrimary ? e.entryDate : (e.finalEntryDate ?? e.entryDate),
+          previousFinalAmount: e.previousFinalAmount,
+          revisedFinalAmount: e.revisedFinalAmount,
+          revisionRemark: e.revisionRemark,
+          revisionDate: e.revisionDate,
         })
       } else {
         alert('नोंद माहिती लोड होत नाही.')

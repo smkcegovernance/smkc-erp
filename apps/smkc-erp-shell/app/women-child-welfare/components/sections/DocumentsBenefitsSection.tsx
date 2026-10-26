@@ -108,7 +108,6 @@ export default function DocumentsBenefitsSection({
     { code: 'AADHAAR_DOC', label: 'आधारकार्ड', field: 'aadhaarDoc' },
     { code: 'RATION_CARD_DOC', label: 'रेशनकार्ड', field: 'rationCardDoc' },
     { code: 'BANK_DOC', label: 'बँक खाते झेरॉक्स', field: 'bankDoc' },
-    { code: 'INCOME_CERTIFICATE_DOC', label: 'उत्पन्न दाखला / वार्षिक आय प्रमाणपत्र', field: 'incomeCertificateDoc' },
     { code: 'PHOTO_DOC', label: 'फोटो', field: 'photoDoc' },
   ]
 
@@ -522,6 +521,9 @@ export default function DocumentsBenefitsSection({
                   ) : (
                     <div className="form-text text-danger mb-1">ही फाइल उपलब्ध नाही. कृपया अपलोड करा.</div>
                   )}
+                  <div className="form-text mb-1" style={{ color: '#0f5fa8' }}>
+                    रेशन तपशील: क्रमांक {formData.rationCardNumber || '—'} · रंग {formData.rationCardColor || '—'}
+                  </div>
                   <input
                     type="file"
                     className={`form-control ${errors.rationCardDoc ? 'is-invalid' : ''}`}
@@ -552,25 +554,7 @@ export default function DocumentsBenefitsSection({
               </div>
               <div className="col-md-6">
                 <div className="upload-item">
-                  <label className="form-label">5) उत्पन्न दाखला / वार्षिक आय प्रमाणपत्र <span className="required">*</span></label>
-                  {uploadedDocCodes.has('INCOME_CERTIFICATE_DOC') ? (
-                    <div className="form-text text-success mb-1">आधीची फाइल उपलब्ध आहे. नव्या फाइलने री-अपलोड करू शकता.</div>
-                  ) : (
-                    <div className="form-text text-danger mb-1">ही फाइल उपलब्ध नाही. कृपया अपलोड करा.</div>
-                  )}
-                  <input
-                    type="file"
-                    className={`form-control ${errors.incomeCertificateDoc ? 'is-invalid' : ''}`}
-                    accept=".pdf,.jpg,.jpeg,.png"
-                    onChange={handleFileChange('incomeCertificateDoc')}
-                  />
-                  {getSelectedFileName('incomeCertificateDoc') ? <div className="form-text">निवडलेली फाइल: {getSelectedFileName('incomeCertificateDoc')}</div> : null}
-                  {errors.incomeCertificateDoc && <div className="invalid-feedback">{errors.incomeCertificateDoc}</div>}
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="upload-item">
-                  <label className="form-label">6) फोटो <span className="required">*</span></label>
+                  <label className="form-label">5) फोटो <span className="required">*</span></label>
                   {uploadedDocCodes.has('PHOTO_DOC') ? (
                     <div className="form-text text-success mb-1">आधीचा फोटो उपलब्ध आहे. नव्या फाइलने री-अपलोड करू शकता.</div>
                   ) : (

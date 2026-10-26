@@ -96,6 +96,15 @@ export const DEPARTMENTS: Department[] = [
     description: 'Administrative services & civic governance',
   },
   {
+    key: 'central-establishment-cell',
+    label: 'Central Establishment Cell',
+    route: '/central-establishment-cell',
+    icon: 'bi-diagram-3-fill',
+    color: '#0D6EFD',
+    colorBg: 'rgba(13, 110, 253, 0.08)',
+    description: 'Employee management, postings, hierarchy & establishment control',
+  },
+  {
     key: 'marriage',
     label: 'Marriage',
     route: '/marriage',
@@ -157,15 +166,6 @@ export const DEPARTMENTS: Department[] = [
     color: '#37474F',
     colorBg: 'rgba(55, 71, 79, 0.08)',
     description: 'Roads, infrastructure & civic works',
-  },
-  {
-    key: 'pms',
-    label: 'PMS',
-    route: '/pms',
-    icon: 'bi-wallet2',
-    color: '#1565C0',
-    colorBg: 'rgba(21, 101, 192, 0.08)',
-    description: 'Payroll processing, salary & employee compensation',
   },
   {
     key: 'audit-department',

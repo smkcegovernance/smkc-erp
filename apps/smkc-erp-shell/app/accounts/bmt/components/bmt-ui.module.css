@@ -1,0 +1,257 @@
+@font-face {
+  font-family: 'DVBW-TTyogeshEn';
+  src: local('DVBW-TTyogeshEn'), url('/fonts/DVBWYG3N.TTF') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.pageWrap {
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 420px at 8% -12%, rgba(192, 57, 43, 0.09), transparent 55%),
+    radial-gradient(900px 380px at 92% -8%, rgba(212, 175, 55, 0.14), transparent 52%),
+    #f3f6fa;
+}
+
+.mainArea {
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+}
+
+.hero {
+  color: #fff;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(128deg, #1a3a5c 0%, #112540 65%, #0f3556 100%);
+  box-shadow: 0 14px 34px rgba(17, 37, 64, 0.3);
+}
+
+.heroRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.heroIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.heroSubtitle {
+  margin-top: 3px;
+  opacity: 0.92;
+  font-size: 0.9rem;
+}
+
+.panel {
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(14, 43, 71, 0.06);
+  margin-bottom: 14px;
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: 210px 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.label {
+  font-size: 0.74rem;
+  color: #5e7388;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+.refreshBtn {
+  min-width: 124px;
+  font-weight: 600;
+}
+
+.switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.switchBtn {
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 0.46rem 0.92rem;
+}
+
+.contentCard {
+  border-radius: 14px;
+  border: 1px solid #dce6f1;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 52, 83, 0.08);
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #18324a;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.tablePanel {
+  border: 1px solid #dde6ef;
+  border-radius: 12px;
+  overflow: auto;
+  background: #fff;
+}
+
+.tablePanel thead tr {
+  background: #f7fafc;
+}
+
+.tablePanel th {
+  white-space: nowrap;
+  color: #3d4f60;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+
+.tablePanel td {
+  font-size: 0.82rem;
+  color: #24384d;
+  vertical-align: middle;
+}
+
+.legacyMarathiText {
+  font-family: 'DVBW-TTyogeshEn', 'Shivaji01', 'Shree Dev 0714', 'Kiran', 'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif;
+}
+
+.statCard {
+  border-radius: 14px;
+  border: 1px solid #d9e4ef;
+  padding: 16px;
+  background: linear-gradient(160deg, #ffffff 0%, #f7fbff 100%);
+}
+
+.statLabel {
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statValue {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-top: 6px;
+  color: #17324d;
+}
+
+.quickLinkBtn {
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.searchableSelect {
+  position: relative;
+}
+
+.searchableSelect input {
+  padding-right: 2.4rem;
+}
+
+.searchableSelectToggle {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #5e7388;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+}
+
+.searchableSelectList {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  background: #fff;
+  border: 1px solid #d5e1ea;
+  border-radius: 10px;
+  max-height: 250px;
+  overflow: auto;
+  box-shadow: 0 10px 24px rgba(18, 49, 76, 0.12);
+}
+
+.searchableSelectItem {
+  width: 100%;
+  border: none;
+  background: #fff;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.searchableSelectItem:hover {
+  background: #f7fbff;
+}
+
+.searchableSelectItem.active {
+  background: #ecf5ff;
+}
+
+.searchableSelectItem .code {
+  font-weight: 700;
+  color: #17324d;
+  white-space: nowrap;
+}
+
+.searchableSelectItem .name {
+  color: #516579;
+  font-size: 0.86rem;
+}
+
+.searchableSelectEmpty {
+  padding: 10px;
+  color: #7b8fa3;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 992px) {
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .refreshBtn {
+    width: 100%;
+  }
+}
