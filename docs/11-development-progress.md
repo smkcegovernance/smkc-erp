@@ -1,7 +1,7 @@
 # 11 — Development Progress
 
 **Last Updated:** 2026-12-02  
-**Current Phase:** Phase 1.7 — Admin Application Scrutiny and Mock Decision Workflow (Complete — Pending User Review)
+**Current Phase:** Phase 2 — Backend Development and Business Logic Architecture (Complete — Pending User Review)
 
 ---
 
@@ -40,3 +40,16 @@
 - Official MinGit `2.56.1.windows.1` installed locally under `%LOCALAPPDATA%\Programs\Git\cmd\git.exe` and added to User `Path` (already-running IDE/terminal sessions need a reload to pick up the updated `Path`; local Git repository initialized on `main` with no external remote configured or pushed).
 - Physical browser print dialog output for `/application/success` remains verified through `@media print` CSS rules & inspection rather than physical hardware print spooling.
 - **Next Gate:** Frontend Phase 1 (`1.1`–`1.7`) complete — await explicit user review, business rule sign-offs (`docs/12-pending-decisions.md`), and authorization before starting **Phase 2** backend / API / Oracle readiness work.
+
+---
+
+## Phase 2 Checklist (Backend Development and Business Logic Architecture)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Domain models, structured errors & policy config | Completed | `src/types/backend.ts`, `src/lib/backend/errors.ts`, `src/config/backend-policy.config.ts` (`PRODUCTION_DEFAULT_POLICY` fail-closed + `createSyntheticTestPolicy`) |
+| Repository interfaces & in-memory transaction adapter | Completed | `src/repositories/interfaces.ts`, `src/repositories/in-memory/in-memory-store.ts` (snapshot rollback & serialized tx queue; Oracle Phase 4 deferred) |
+| Server-side validation & domain services | Completed | `src/validations/backend-application.ts`, `src/services/*.service.ts` (12 services), `src/modules/backend-container.ts` (`import "server-only"`) |
+| Typed Next.js API Route Handlers & prod guards | Completed | `src/lib/backend/api-response.ts`, `/api/public/programmes`, `/api/public/courses`, `/api/public/courses/[slug]`, `/api/public/applications`, `/api/public/applications/track`, `/api/admin/*` |
+| Backend automated test suite & Phase 2 docs | Completed | `tests/backend-architecture.test.mjs`, `tests/helpers/register-backend-loader.mjs`, updated `README.md`, `docs/02`, `docs/03`, `docs/08`, `docs/09`, `docs/11` |
+| **Next Gate (Phase 3)** | Pending Approval | Await user review of Phase 2 before starting **Phase 3 — Authentication & Security** |

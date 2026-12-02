@@ -48,3 +48,10 @@ The following rules require formal SMKC departmental confirmation (tracked furth
 9. **Administrative approval hierarchy:** Single-tier admin approval vs course-wise reviewers + final approver roles.
 10. **SMS and email notifications:** Whether automated notifications are required and which municipal gateway is used.
 11. **Treatment of qualifications marked `अपेक्षित` vs `आवश्यक`:** Whether courses stating `अपेक्षित` (expected, e.g., 7th/8th pass) allow relaxation during scrutiny compared to `आवश्यक` (required, e.g., 10th/12th pass).
+
+---
+
+## 4. Phase 2 Server-Side Policy Classification (`src/config/backend-policy.config.ts`)
+
+- `PRODUCTION_DEFAULT_POLICY` keeps public submission, unverified tracking, administrative decisions, production reference allocation, and all unresolved `PD-01`–`PD-18` departmental items **disabled / fail-closed** (`REGISTRATION_UNAVAILABLE`, `UNAUTHORIZED_OPERATION`, `UNRESOLVED_MANDATORY_POLICY`).
+- `createSyntheticTestPolicy()` is explicitly flagged `isOfficialSmkcPolicy: false` and `environment: "synthetic_test"` solely for isolated automated backend testing of `BR-01`–`BR-10`, transaction rollback, idempotency, concurrency, scrutiny, and mandatory `BR-08` rejection reasons.

@@ -61,3 +61,17 @@ Phase 1.6–1.7 Admin Portal routes run strictly from in-memory session state (`
 - No login credential submission handler exists on `/admin/login` (inputs and Sign In remain disabled until `/api/auth/*` in Phase 2/3).
 - In Phase 1.7, criterion/document verification markings, optional remarks, and `SUBMITTED -> UNDER_REVIEW -> ACCEPTED | REJECTED` demonstration transitions update ephemeral browser React state only and reset cleanly on reload or **Reset Demonstration**.
 - **Phase 2+ Backend Scrutiny & Audit Contract Requirements:** Future Route Handlers (`POST /api/admin/applications/[id]/decision`, verification save endpoints) must execute inside atomic Oracle DB transactions generating authoritative server timestamps, verified officer IDs, immutable decision audit log rows, server-enforced mandatory non-empty `rejectionReason` (`BR-08`), final-state locks (no unauthorized reopening), and invariant course capacity counts (`BR-03`, `BR-04`).
+
+---
+
+## 6. Active Phase 2 Route Handlers & Fail-Closed Production Guards
+
+- **Structured Response & Error Envelope (`src/lib/backend/api-response.ts`, `src/lib/backend/errors.ts`):** All Phase 2 Route Handlers return `{ ok: true, data }` or `{ ok: false, error: { code, messageEn, messageMr, fieldErrors? } }` with zero stack traces, file paths, or internal error leaks.
+- **Public Read Endpoints:**
+  - `GET /api/public/programmes` — Returns configured programme summaries (`NOT_YET_OPEN`, `19` courses, `1,170` listed seats).
+  - `GET /api/public/courses` & `GET /api/public/courses/[slug]` — Returns validated Excel course catalog and detail metadata without exposing synthetic application counts.
+- **Fail-Closed Public Mutation / Tracking Endpoints:**
+  - `POST /api/public/applications` — Enforces `PRODUCTION_DEFAULT_POLICY` and fails closed (`403 REGISTRATION_UNAVAILABLE`) until Phase 3/4 and departmental schedule confirmation.
+  - `POST /api/public/applications/track` — Enforces `TrackingService` authorization boundary and fails closed (`403 UNAUTHORIZED_OPERATION`) until OTP/identity verification (`PD-06`) is approved.
+- **Development-Guarded Admin Endpoints (`assertDevelopmentApiPreviewEnabled()`):**
+  - `GET /api/admin/applications`, `GET /api/admin/reports`, `POST /api/admin/applications/[reference]/decision` — Strictly return `403 UNAUTHORIZED_OPERATION` outside local development mode (`isDevelopmentFormPreviewEnabled()`) and never trust client headers or query parameters for officer identity/authorization.

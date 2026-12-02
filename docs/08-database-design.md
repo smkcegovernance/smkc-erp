@@ -43,3 +43,15 @@ When Oracle integration is built in Phase 4, course application limits (`BR-01`â
 3. Insert the `APPLICATIONS` record with a unique generated Application Number.
 4. Increment `successful_count = successful_count + 1` and permanently set `is_closed = 1` when `successful_count = application_limit`.
 5. Commit atomically. Later application rejections must **never** decrement `successful_count` or reset `is_closed`.
+
+---
+
+## 4. Phase 2 Candidate Keys, Constraints & Idempotency Preparation (No Oracle DDL Yet)
+
+- **Candidate Primary & Unique Keys:**
+  - `PROGRAMMES`: PK `PROGRAMME_CODE` (unique `SLUG`).
+  - `COURSES`: PK `COURSE_CODE`, FK `PROGRAMME_CODE -> PROGRAMMES`, unique `(PROGRAMME_CODE, SLUG)` and `SR_NO`.
+  - `COURSE_CAPACITIES`: PK `COURSE_CODE`, FK `COURSE_CODE -> COURSES`, non-negative check constraints on `APPROVED_APPLICATION_LIMIT` and `RECEIVED_COUNT`.
+  - `APPLICATIONS`: PK `APPLICATION_ID`, unique `APPLICATION_NUMBER`, FK `(PROGRAMME_CODE, COURSE_CODE)`, unique `IDEMPOTENCY_KEY` (or dedicated `APPLICATION_IDEMPOTENCY` table storing `IDEMPOTENCY_KEY`, `PAYLOAD_HASH`, `APPLICATION_ID`, `CREATED_AT`).
+  - `APPLICATION_ELIGIBILITY_RESPONSES`, `APPLICATION_DOCUMENTS`, `APPLICATION_CRITERION_VERIFICATIONS`, `APPLICATION_DOCUMENT_VERIFICATIONS`, `APPLICATION_DECISIONS`, `APPLICATION_STATUS_HISTORY`, `AUDIT_LOGS`: FK `APPLICATION_ID -> APPLICATIONS` (append-only constraints on history and audit logs).
+- **Phase 4 Deferred Oracle Work:** Sequence objects (`SEQ_SMKC_APP_...`), `SELECT ... FOR UPDATE` row locking, durable idempotency persistence, and tamper-evident audit tables will be finalized and executed only after SMKC confirms `PD-01`â€“`PD-18` and provides a Dev/Test Oracle instance.

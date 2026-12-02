@@ -85,3 +85,12 @@ The directory structure and module boundaries prepare for 13 functional modules 
 | `server-only` | `0.0.1` | Enforces compile-time protection of server-only modules |
 
 > **Deployment Runtime Warning:** Existing SMKC servers may run an older Node.js version or Windows/Linux environment. Confirm target server Node.js (`>=20.9.0`) and Oracle client requirements before Phase 4–6.
+
+---
+
+## 5. Phase 2 Backend Service & Repository Architecture (Implemented)
+
+- **Strict Server-Only Boundary:** All Phase 2 backend services (`src/services/*.ts`), repository interfaces/adapters (`src/repositories/**`), server validation (`src/validations/backend-application.ts`), policy configuration (`src/config/backend-policy.config.ts`), API response helpers (`src/lib/backend/api-response.ts`), and module container (`src/modules/backend-container.ts`) enforce `import "server-only"` so server logic cannot leak into client bundles.
+- **Domain Services (`src/services/`):** `programme.service.ts`, `course.service.ts`, `capacity.service.ts`, `reference-number.service.ts`, `document.service.ts`, `audit.service.ts`, `application-processing.service.ts`, `acknowledgement.service.ts`, `tracking.service.ts`, `scrutiny.service.ts`, `decision.service.ts`, and `reporting.service.ts`.
+- **Repository & Transaction Abstraction (`src/repositories/`):** `interfaces.ts` defines clean Oracle-ready contracts (`IProgrammeRepository`, `ICourseRepository`, `ICapacityRepository`, `IApplicationRepository`, `IEligibilityResponseRepository`, `IDocumentMetadataRepository`, `IScrutinyRepository`, `IDecisionRepository`, `IAuditRepository`, `IReferenceSequenceRepository`, `IIdempotencyRepository`, and `ITransactionManager`).
+- **Isolated In-Memory Test Adapter (`src/repositories/in-memory/in-memory-store.ts`):** Provides snapshot-restore rollback and serialized transaction execution for automated tests only. Actual Oracle row locking (`SELECT ... FOR UPDATE`), isolation, and durability belong strictly to Phase 4.
