@@ -8,6 +8,10 @@ PREREQUISITES
      npm install -g pm2
      npm install -g pm2-windows-startup
      pm2-startup install
+3. IIS components for public HTTPS access on 8443:
+   - URL Rewrite module
+   - Application Request Routing (ARR)
+   - ARR Proxy enabled at server level
 
 
 STEP 1 - Allow PowerShell scripts (first time only, run as Administrator)
@@ -48,6 +52,7 @@ STEP 4 - Run deployment script
    - Copy env files to each app
    - Install runtime npm deps for each app (no build needed - already built)
    - Start both apps via PM2
+   - Run local health checks and show clear fix guidance if something fails
 
 
 STEP 5 - Open firewall ports
@@ -58,8 +63,9 @@ STEP 5 - Open firewall ports
 
 URLS
 ----
-   ERP Shell:        http://localhost:3000
-   Deposit Manager:  http://localhost:3000/depositmanager
+   Local ERP Shell:         http://localhost:3000
+   Local Deposit Manager:   http://localhost:3000/depositmanager
+   Public URL via IIS:      https://smkc.gov.in:8443
 
 
 PM2 COMMANDS
@@ -79,3 +85,4 @@ TROUBLESHOOTING
    Apps not starting   ->  pm2 logs
    Port in use         ->  netstat -ano | findstr :3000
    PM2 not auto-start  ->  pm2-startup install  then  pm2 save
+   Public 8443 fails   ->  Verify URL Rewrite + ARR + ARR Proxy enabled, then iisreset

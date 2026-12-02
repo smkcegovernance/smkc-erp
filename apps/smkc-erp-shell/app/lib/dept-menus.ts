@@ -27,6 +27,7 @@ export const DEPT_MENUS: DeptMenuMap = {
       items: [
         { key: 'primary-budget-entry', label: 'Primary Budget Entry', icon: 'bi-journal-plus' },
         { key: 'final-budget-entry',   label: 'Final Budget Entry',   icon: 'bi-journal-check' },
+        { key: 'final-budget-revision', label: 'Final Budget Revision', icon: 'bi-arrow-repeat' },
         { key: 'budget-book-list',     label: 'Budget Book List',     icon: 'bi-list-columns-reverse' },
         { key: 'budget-cap',           label: 'Budget Cap Settings',  icon: 'bi-shield-lock-fill' },
       ],
