@@ -1,0 +1,93 @@
+.backdrop {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--smkc-space-6) var(--smkc-space-4);
+  background-color: var(--smkc-bg-page);
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--smkc-surface-card);
+  border-radius: var(--smkc-radius-xl);
+  box-shadow: var(--smkc-shadow-card);
+  overflow: hidden;
+  border: 1px solid var(--smkc-border-soft);
+}
+
+.erpHeader {
+  position: relative;
+  overflow: hidden;
+  background: var(--smkc-gradient-header);
+  color: var(--smkc-text-inverse);
+  text-align: center;
+  padding: var(--smkc-space-8) var(--smkc-space-6) var(--smkc-space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--smkc-space-3);
+}
+
+.circleTopRight {
+  position: absolute;
+  top: -36px;
+  right: -32px;
+  width: 150px;
+  height: 150px;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-circle-overlay-light);
+  pointer-events: none;
+}
+
+.circleBottomRight {
+  position: absolute;
+  bottom: -24px;
+  right: -20px;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-circle-overlay-warm);
+  pointer-events: none;
+}
+
+.orgTitle {
+  position: relative;
+  margin: 0;
+  font-size: var(--smkc-font-size-base);
+  font-weight: var(--smkc-font-weight-semibold);
+  line-height: 1.4;
+  color: var(--smkc-text-inverse);
+}
+
+.portalName {
+  position: relative;
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: var(--smkc-font-weight-bold);
+  letter-spacing: 0.01em;
+  color: var(--smkc-text-inverse);
+}
+
+.utilityStrip {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--smkc-space-3) var(--smkc-space-6) var(--smkc-space-2);
+  background-color: var(--smkc-surface-card);
+}
+
+.goldRule {
+  height: 3px;
+  width: calc(100% - 3rem);
+  margin: 0 auto;
+  border: 0;
+  background: var(--smkc-gradient-gold-divider);
+}
+
+.formSlot {
+  padding: var(--smkc-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-4);
+}

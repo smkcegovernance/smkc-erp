@@ -1,0 +1,42 @@
+# 11 — Development Progress
+
+**Last Updated:** 2026-12-02  
+**Current Phase:** Phase 1.7 — Admin Application Scrutiny and Mock Decision Workflow (Complete — Pending User Review)
+
+---
+
+## Phase 0 through Phase 1.6 Checklists (Completed & Preserved)
+
+| Phase | Summary | Status |
+| --- | --- | --- |
+| Phase 0 | Workspace setup, Next.js `16.4.6` + strict TS, Modular Monolith, Excel 19-course validation, bilingual skeleton, `docs/01`–`12`, `AGENTS.md` | Completed |
+| Phase 1.1 | Unmodified `725×725` official logo, SMKC ERP red-and-gold design tokens (`tokens.css`), reusable UI & admin shell boundaries, `PublicHeader`/`PublicNav`/`PublicFooter` | Completed |
+| Phase 1.2 | Public homepage overview & stats (`19` courses, `1,170` listed seats, `30–45` days), 19-course searchable/filterable catalogue, shared `/apply` view | Completed |
+| Phase 1.3 | Reusable dynamic course detail pages (`/courses/[slug]`), all 96 criteria/notes verbatim, Driving legal note callout, preliminary document framework, Phase 1.2 `<dd>` CSS fix | Completed |
+| Phase 1.4 | Guarded `/apply/[slug]` six-step dynamic form prototype, criterion-linked questions, mock fixture attachment simulation, provisional declaration, read-only preview, prod build gate | Completed |
+| Phase 1.5 | Synthetic acknowledgement receipt (`/application/success`), A4 print styling, dev application tracking portal (`/track-application`) across 4 canonical statuses, prod build gate | Completed |
+| Phase 1.6 | Guarded Admin Login/Dashboard, Programme Master, 19-Course Master, filterable/sortable/paginated Applications Directory, deferred placeholders, receipt cross-course link fix, prod build gate | Completed |
+
+---
+
+## Phase 1.7 Checklist (Admin Application Scrutiny, Mock Decision Workflow & Common Navigation)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Scrutiny types, verification master & pure rules | Completed | `src/types/scrutiny.ts`, `src/config/scrutiny.config.ts` (`PENDING`/`VERIFIED`/`DISCREPANCY`/`NOT_APPLICABLE`), `src/lib/admin/scrutiny-logic.ts`, `src/lib/admin/scrutiny-data.ts` |
+| Shared synthetic fixture extension | Completed | `SYNTHETIC_SCRUTINY_DETAILS_BY_REF` in `src/mocks/application-fixtures.ts` (`DEMO-SMKC-2026-000001..000004`, masked non-PII, course criteria & attachment metadata, preserved counts `4` & capacity `1,170`) |
+| 10-section scrutiny route & UI | Completed | `/admin/applications/[reference]` + `not-found.tsx`, `AdminApplicationDetail`, `ApplicantInformationPanel`, `EligibilityVerificationPanel` (Driving legal note separated), `DocumentVerificationPanel`, watermarked `MockDocumentPreview`, `ScrutinySummary` |
+| Mock Accept / Reject workflow & session sync | Completed | `AdminMockStateProvider` (in-memory only), `ApplicationDecisionPanel`, `DecisionConfirmationDialog`, `RejectionReasonForm` (non-whitespace `BR-08`), `ApplicationDecisionHistory`, **Reset Demonstration** |
+| Common GoToTop & BackNavigation | Completed | `GoToTop.tsx` (`वर जा` / `Go to Top`, `>= 320px`, reduced motion, print hidden, single mount per portal), `BackNavigation.tsx` & `safe-back-navigation.ts` (validated internal fallbacks, filter/pagination/scroll restoration) |
+| Admin keyboard shortcut (`Alt + Shift + A`) | Completed | `src/config/keyboard-shortcuts.config.ts`, `AdminKeyboardShortcut.tsx` mounted once in `PublicLayout` (opens `/admin/login?lang=...` in new tab with `noopener,noreferrer`; ignores text entry, IME, open dialogs & repeated keydowns; zero visible public Admin UI) |
+| Automated tests, docs & browser/prod QA | Completed | `tests/scrutiny-navigation.test.mjs`, `tests/keyboard-shortcut.test.mjs`, updated `AGENTS.md`, `README.md`, `docs/*`, verified `courses:validate`, `test`, `typecheck`, `lint`, `build`, isolated prod `next start`, browser QA & `review-artifacts/phase-1.7/` |
+
+---
+
+## Environment & Tooling Notes Observed
+
+- Local Node.js `v24.12.0`, npm `11.6.2`; PowerShell executes via `npm.cmd`.
+- Node's `node --test` emits a non-fatal `MODULE_TYPELESS_PACKAGE_JSON` notice when reparsing imported `.ts` files as ES modules; kept `package.json` cleanly unchanged rather than altering project-wide module resolution.
+- Official MinGit `2.56.1.windows.1` installed locally under `%LOCALAPPDATA%\Programs\Git\cmd\git.exe` and added to User `Path` (already-running IDE/terminal sessions need a reload to pick up the updated `Path`; local Git repository initialized on `main` with no external remote configured or pushed).
+- Physical browser print dialog output for `/application/success` remains verified through `@media print` CSS rules & inspection rather than physical hardware print spooling.
+- **Next Gate:** Frontend Phase 1 (`1.1`–`1.7`) complete — await explicit user review, business rule sign-offs (`docs/12-pending-decisions.md`), and authorization before starting **Phase 2** backend / API / Oracle readiness work.

@@ -1,0 +1,394 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--smkc-bg-page);
+}
+
+/* -----------------------------------------------------------------------------
+ * Header (SMKC ERP Red Gradient + Decorative Circles + Gold Divider)
+ * -------------------------------------------------------------------------- */
+.header {
+  position: relative;
+  background: var(--smkc-gradient-header);
+  color: var(--smkc-text-inverse);
+  box-shadow: var(--smkc-shadow-header);
+  overflow: hidden;
+}
+
+.circleDecorOne {
+  position: absolute;
+  top: -64px;
+  right: -48px;
+  width: 210px;
+  height: 210px;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-circle-overlay-light);
+  pointer-events: none;
+}
+
+.circleDecorTwo {
+  position: absolute;
+  bottom: -48px;
+  right: 8%;
+  width: 140px;
+  height: 140px;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-circle-overlay-warm);
+  pointer-events: none;
+}
+
+.headerTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-3);
+  padding: var(--smkc-space-4) 0;
+}
+
+@media (min-width: 768px) {
+  .headerTop {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--smkc-space-4) 0;
+  }
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  gap: var(--smkc-space-3);
+  min-width: 0;
+  color: var(--smkc-text-inverse);
+  text-decoration: none;
+}
+
+.brandLink:hover {
+  color: var(--smkc-text-inverse);
+}
+
+.brandLink:focus-visible {
+  outline: var(--smkc-focus-outline-inverse);
+  border-radius: var(--smkc-radius-md);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.orgName {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-inverse-soft);
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .orgName {
+    font-size: var(--smkc-font-size-sm);
+  }
+}
+
+.portalTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-xl);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: 1.2;
+  color: var(--smkc-text-inverse);
+  letter-spacing: 0.01em;
+}
+
+.portalSubtitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-inverse-soft);
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .portalSubtitle {
+    font-size: var(--smkc-font-size-sm);
+  }
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--smkc-space-3);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .headerControls {
+    justify-content: flex-end;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Navigation Strip (White surface beneath gold divider, matching ERP layout)
+ * -------------------------------------------------------------------------- */
+.goldStrip {
+  height: 3px;
+  width: 100%;
+  background: var(--smkc-gradient-gold-divider);
+}
+
+.navBar {
+  background-color: var(--smkc-surface-card);
+  border-bottom: 1px solid var(--smkc-border-soft);
+  color: var(--smkc-text-primary);
+}
+
+.navBarInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileToggleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--smkc-space-2) 0;
+}
+
+@media (min-width: 768px) {
+  .mobileToggleBar {
+    display: none;
+  }
+}
+
+.mobileNavHeading {
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.menuToggleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--smkc-space-2);
+  min-height: 38px;
+  padding: 0.375rem 0.75rem;
+  font-family: inherit;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-primary);
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  cursor: pointer;
+}
+
+.menuToggleButton:hover {
+  border-color: var(--smkc-red-primary);
+  background-color: var(--smkc-surface-tint-red);
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--smkc-space-3) 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--smkc-space-1);
+}
+
+.navListOpen {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .navList {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--smkc-space-2);
+    padding: 0;
+  }
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--smkc-space-2);
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-primary);
+  text-decoration: none;
+  border-radius: var(--smkc-radius-md);
+  border-bottom: 3px solid transparent;
+  transition:
+    background-color var(--smkc-transition-fast),
+    color var(--smkc-transition-fast),
+    border-color var(--smkc-transition-fast);
+}
+
+@media (min-width: 768px) {
+  .navLink {
+    width: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0;
+  }
+}
+
+.navLink:hover {
+  background-color: var(--smkc-surface-tint-red);
+  color: var(--smkc-red-dark);
+}
+
+.navLinkActive {
+  background-color: var(--smkc-surface-tint-red);
+  color: var(--smkc-red-dark);
+  border-bottom-color: var(--smkc-red-primary);
+}
+
+@media (min-width: 768px) {
+  .navLinkActive {
+    background-color: transparent;
+    border-bottom-color: var(--smkc-red-primary);
+  }
+}
+
+.navBadge {
+  font-size: 0.6875rem;
+  font-weight: var(--smkc-font-weight-bold);
+  padding: 0.125rem 0.45rem;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-gold-soft-bg);
+  color: var(--smkc-gold-text);
+  border: 1px solid var(--smkc-gold-accent);
+}
+
+/* -----------------------------------------------------------------------------
+ * Main Content Surface
+ * -------------------------------------------------------------------------- */
+.main {
+  flex: 1;
+  padding: var(--smkc-space-6) 0 var(--smkc-space-10);
+}
+
+.noticeActions {
+  margin-top: var(--smkc-space-5);
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: var(--smkc-space-8) 0 var(--smkc-space-12);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Common Footer (Red & Gold Municipal Identity)
+ * -------------------------------------------------------------------------- */
+.footer {
+  background: var(--smkc-gradient-footer);
+  color: var(--smkc-text-inverse);
+  border-top: 3px solid var(--smkc-gold-accent);
+  padding: var(--smkc-space-8) 0 var(--smkc-space-6);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-6);
+}
+
+@media (min-width: 768px) {
+  .footerGrid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--smkc-space-8);
+  }
+}
+
+.footerHeading {
+  margin: 0 0 var(--smkc-space-2) 0;
+  font-size: var(--smkc-font-size-base);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-gold-light);
+}
+
+.footerText {
+  margin: 0 0 var(--smkc-space-2) 0;
+  font-size: var(--smkc-font-size-sm);
+  color: var(--smkc-text-inverse-soft);
+}
+
+.footerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+  font-size: var(--smkc-font-size-sm);
+  color: var(--smkc-text-inverse-soft);
+}
+
+.footerBottom {
+  margin-top: var(--smkc-space-6);
+  padding-top: var(--smkc-space-4);
+  border-top: 1px solid rgba(226, 210, 150, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-inverse-soft);
+}
+
+@media (min-width: 768px) {
+  .footerBottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .headerTop {
+    gap: var(--smkc-space-2);
+    padding: var(--smkc-space-3) 0;
+  }
+
+  .brandLink {
+    gap: var(--smkc-space-2);
+  }
+
+  .portalTitle {
+    font-size: 1.125rem;
+  }
+
+  .headerControls {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+/* Hide interactive website chrome when printing acknowledgement receipts */
+@media print {
+  .header,
+  .goldStrip,
+  .navBar,
+  .footer {
+    display: none !important;
+  }
+
+  .shell {
+    min-height: auto;
+    background-color: #ffffff !important;
+  }
+
+  .main {
+    padding: 0 !important;
+  }
+}

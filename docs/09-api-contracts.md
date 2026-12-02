@@ -1,0 +1,63 @@
+# 09 — API Contracts
+
+**Document Status:** PRELIMINARY DESIGN — NOT FINALIZED  
+**Active in Phase 0:** Only `GET /api/health` is implemented.
+
+---
+
+## 1. API Architecture Constraints
+
+- All backend APIs will be implemented strictly as **Next.js App Router Route Handlers** under `src/app/api/`.
+- No Express.js or separate backend framework is permitted.
+- Actual request/response payloads, authentication headers/cookies, and validation schemas remain **preliminary** until pending business rules and Phase 2 backend specifications are approved.
+
+---
+
+## 2. Active Phase 0 Endpoint
+
+### `GET /api/health`
+- **File:** [`src/app/api/health/route.ts`](../src/app/api/health/route.ts)
+- **Purpose:** Verifies Next.js Route Handler execution and confirms no production Oracle database connection is active.
+- **Response (`200 OK`):**
+  ```json
+  {
+    "status": "initialized",
+    "application": "SMKC e-Participation",
+    "phase": "Phase 0 — Project Initialization & Architecture Setup",
+    "databaseConnected": false
+  }
+  ```
+
+---
+
+## 3. Planned Route Handler Groups (Future Phases — Subject to Confirmation)
+
+| Route Prefix | Intended Phase | Planned Responsibility | Pending Dependencies |
+| --- | --- | --- | --- |
+| `/api/public/programmes` | Phase 2 | Read active programmes, courses & availability | Final registration date rules |
+| `/api/public/applications` | Phase 2 | Submit application & return unique Application No. | Duplicate rule, OTP, doc checklist, app number format |
+| `/api/public/applications/track` | Phase 2 | Secure status tracking lookup | Verification method (OTP / DOB / App No.) |
+| `/api/auth/*` | Phase 3 | Admin login, logout, session refresh | Session lifetime & account provisioning rules |
+| `/api/admin/courses/*` | Phase 2/3 | Course configuration & capacity status | Admin role permissions |
+| `/api/admin/applications/*` | Phase 2/3 | Search, filter, inspect docs, accept/reject (`rejectionReason` mandatory) | Approval hierarchy & correction workflow |
+| `/api/admin/reports/*` | Phase 2/3 | Course/status reporting & exports | Required report formats (Excel/PDF) |
+
+---
+
+## 4. Phase 1.4 & Phase 1.5 Preliminary Integration Notes (Future Phase 2+ Only)
+
+Phases 1.4 and 1.5 operate **strictly client-side with synthetic fixtures** and zero active submission, sequence-generation, or tracking API endpoints. When Phase 2 backend Route Handlers are implemented:
+- All frontend validations in [`src/validations/application-form.ts`](../src/validations/application-form.ts) (course slug, personal fields, residential proof selection, criterion-linked responses, file MIME types, byte size limits, and final declaration) must be re-executed authoritatively on the server.
+- **Confirmed Receipt & Application Number (`POST /api/public/applications`):** Real acknowledgement views must render strictly from a committed server transaction returning an authoritative reference number (proposed convention `SMKC-{PROGRAMME_CODE}-{YEAR}-{SEQUENCE}`, pending approval) — never browser timestamps or frontend counters.
+- **Controlled Status Disclosure (`GET` / `POST /api/public/applications/track`):** Production status lookup must enforce approved applicant identity verification (OTP / DOB / authorized rule) and strict data minimization (omitting Aadhaar, bank details, and private uploaded files) while disclosing administrative rejection reasons (`BR-08`) only for `REJECTED` records.
+- Document uploads (`PDF`, `JPG`, `PNG` within configured server byte limits) must write solely to private storage outside `public/` and never return public static paths.
+- Capacity limits (`संख्या`) and permanent closure must be enforced via atomic Oracle transactions (`SELECT ... FOR UPDATE` or conditional updates) rather than client flags.
+
+---
+
+## 5. Phase 1.6 & Phase 1.7 Admin Scrutiny & In-Memory Demonstration Notes
+
+Phase 1.6–1.7 Admin Portal routes run strictly from in-memory session state (`AdminMockStateProvider`) seeded by server-guarded module helpers (`getAdminPortalDataset` / `getInitialAdminScrutinyRecords`) with zero active `/api/admin/*` or `/api/auth/*` endpoints:
+- No login credential submission handler exists on `/admin/login` (inputs and Sign In remain disabled until `/api/auth/*` in Phase 2/3).
+- In Phase 1.7, criterion/document verification markings, optional remarks, and `SUBMITTED -> UNDER_REVIEW -> ACCEPTED | REJECTED` demonstration transitions update ephemeral browser React state only and reset cleanly on reload or **Reset Demonstration**.
+- **Phase 2+ Backend Scrutiny & Audit Contract Requirements:** Future Route Handlers (`POST /api/admin/applications/[id]/decision`, verification save endpoints) must execute inside atomic Oracle DB transactions generating authoritative server timestamps, verified officer IDs, immutable decision audit log rows, server-enforced mandatory non-empty `rejectionReason` (`BR-08`), final-state locks (no unauthorized reopening), and invariant course capacity counts (`BR-03`, `BR-04`).

@@ -1,0 +1,1032 @@
+{
+  "metadata": {
+    "sourceFile": "references/Kaushalya_Prashikshan_Course_Criteria.xlsx",
+    "worksheetName": "Course Criteria",
+    "organizationHeaderMr": "सांगली मिरज कुपवाड शहर महानगरपालिका",
+    "departmentHeaderMr": "महिला व बालविकास विभाग / समाजविकास विभाग",
+    "titleHeaderMr": "कौशल्य प्रशिक्षण कार्यक्रम – कोर्सनिहाय पात्रता निकष (Criteria)",
+    "extractedAtIso": "2026-11-30T00:00:00.000Z",
+    "totalCourses": 19,
+    "totalListedSeats": 1170,
+    "totalCriteriaAndNotes": 96,
+    "excelTotalRowLabel": "एकूण",
+    "excelTotalRowValue": 1170
+  },
+  "courses": [
+    {
+      "courseCode": "SMKC-SKILL-01",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 1,
+      "slug": "tally-basic",
+      "courseName": "Tally Basic",
+      "durationOriginal": "45 Days",
+      "durationDays": 45,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणकाचे प्राथमिक ज्ञान असणे आवश्यक.",
+          "textMr": "संगणकाचे प्राथमिक ज्ञान असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• अकाउंटिंग व फायनान्स क्षेत्रात आवड असावी.",
+          "textMr": "अकाउंटिंग व फायनान्स क्षेत्रात आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• बेसिक गणित व व्यवहारज्ञान असणे आवश्यक.",
+          "textMr": "बेसिक गणित व व्यवहारज्ञान असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• स्वयंरोजगार किंवा अकाउंटिंग क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "textMr": "स्वयंरोजगार किंवा अकाउंटिंग क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-02",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 2,
+      "slug": "gst-returns",
+      "courseName": "GST Returns",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 30,
+      "applicationLimit": 30,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• Tally Basic किंवा अकाउंटिंगचे प्राथमिक ज्ञान असणे आवश्यक.",
+          "textMr": "Tally Basic किंवा अकाउंटिंगचे प्राथमिक ज्ञान असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• GST व टॅक्सेशन क्षेत्रात काम करण्याची आवड असावी.",
+          "textMr": "GST व टॅक्सेशन क्षेत्रात काम करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणक व इंटरनेटचे प्राथमिक ज्ञान असावे.",
+          "textMr": "संगणक व इंटरनेटचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• अकाउंटिंग किंवा कर विवरणपत्र भरण्याच्या क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "textMr": "अकाउंटिंग किंवा कर विवरणपत्र भरण्याच्या क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-03",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 3,
+      "slug": "basic-graphics-designing",
+      "courseName": "Basic Graphics Designing",
+      "durationOriginal": "45 Days",
+      "durationDays": 45,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणक हाताळण्याचे प्राथमिक ज्ञान असावे.",
+          "textMr": "संगणक हाताळण्याचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• कला, चित्रकला व डिझायनिंगमध्ये आवड असावी.",
+          "textMr": "कला, चित्रकला व डिझायनिंगमध्ये आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• Photoshop / CorelDRAW शिकण्याची क्षमता असावी.",
+          "textMr": "Photoshop / CorelDRAW शिकण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• ग्राफिक डिझायनिंगद्वारे स्वयंरोजगार करण्याची इच्छा असावी.",
+          "textMr": "ग्राफिक डिझायनिंगद्वारे स्वयंरोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-04",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 4,
+      "slug": "digital-mantra-computer-typing",
+      "courseName": "Digital Mantra (Computer Typing)",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• मराठी, हिंदी किंवा इंग्रजी भाषेचे प्राथमिक ज्ञान असावे.",
+          "textMr": "मराठी, हिंदी किंवा इंग्रजी भाषेचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणक व कीबोर्ड हाताळण्याची आवड असावी.",
+          "textMr": "संगणक व कीबोर्ड हाताळण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• टायपिंगचा सराव करण्याची तयारी असावी.",
+          "textMr": "टायपिंगचा सराव करण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• कार्यालयीन कामकाज व डेटा एंट्री क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "textMr": "कार्यालयीन कामकाज व डेटा एंट्री क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-05",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 5,
+      "slug": "ms-office",
+      "courseName": "MS-Office",
+      "durationOriginal": "45 Days",
+      "durationDays": 45,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणकाचे प्राथमिक ज्ञान असावे.",
+          "textMr": "संगणकाचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• मराठी व इंग्रजी भाषेचे प्राथमिक ज्ञान असावे.",
+          "textMr": "मराठी व इंग्रजी भाषेचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• कार्यालयीन कामकाज, डेटा एंट्री व संगणकीय कामे शिकण्याची इच्छा असावी.",
+          "textMr": "कार्यालयीन कामकाज, डेटा एंट्री व संगणकीय कामे शिकण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• MS Word, Excel व PowerPoint शिकण्याची क्षमता असावी.",
+          "textMr": "MS Word, Excel व PowerPoint शिकण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-06",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 6,
+      "slug": "tailoring",
+      "courseName": "Tailoring",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 120,
+      "applicationLimit": 120,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• शिवणकामाची आवड असावी.",
+          "textMr": "शिवणकामाची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• हाताने व मशीनद्वारे काम करण्याची क्षमता असावी.",
+          "textMr": "हाताने व मशीनद्वारे काम करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• प्रशिक्षणादरम्यान नियमित उपस्थिती आवश्यक.",
+          "textMr": "प्रशिक्षणादरम्यान नियमित उपस्थिती आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• स्वतःचा शिवणकाम व्यवसाय सुरू करण्याची इच्छा असावी.",
+          "textMr": "स्वतःचा शिवणकाम व्यवसाय सुरू करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-07",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 7,
+      "slug": "mehndi-designing",
+      "courseName": "Mehndi Designing",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• चित्रकला व डिझाइनमध्ये आवड असावी.",
+          "textMr": "चित्रकला व डिझाइनमध्ये आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• हाताने बारीक कलाकुसर करण्याची क्षमता असावी.",
+          "textMr": "हाताने बारीक कलाकुसर करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• मेहंदी डिझाइनचे प्रशिक्षण घेण्याची इच्छा असावी.",
+          "textMr": "मेहंदी डिझाइनचे प्रशिक्षण घेण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• मेहंदी आर्टिस्ट म्हणून स्वयंरोजगार करण्याची इच्छा असावी.",
+          "textMr": "मेहंदी आर्टिस्ट म्हणून स्वयंरोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-08",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 8,
+      "slug": "cake-and-chocolate-making",
+      "courseName": "Cake & Chocolate Making",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• बेकिंग व खाद्यपदार्थ तयार करण्याची आवड असावी.",
+          "textMr": "बेकिंग व खाद्यपदार्थ तयार करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• स्वच्छता व अन्नसुरक्षेचे नियम पाळण्याची तयारी असावी.",
+          "textMr": "स्वच्छता व अन्नसुरक्षेचे नियम पाळण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• मोजमाप व पाककृती समजून घेण्याची क्षमता असावी.",
+          "textMr": "मोजमाप व पाककृती समजून घेण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• केक व चॉकलेट निर्मितीद्वारे व्यवसाय करण्याची इच्छा असावी.",
+          "textMr": "केक व चॉकलेट निर्मितीद्वारे व्यवसाय करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-09",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 9,
+      "slug": "home-appliances-basic-repair-and-handling",
+      "courseName": "Home Appliances Basic Repair & Handling",
+      "durationOriginal": "45 Days",
+      "durationDays": 45,
+      "seatCapacity": 30,
+      "applicationLimit": 30,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १० वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• इलेक्ट्रिकल व इलेक्ट्रॉनिक्स क्षेत्रात आवड असावी.",
+          "textMr": "इलेक्ट्रिकल व इलेक्ट्रॉनिक्स क्षेत्रात आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• प्राथमिक गणित व तांत्रिक बाबी समजण्याची क्षमता असावी.",
+          "textMr": "प्राथमिक गणित व तांत्रिक बाबी समजण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• उपकरणांची दुरुस्ती करण्याची आवड असावी.",
+          "textMr": "उपकरणांची दुरुस्ती करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• विद्युत सुरक्षेचे नियम पाळण्याची तयारी असावी.",
+          "textMr": "विद्युत सुरक्षेचे नियम पाळण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-10",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 10,
+      "slug": "hand-embroidery",
+      "courseName": "Hand Embroidery",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• शिवणकाम व कलाकुसरीची आवड असावी.",
+          "textMr": "शिवणकाम व कलाकुसरीची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• हाताने बारीक काम करण्याची क्षमता असावी.",
+          "textMr": "हाताने बारीक काम करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• विविध प्रकारचे टाके व भरतकाम शिकण्याची इच्छा असावी.",
+          "textMr": "विविध प्रकारचे टाके व भरतकाम शिकण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• भरतकामाद्वारे स्वयंरोजगार करण्याची इच्छा असावी.",
+          "textMr": "भरतकामाद्वारे स्वयंरोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-11",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 11,
+      "slug": "statewise-embroidery-jardosi-work",
+      "courseName": "Statewise Embroidery (Jardosi Work)",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• भरतकाम व पारंपरिक कलाकुसरीची आवड असावी.",
+          "textMr": "भरतकाम व पारंपरिक कलाकुसरीची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• हाताने बारीक व नाजूक काम करण्याची क्षमता असावी.",
+          "textMr": "हाताने बारीक व नाजूक काम करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• आरी वर्क व जरदोजी काम शिकण्याची तयारी असावी.",
+          "textMr": "आरी वर्क व जरदोजी काम शिकण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• कपड्यांवरील डिझायनिंगद्वारे व्यवसाय करण्याची इच्छा असावी.",
+          "textMr": "कपड्यांवरील डिझायनिंगद्वारे व्यवसाय करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-12",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 12,
+      "slug": "social-media-management-digital-marketing",
+      "courseName": "Social Media Management (Digital Marketing)",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणक व स्मार्टफोन वापरण्याचे ज्ञान असावे.",
+          "textMr": "संगणक व स्मार्टफोन वापरण्याचे ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• इंटरनेट व सोशल मीडिया प्लॅटफॉर्मचे प्राथमिक ज्ञान असावे.",
+          "textMr": "इंटरनेट व सोशल मीडिया प्लॅटफॉर्मचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• मराठी किंवा इंग्रजी भाषेत लेखन करण्याची क्षमता असावी.",
+          "textMr": "मराठी किंवा इंग्रजी भाषेत लेखन करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• डिजिटल मार्केटिंग व ऑनलाइन व्यवसाय क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "textMr": "डिजिटल मार्केटिंग व ऑनलाइन व्यवसाय क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-13",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 13,
+      "slug": "nail-art",
+      "courseName": "Nail Art",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• ब्युटी व फॅशन क्षेत्रात आवड असावी.",
+          "textMr": "ब्युटी व फॅशन क्षेत्रात आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• हाताने बारीक कलाकुसर करण्याची क्षमता असावी.",
+          "textMr": "हाताने बारीक कलाकुसर करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• स्वच्छता व निर्जंतुकीकरणाचे नियम पाळण्याची तयारी असावी.",
+          "textMr": "स्वच्छता व निर्जंतुकीकरणाचे नियम पाळण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• नेल आर्टिस्ट म्हणून स्वयंरोजगार करण्याची इच्छा असावी.",
+          "textMr": "नेल आर्टिस्ट म्हणून स्वयंरोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-14",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 14,
+      "slug": "mukhwas-making",
+      "courseName": "Mukhwas Making",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• खाद्यपदार्थ तयार करण्याची आवड असावी.",
+          "textMr": "खाद्यपदार्थ तयार करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• साहित्याचे मोजमाप व मिश्रण करण्याची क्षमता असावी.",
+          "textMr": "साहित्याचे मोजमाप व मिश्रण करण्याची क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• अन्नपदार्थांची स्वच्छता व साठवणूक याबाबत जागरूकता असावी.",
+          "textMr": "अन्नपदार्थांची स्वच्छता व साठवणूक याबाबत जागरूकता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• मुखवास निर्मिती व विक्रीचा व्यवसाय करण्याची इच्छा असावी.",
+          "textMr": "मुखवास निर्मिती व विक्रीचा व्यवसाय करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-15",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 15,
+      "slug": "generative-ai",
+      "courseName": "Generative AI",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "textMr": "किमान १२ वी उत्तीर्ण असणे आवश्यक.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• संगणक व स्मार्टफोन हाताळण्याचे ज्ञान असावे.",
+          "textMr": "संगणक व स्मार्टफोन हाताळण्याचे ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• इंटरनेट वापरण्याचे प्राथमिक ज्ञान असावे.",
+          "textMr": "इंटरनेट वापरण्याचे प्राथमिक ज्ञान असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• नवीन तंत्रज्ञान शिकण्याची आवड असावी.",
+          "textMr": "नवीन तंत्रज्ञान शिकण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• डिजिटल सेवा, कंटेंट क्रिएशन व ऑनलाइन कामाद्वारे रोजगार करण्याची इच्छा असावी.",
+          "textMr": "डिजिटल सेवा, कंटेंट क्रिएशन व ऑनलाइन कामाद्वारे रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-16",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 16,
+      "slug": "beauty-parlour",
+      "courseName": "Beauty Parlour",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 90,
+      "applicationLimit": 90,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• ब्युटी व वेलनेस क्षेत्रात आवड असावी.",
+          "textMr": "ब्युटी व वेलनेस क्षेत्रात आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• वैयक्तिक स्वच्छता व ग्राहकांशी संवाद साधण्याचे कौशल्य असावे.",
+          "textMr": "वैयक्तिक स्वच्छता व ग्राहकांशी संवाद साधण्याचे कौशल्य असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• प्रशिक्षणादरम्यान प्रात्यक्षिकांमध्ये सहभाग घेण्याची तयारी असावी.",
+          "textMr": "प्रशिक्षणादरम्यान प्रात्यक्षिकांमध्ये सहभाग घेण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• स्वतःचे ब्युटी पार्लर सुरू करण्याची किंवा या क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "textMr": "स्वतःचे ब्युटी पार्लर सुरू करण्याची किंवा या क्षेत्रात रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-17",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 17,
+      "slug": "cooking",
+      "courseName": "Cooking",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• स्वयंपाक करण्याची आवड असावी.",
+          "textMr": "स्वयंपाक करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• अन्नपदार्थांची स्वच्छता व सुरक्षितता राखण्याची तयारी असावी.",
+          "textMr": "अन्नपदार्थांची स्वच्छता व सुरक्षितता राखण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• विविध खाद्यपदार्थ तयार करण्याची आवड असावी.",
+          "textMr": "विविध खाद्यपदार्थ तयार करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• घरगुती खाद्यपदार्थ, टिफिन सर्व्हिस किंवा केटरिंग व्यवसाय करण्याची इच्छा असावी.",
+          "textMr": "घरगुती खाद्यपदार्थ, टिफिन सर्व्हिस किंवा केटरिंग व्यवसाय करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-18",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 18,
+      "slug": "driving",
+      "courseName": "Driving",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ८ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• मोटार वाहन चालविण्याची आवड व शारीरिक क्षमता असावी.",
+          "textMr": "मोटार वाहन चालविण्याची आवड व शारीरिक क्षमता असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• वाहतूक नियम व रस्ते सुरक्षेचे ज्ञान घेण्याची तयारी असावी.",
+          "textMr": "वाहतूक नियम व रस्ते सुरक्षेचे ज्ञान घेण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• वैध शिकाऊ वाहन परवाना (Learner's Licence) घेण्यासाठी आवश्यक पात्रता असावी.",
+          "textMr": "वैध शिकाऊ वाहन परवाना (Learner's Licence) घेण्यासाठी आवश्यक पात्रता असावी.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• वाहन चालविण्याचे प्रशिक्षण घेऊन रोजगार करण्याची इच्छा असावी.",
+          "textMr": "वाहन चालविण्याचे प्रशिक्षण घेऊन रोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 6,
+          "entryType": "note",
+          "rawLineMr": "• टीप : वाहन परवाना व इतर कायदेशीर अटी मोटार वाहन कायद्यानुसार पूर्ण करणे आवश्यक राहील.",
+          "textMr": "टीप : वाहन परवाना व इतर कायदेशीर अटी मोटार वाहन कायद्यानुसार पूर्ण करणे आवश्यक राहील.",
+          "marathiKeyword": "आवश्यक",
+          "requirementClassification": "required_aavashyak"
+        }
+      ]
+    },
+    {
+      "courseCode": "SMKC-SKILL-19",
+      "programmeCode": "SMKC-WCD-SKILL-2026",
+      "srNo": 19,
+      "slug": "hastkala-hand-craft",
+      "courseName": "Hastkala (Hand Craft)",
+      "durationOriginal": "30 Days",
+      "durationDays": 30,
+      "seatCapacity": 60,
+      "applicationLimit": 60,
+      "criteria": [
+        {
+          "order": 1,
+          "entryType": "criterion",
+          "rawLineMr": "• किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "textMr": "किमान ७ वी उत्तीर्ण असणे अपेक्षित.",
+          "marathiKeyword": "अपेक्षित",
+          "requirementClassification": "expected_apekshit"
+        },
+        {
+          "order": 2,
+          "entryType": "criterion",
+          "rawLineMr": "• हस्तकला व सजावटीच्या वस्तू तयार करण्याची आवड असावी.",
+          "textMr": "हस्तकला व सजावटीच्या वस्तू तयार करण्याची आवड असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 3,
+          "entryType": "criterion",
+          "rawLineMr": "• कल्पकता व कलात्मक कौशल्य असावे.",
+          "textMr": "कल्पकता व कलात्मक कौशल्य असावे.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 4,
+          "entryType": "criterion",
+          "rawLineMr": "• विविध साहित्य वापरून वस्तू तयार करण्याची तयारी असावी.",
+          "textMr": "विविध साहित्य वापरून वस्तू तयार करण्याची तयारी असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        },
+        {
+          "order": 5,
+          "entryType": "criterion",
+          "rawLineMr": "• हस्तकलेच्या वस्तूंचे उत्पादन व विक्री करून स्वयंरोजगार करण्याची इच्छा असावी.",
+          "textMr": "हस्तकलेच्या वस्तूंचे उत्पादन व विक्री करून स्वयंरोजगार करण्याची इच्छा असावी.",
+          "marathiKeyword": null,
+          "requirementClassification": "desirable_statement"
+        }
+      ]
+    }
+  ]
+}

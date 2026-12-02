@@ -1,0 +1,380 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-5);
+}
+
+/* -----------------------------------------------------------------------------
+ * Development-Only Banners & Reference Display
+ * -------------------------------------------------------------------------- */
+.demoBanner {
+  background-color: var(--smkc-gold-soft-bg);
+  border: 1px solid var(--smkc-gold-accent);
+  border-inline-start: 4px solid var(--smkc-red-primary);
+  border-radius: var(--smkc-radius-lg);
+  padding: var(--smkc-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+.referenceCard {
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  border-inline-start: 4px solid var(--smkc-red-primary);
+  border-radius: var(--smkc-radius-md);
+  padding: var(--smkc-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+.referenceRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--smkc-space-3);
+}
+
+.referenceCode {
+  font-family: var(--smkc-font-mono);
+  font-size: var(--smkc-font-size-lg);
+  font-weight: var(--smkc-font-weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--smkc-red-dark);
+  overflow-wrap: anywhere;
+}
+
+/* -----------------------------------------------------------------------------
+ * Printable A4 Acknowledgement Receipt
+ * -------------------------------------------------------------------------- */
+.receiptSheet {
+  position: relative;
+  background-color: var(--smkc-surface-card);
+  border: 2px solid var(--smkc-border-strong);
+  border-top: 5px solid var(--smkc-red-primary);
+  border-radius: var(--smkc-radius-lg);
+  padding: var(--smkc-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-4);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .receiptSheet {
+    padding: var(--smkc-space-6);
+  }
+}
+
+.watermarkStrip {
+  text-align: center;
+  padding: var(--smkc-space-2) var(--smkc-space-3);
+  background-color: var(--smkc-gold-soft-bg);
+  border: 2px dashed var(--smkc-red-primary);
+  border-radius: var(--smkc-radius-md);
+  color: var(--smkc-red-dark);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  letter-spacing: 0.04em;
+}
+
+.receiptHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--smkc-space-4);
+  padding-bottom: var(--smkc-space-4);
+  border-bottom: 2px solid var(--smkc-gold-accent);
+}
+
+.receiptBrandCluster {
+  display: flex;
+  align-items: center;
+  gap: var(--smkc-space-3);
+  min-width: 0;
+}
+
+.receiptOrgTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-red-dark);
+}
+
+.receiptDocHeading {
+  margin: 2px 0 0 0;
+  font-size: var(--smkc-font-size-xl);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.receiptDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-3);
+  margin: 0;
+  padding: var(--smkc-space-4);
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+}
+
+@media (min-width: 768px) {
+  .receiptDetailsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detailCell {
+  min-width: 0;
+}
+
+.detailCell dt {
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-muted);
+  font-weight: var(--smkc-font-weight-semibold);
+}
+
+.detailCell dd {
+  margin: 2px 0 0 0;
+  font-size: var(--smkc-font-size-sm);
+  color: var(--smkc-text-primary);
+  font-weight: var(--smkc-font-weight-bold);
+  overflow-wrap: break-word;
+}
+
+.instructionsPanel {
+  padding: var(--smkc-space-4);
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+}
+
+.instructionsTitle {
+  margin: 0 0 var(--smkc-space-2) 0;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.instructionsList {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-secondary);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--smkc-space-3);
+}
+
+/* -----------------------------------------------------------------------------
+ * Application Tracking Interface & Status Timeline
+ * -------------------------------------------------------------------------- */
+.lookupRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-3);
+  align-items: end;
+}
+
+@media (min-width: 768px) {
+  .lookupRow {
+    grid-template-columns: 1.5fr auto auto;
+  }
+}
+
+.sampleFixturesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-3);
+  margin-top: var(--smkc-space-3);
+}
+
+@media (min-width: 640px) {
+  .sampleFixturesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sampleFixturesGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.fixtureButton {
+  width: 100%;
+  text-align: start;
+  padding: var(--smkc-space-3);
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: inherit;
+  transition:
+    border-color var(--smkc-transition-fast),
+    background-color var(--smkc-transition-fast);
+}
+
+.fixtureButton:hover {
+  border-color: var(--smkc-red-primary);
+  background-color: var(--smkc-surface-tint-red);
+}
+
+.fixtureButtonActive {
+  border-color: var(--smkc-red-primary);
+  border-inline-start: 4px solid var(--smkc-red-primary);
+  background-color: var(--smkc-surface-tint-red);
+}
+
+.fixtureRef {
+  font-family: var(--smkc-font-mono);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.fixtureCourse {
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-secondary);
+}
+
+.timelineList {
+  list-style: none;
+  margin: var(--smkc-space-3) 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-3);
+}
+
+.timelineItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--smkc-space-3);
+  padding: var(--smkc-space-3);
+  border-radius: var(--smkc-radius-md);
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-soft);
+}
+
+.timelineMarker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--smkc-radius-pill);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  border: 1px solid currentColor;
+}
+
+.markerCompleted {
+  background-color: var(--smkc-status-success-bg);
+  color: var(--smkc-status-success-text);
+}
+
+.markerCurrent {
+  background-color: var(--smkc-status-warning-bg);
+  color: var(--smkc-status-warning-text);
+}
+
+.markerPending {
+  background-color: var(--smkc-surface-muted);
+  color: var(--smkc-text-muted);
+}
+
+.markerRejected {
+  background-color: var(--smkc-status-error-bg);
+  color: var(--smkc-status-error-text);
+}
+
+.timelineContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timelineHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--smkc-space-2);
+}
+
+.timelineTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.timelineMeta {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-muted);
+}
+
+.rejectionPanel {
+  padding: var(--smkc-space-4);
+  background-color: var(--smkc-status-error-bg);
+  border: 1px solid var(--smkc-status-error-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--smkc-radius-md);
+  color: var(--smkc-status-error-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+/* -----------------------------------------------------------------------------
+ * Print Stylesheet Helpers (Receipt Clean A4 Output)
+ * -------------------------------------------------------------------------- */
+.noPrint {
+  display: block;
+}
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+
+  .receiptSheet {
+    border: 1.5px solid #203044;
+    border-top: 4px solid #a92f23;
+    box-shadow: none !important;
+    padding: 12mm;
+    border-radius: 0;
+    background-color: #ffffff !important;
+  }
+
+  .watermarkStrip {
+    background-color: #ffffff !important;
+    border: 1.5px dashed #a92f23 !important;
+    color: #000000 !important;
+  }
+
+  .receiptDetailsGrid,
+  .referenceCard,
+  .instructionsPanel {
+    background-color: #ffffff !important;
+    border-color: #9aa6b2 !important;
+  }
+}

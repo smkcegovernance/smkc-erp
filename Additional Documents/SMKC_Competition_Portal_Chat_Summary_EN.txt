@@ -1,0 +1,142 @@
+SMKC COMPETITION / SKILL TRAINING APPLICATION PORTAL
+CHAT SUMMARY
+Date: 30 November 2026
+
+1. PROJECT BACKGROUND
+- A public web-based application portal is planned for Sangli-Miraj-Kupwad City Municipal Corporation (SMKC).
+- Based on the information currently available, the portal will include the skill training programme conducted through the Women and Child Development Department / Social Development Department.
+- The system should be designed to support multiple competitions, programmes and training initiatives in the future.
+- Each competition or programme should have its own page or menu entry. However, the system should use dynamic pages and configurable forms rather than writing separate code for every programme.
+
+2. CONFIRMED TECHNOLOGY STACK
+- HTML5
+- CSS3
+- JavaScript / TypeScript
+- Next.js (App Router)
+- Oracle Database
+- Node.js server-side functionality
+- Git / GitHub
+- Google Antigravity for AI-assisted / vibe coding
+
+3. TWO MAIN PARTS OF THE WEBSITE
+
+A. PUBLIC PORTAL
+- Home Page
+- Department / Programme Information
+- Competition and Training Course Listing
+- Separate Dynamic Details Page for each course
+- Relevant Application Form for each course
+- Document Upload Facility
+- Submission Confirmation and Unique Application Number
+- Application Status Tracking (proposed feature)
+
+B. ADMIN PORTAL
+- Secure Admin Login
+- Dashboard and Application Statistics
+- Competition / Course Management
+- View and Search Applications
+- Filters by Course and Status
+- View Applicant Details and Documents
+- Accept / Reject Applications
+- Mandatory Rejection Reason
+- Application History / Decision History
+- Reports and Export (proposed feature)
+
+4. DOCUMENTS FOR THE SKILL TRAINING PROGRAMME
+
+The following documents were identified for women applicants:
+- Aadhaar Card: stated as mandatory for identity and address verification.
+- PAN Card or Voter ID: secondary identity proof, if available.
+- School Leaving Certificate (LC) or Birth Certificate: age proof.
+- Educational marksheet / passing certificate according to the selected course.
+- Local Residence Proof: Ration Card, Electricity Bill, House Tax Receipt or Residence Certificate to verify residence within the Sangli, Miraj or Kupwad municipal limits.
+- Passport-size Photograph: 2 to 3 recent colour photographs, as specified.
+- Bank Passbook Copy: if stipend / financial assistance / training material support is provided.
+- Income Certificate / Ration Card Category / Caste Certificate: if applicable under the final municipal rules.
+- Signed Undertaking: regarding regular attendance and willingness to pursue employment / self-employment.
+
+Note: The department must confirm which documents are legally and administratively mandatory. Aadhaar and bank details are sensitive information; collect only what is necessary and restrict access appropriately.
+
+5. COURSE INFORMATION FROM THE EXCEL FILE
+
+Uploaded file: Kaushalya_Prashikshan_Course_Criteria.xlsx
+Sheet: Course Criteria
+
+The file lists 19 courses and a total of 1,170 seats.
+
+Course, Duration and Seats:
+1. Tally Basic — 45 Days — 60
+2. GST Returns — 30 Days — 30
+3. Basic Graphics Designing — 45 Days — 60
+4. Digital Mantra (Computer Typing) — 30 Days — 60
+5. MS-Office — 45 Days — 60
+6. Tailoring — 30 Days — 120
+7. Mehndi Designing — 30 Days — 60
+8. Cake & Chocolate Making — 30 Days — 60
+9. Home Appliances Basic Repair & Handling — 45 Days — 30
+10. Hand Embroidery — 30 Days — 60
+11. Statewise Embroidery (Jardosi Work) — 30 Days — 60
+12. Social Media Management (Digital Marketing) — 30 Days — 60
+13. Nail Art — 30 Days — 60
+14. Mukhwas Making — 30 Days — 60
+15. Generative AI — 30 Days — 60
+16. Beauty Parlour — 30 Days — 90
+17. Cooking — 30 Days — 60
+18. Driving — 30 Days — 60
+19. Hastkala (Hand Craft) — 30 Days — 60
+
+Total Seats: 1,170
+
+6. IMPORTANT NOTES ABOUT COURSE ELIGIBILITY
+- The Excel file includes educational qualifications as well as additional criteria such as interest, basic skills, willingness to learn, and willingness to pursue employment / self-employment.
+- Some courses use wording equivalent to “required” while others use “expected”. These terms must not be treated as identical without confirmation from the department.
+- The Driving course includes a note about Learner's Licence and applicable eligibility under motor vehicle rules.
+- The earlier discussion mentioned 16 courses, while the Excel file lists 19. The three additional courses in the Excel file are Cooking, Driving and Hastkala (Hand Craft).
+
+7. APPLICATION LIMIT – CONFIRMED DECISION
+- Accept only as many applications for each course as the number of seats specified for that course in the Excel file.
+- Once the application count for a course reaches its limit, applications for that course must close permanently.
+- Even if an application is rejected later, the vacated place must not be reopened for a new application.
+- Example: Tally Basic has a limit of 60. Once 60 applications have been received, applications close permanently.
+- Backend and database-level transaction-safe controls are required to prevent more than the allowed number of applications from being accepted when multiple people submit simultaneously.
+- The final technical rules must define how duplicate and failed submissions are counted.
+
+8. DEVELOPMENT APPROACH
+- Development will be carried out step by step using Google Antigravity.
+- Do not ask Antigravity to build the entire project with one large prompt.
+- Create a separate, specific prompt for each phase.
+- The user will share Antigravity output for review; after code review and testing, proceed to the next phase.
+- Do not perform unnecessary refactoring, add unrequested features, deploy, or change production databases without the user's explicit approval.
+
+9. DEVELOPMENT ORDER
+
+The user proposed this main sequence:
+1. Frontend
+2. Backend
+3. Authentication and Security
+4. Oracle Database Connection
+5. Integration and Testing
+6. SMKC Deployment
+
+Important technical note: While building the frontend first, define the preliminary data model and API contracts so the frontend does not need to be rewritten later. Use mock data initially. Enforce actual application limits only on the backend / database side.
+
+10. UI / UX AND LANGUAGE – CONFIRMED
+- Website language: Marathi + English (Bilingual).
+- UI / UX should follow the design, layout and user experience of the existing SMKC ERP as closely as possible.
+- Do not choose a separate Modern Municipal / Corporate / Cultural theme; the SMKC ERP is the design reference.
+- Actual design matching requires SMKC ERP screenshots, URL or other reference material.
+
+11. WHAT HAS NOT STARTED
+- Coding has not started yet.
+- No Oracle Database has been created or connected.
+- Authentication or production security implementation has not started.
+- No deployment has been performed.
+- First obtain the necessary information and design references, then begin Phase 1 Frontend Development.
+
+12. IMMEDIATE NEXT STEPS
+- Obtain SMKC ERP screenshots / URL / available UI reference.
+- Finalize the required pages and menus for the Public Portal and Admin Portal.
+- Confirm final application fields and document requirements for each course with the department.
+- Confirm whether each course's listed seat count is also the final application acceptance limit.
+- Finalize rules for duplicate applications, number of courses an applicant may select, application corrections, withdrawal, deadlines and eligibility verification.
+- Then prepare the Antigravity prompt for Phase 1 Frontend Development.

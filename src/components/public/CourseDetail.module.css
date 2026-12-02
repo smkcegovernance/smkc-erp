@@ -1,0 +1,515 @@
+.pageStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-5);
+}
+
+/* -----------------------------------------------------------------------------
+ * Breadcrumb Navigation
+ * -------------------------------------------------------------------------- */
+.breadcrumbNav {
+  padding: var(--smkc-space-2) var(--smkc-space-3);
+  background-color: var(--smkc-surface-card);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+}
+
+.breadcrumbList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--smkc-space-2);
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-secondary);
+}
+
+.breadcrumbItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--smkc-space-2);
+  min-width: 0;
+}
+
+.breadcrumbLink {
+  color: var(--smkc-text-link);
+  font-weight: var(--smkc-font-weight-semibold);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbSeparator {
+  color: var(--smkc-text-muted);
+  user-select: none;
+}
+
+.breadcrumbCurrent {
+  color: var(--smkc-text-primary);
+  font-weight: var(--smkc-font-weight-bold);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* -----------------------------------------------------------------------------
+ * Course Detail Header
+ * -------------------------------------------------------------------------- */
+.headerCard {
+  background-color: var(--smkc-surface-card);
+  border: 1px solid var(--smkc-border-soft);
+  border-top: 4px solid var(--smkc-red-primary);
+  border-radius: var(--smkc-radius-lg);
+  box-shadow: var(--smkc-shadow-sm);
+  padding: var(--smkc-space-5);
+}
+
+@media (min-width: 768px) {
+  .headerCard {
+    padding: var(--smkc-space-6);
+  }
+}
+
+.headerLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-4);
+}
+
+@media (min-width: 768px) {
+  .headerLayout {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.headerIdentity {
+  min-width: 0;
+  flex: 1;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--smkc-space-2);
+  margin-bottom: var(--smkc-space-2);
+}
+
+.programmeEyebrow {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--smkc-red-dark);
+}
+
+.serialChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--smkc-radius-sm);
+  background-color: var(--smkc-surface-tint-red);
+  border: 1px solid var(--smkc-border-red);
+  color: var(--smkc-red-dark);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--smkc-space-3);
+}
+
+.iconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--smkc-radius-md);
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  color: var(--smkc-red-primary);
+}
+
+.courseTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-2xl);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: var(--smkc-line-height-tight);
+  color: var(--smkc-text-primary);
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-width: 0;
+}
+
+.marathiSubtitle {
+  margin: var(--smkc-space-2) 0 0 0;
+  font-size: var(--smkc-font-size-md);
+  color: var(--smkc-text-secondary);
+  font-weight: var(--smkc-font-weight-semibold);
+}
+
+.reviewMicroNote {
+  margin: 2px 0 0 0;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-muted);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--smkc-space-3);
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------------------------
+ * Course Summary Grid & Primary Education Highlight
+ * -------------------------------------------------------------------------- */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-3);
+  margin: 0 0 var(--smkc-space-4) 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .summaryGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.summaryCell {
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  border-inline-start: 3px solid var(--smkc-gold-accent);
+  border-radius: var(--smkc-radius-md);
+  padding: var(--smkc-space-3) var(--smkc-space-4);
+  min-width: 0;
+}
+
+.summaryLabel {
+  display: block;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-muted);
+}
+
+.summaryValue {
+  display: block;
+  margin: 4px 0 0 0;
+  font-size: var(--smkc-font-size-base);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+  overflow-wrap: break-word;
+}
+
+.summarySubnote {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: var(--smkc-text-muted);
+}
+
+.educationSummaryPanel {
+  padding: var(--smkc-space-4);
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+.educationSummaryTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--smkc-space-2);
+}
+
+.panelHeadingLabel {
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--smkc-text-secondary);
+}
+
+.badgeRequired {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--smkc-radius-pill);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  background-color: var(--smkc-surface-tint-red);
+  border: 1px solid var(--smkc-border-red);
+  color: var(--smkc-red-dark);
+}
+
+.badgeExpected {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--smkc-radius-pill);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  background-color: var(--smkc-gold-soft-bg);
+  border: 1px solid var(--smkc-gold-accent);
+  color: var(--smkc-gold-text);
+}
+
+.badgeNeutral {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--smkc-radius-pill);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  background-color: var(--smkc-status-info-bg);
+  border: 1px solid var(--smkc-status-info-border);
+  color: var(--smkc-status-info-text);
+}
+
+.primaryCriterionText {
+  margin: 0;
+  font-size: var(--smkc-font-size-base);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-primary);
+}
+
+/* -----------------------------------------------------------------------------
+ * Complete Excel Eligibility Criteria & Driving Note
+ * -------------------------------------------------------------------------- */
+.sectionIntroSpacing {
+  margin-bottom: var(--smkc-space-4);
+}
+
+.criteriaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-3);
+}
+
+.criterionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--smkc-space-3);
+  padding: var(--smkc-space-3) var(--smkc-space-4);
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-subtle);
+  border-radius: var(--smkc-radius-md);
+}
+
+.criterionOrder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  flex-shrink: 0;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-surface-tint-red);
+  border: 1px solid var(--smkc-border-red);
+  color: var(--smkc-red-dark);
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+}
+
+.criterionContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-1);
+}
+
+.criterionMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--smkc-space-2);
+}
+
+.criterionText {
+  margin: 0;
+  font-size: var(--smkc-font-size-base);
+  color: var(--smkc-text-primary);
+  overflow-wrap: break-word;
+}
+
+.sourceReferenceText {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-muted);
+  overflow-wrap: break-word;
+}
+
+.specialNoteWrapper {
+  margin-top: var(--smkc-space-4);
+  padding: var(--smkc-space-4);
+  background-color: var(--smkc-status-warning-bg);
+  border: 1px solid var(--smkc-status-warning-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--smkc-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+.specialNoteHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--smkc-space-2);
+}
+
+.specialNoteTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-base);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-status-warning-text);
+}
+
+/* -----------------------------------------------------------------------------
+ * Preliminary Document Requirements
+ * -------------------------------------------------------------------------- */
+.docGroupsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-4);
+  margin-top: var(--smkc-space-4);
+}
+
+@media (min-width: 1024px) {
+  .docGroupsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.docGroupCard {
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  padding: var(--smkc-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-3);
+  min-width: 0;
+}
+
+.docGroupTitle {
+  margin: 0;
+  padding-bottom: var(--smkc-space-2);
+  border-bottom: 1px solid var(--smkc-border-subtle);
+  font-size: var(--smkc-font-size-md);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.docList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-3);
+}
+
+.docItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-1);
+  padding-bottom: var(--smkc-space-3);
+  border-bottom: 1px dashed var(--smkc-border-soft);
+}
+
+.docItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.docItemTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--smkc-space-2);
+}
+
+.docItemTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.docItemDesc {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-secondary);
+}
+
+.docAlternativesList {
+  margin: var(--smkc-space-1) 0 0 0;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-primary);
+}
+
+.docConfigNote {
+  margin: var(--smkc-space-1) 0 0 0;
+  padding: var(--smkc-space-2) var(--smkc-space-3);
+  border-radius: var(--smkc-radius-sm);
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-subtle);
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-secondary);
+}
+
+/* -----------------------------------------------------------------------------
+ * Instructions & Registration Status Action Row
+ * -------------------------------------------------------------------------- */
+.instructionsList {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+  color: var(--smkc-text-primary);
+  font-size: var(--smkc-font-size-sm);
+}
+
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--smkc-space-3);
+  margin-top: var(--smkc-space-4);
+}

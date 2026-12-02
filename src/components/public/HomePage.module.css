@@ -1,0 +1,61 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-6);
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-3);
+  margin: var(--smkc-space-4) 0;
+}
+
+@media (min-width: 640px) {
+  .metaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .metaGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metaBox {
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  padding: var(--smkc-space-3) var(--smkc-space-4);
+}
+
+.metaLabel {
+  display: block;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-muted);
+}
+
+.metaValue {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--smkc-font-size-base);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--smkc-space-3);
+  margin-top: var(--smkc-space-5);
+}
+
+.educationPanel {
+  margin-top: var(--smkc-space-4);
+  padding: var(--smkc-space-4);
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-subtle);
+  border-radius: var(--smkc-radius-md);
+}

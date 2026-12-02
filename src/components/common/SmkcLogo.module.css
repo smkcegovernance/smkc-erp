@@ -1,0 +1,49 @@
+.logoFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--smkc-radius-pill);
+  background-color: var(--smkc-surface-card);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  padding: 2px;
+}
+
+.logoImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.header {
+  width: 60px;
+  height: 60px;
+}
+
+.mobile {
+  width: 44px;
+  height: 44px;
+}
+
+.admin-login {
+  width: 88px;
+  height: 88px;
+  border-width: 4px;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.admin-sidebar {
+  width: 42px;
+  height: 42px;
+}
+
+@media (max-width: 639px) {
+  .header {
+    width: 46px;
+    height: 46px;
+  }
+}

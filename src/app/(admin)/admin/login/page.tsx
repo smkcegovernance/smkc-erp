@@ -1,0 +1,161 @@
+import Link from "next/link";
+import { AdminLoginShell } from "@/components/admin/AdminLoginShell";
+import { Button } from "@/components/common/Button";
+import { Alert, StatusBadge } from "@/components/common/Feedback";
+import {
+  FormField,
+  PasswordInput,
+  TextInput,
+} from "@/components/common/FormControls";
+import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+import ui from "@/components/common/ui.module.css";
+import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
+import { getServerLocaleContext } from "@/lib/i18n/server-locale";
+
+export const dynamic = "force-dynamic";
+
+interface AdminLoginPageProps {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}
+
+export default async function AdminLoginPage({
+  searchParams,
+}: AdminLoginPageProps) {
+  const resolvedSearchParams = await searchParams;
+  const { locale, dict } = await getServerLocaleContext(
+    resolvedSearchParams.lang
+  );
+  const previewEnabled = isDevelopmentFormPreviewEnabled();
+
+  return (
+    <main lang={locale}>
+      <AdminLoginShell
+        organizationName={dict.organization.name}
+        portalTitle={dict.adminPortal.portalTitle}
+        logoAlt={dict.accessibility.logoAlt}
+        languageSwitcherSlot={
+          <LanguageSwitcher
+            currentLocale={locale}
+            ariaLabel={dict.languageSwitch.ariaLabel}
+            englishLabel={dict.languageSwitch.english}
+            marathiLabel={dict.languageSwitch.marathi}
+            variant="erp"
+          />
+        }
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "0.5rem",
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
+              fontSize: "0.875rem",
+              fontWeight: 700,
+              color: "var(--smkc-text-primary)",
+            }}
+          >
+            {dict.adminPortal.loginSectionHeading}
+          </span>
+          <StatusBadge variant={previewEnabled ? "pending" : "closed"}>
+            {previewEnabled
+              ? dict.adminPortal.authPendingBadge
+              : dict.adminPortal.unavailableBadge}
+          </StatusBadge>
+        </div>
+
+        <Alert variant="info">{dict.adminPortal.authorizedPersonnelNotice}</Alert>
+
+        <FormField
+          id="admin-user-id"
+          label={dict.adminPortal.userIdLabel}
+          hint={dict.adminPortal.disabledCredentialHint}
+        >
+          <TextInput
+            id="admin-user-id"
+            name="userId"
+            disabled
+            aria-disabled="true"
+            placeholder={dict.adminPortal.userIdPlaceholder}
+            autoComplete="off"
+          />
+        </FormField>
+
+        <FormField
+          id="admin-password"
+          label={dict.adminPortal.passwordLabel}
+          hint={dict.adminPortal.disabledCredentialHint}
+        >
+          <PasswordInput
+            id="admin-password"
+            name="password"
+            disabled
+            aria-disabled="true"
+            placeholder={dict.adminPortal.passwordPlaceholder}
+            autoComplete="off"
+          />
+        </FormField>
+
+        <Button
+          variant="primary"
+          fullWidth
+          disabled
+          aria-disabled="true"
+        >
+          {dict.adminPortal.signInDisabledButton}
+        </Button>
+
+        {previewEnabled ? (
+          <div
+            style={{
+              marginTop: "0.5rem",
+              padding: "0.875rem",
+              borderRadius: "var(--smkc-radius-md)",
+              backgroundColor: "var(--smkc-gold-soft-bg)",
+              border: "1px solid var(--smkc-gold-accent)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.625rem",
+            }}
+          >
+            <strong style={{ fontSize: "0.82rem", color: "var(--smkc-text-primary)" }}>
+              {dict.adminPortal.devLoginPreviewTitle}
+            </strong>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "0.75rem",
+                color: "var(--smkc-text-secondary)",
+              }}
+            >
+              {dict.adminPortal.devLoginPreviewBody}
+            </p>
+            <Link
+              href={`/admin/dashboard?lang=${locale}`}
+              className={`${ui.btn} ${ui.btnOutline} ${ui.btnFullWidth}`}
+            >
+              {dict.adminPortal.openDashboardPreviewButton}
+            </Link>
+          </div>
+        ) : (
+          <Alert variant="warning">
+            {dict.adminPortal.loginUnavailableInProdNotice}
+          </Alert>
+        )}
+
+        <div style={{ textAlign: "center", paddingTop: "0.25rem" }}>
+          <Link
+            href={`/?lang=${locale}`}
+            style={{ fontSize: "0.82rem", fontWeight: 600 }}
+          >
+            {dict.adminPortal.backToPublicPortalButton}
+          </Link>
+        </div>
+      </AdminLoginShell>
+    </main>
+  );
+}

@@ -1,0 +1,319 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useState, type ReactNode } from "react";
+import { GoToTop } from "@/components/common/GoToTop";
+import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+import { SmkcLogo } from "@/components/common/SmkcLogo";
+import type { AdminNavSectionKey } from "@/types/admin";
+import type { CourseDetailViewModel } from "@/types/course";
+import type { SupportedLocale, TranslationDictionary } from "@/types/i18n";
+import type { ProgrammeDefinition } from "@/types/programme";
+import type { AdminScrutinyRecord } from "@/types/scrutiny";
+import { AdminMockStateProvider } from "./AdminMockStateProvider";
+import styles from "./AdminPortal.module.css";
+import { AdminPreviewNotice } from "./AdminPreviewNotice";
+
+interface AdminWorkspaceShellProps {
+  locale: SupportedLocale;
+  dict: TranslationDictionary;
+  initialScrutinyRecords: readonly AdminScrutinyRecord[];
+  programmes: readonly ProgrammeDefinition[];
+  courses: readonly CourseDetailViewModel[];
+  defaultProgrammeCode: string;
+  children: ReactNode;
+}
+
+interface SidebarNavItem {
+  key: AdminNavSectionKey;
+  href: string;
+  label: string;
+  icon: string;
+  isPlaceholder?: boolean;
+}
+
+export function AdminWorkspaceShell({
+  locale,
+  dict,
+  initialScrutinyRecords,
+  programmes,
+  courses,
+  defaultProgrammeCode,
+  children,
+}: AdminWorkspaceShellProps) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const activeStatusParam = searchParams.get("status");
+
+  const navItems: readonly SidebarNavItem[] = [
+    {
+      key: "dashboard",
+      href: "/admin/dashboard",
+      label: dict.adminPortal.nav.dashboard,
+      icon: "▦",
+    },
+    {
+      key: "programmes",
+      href: "/admin/programmes",
+      label: dict.adminPortal.nav.programmes,
+      icon: "◫",
+    },
+    {
+      key: "courses",
+      href: "/admin/courses",
+      label: dict.adminPortal.nav.courses,
+      icon: "▤",
+    },
+    {
+      key: "applications",
+      href: "/admin/applications",
+      label: dict.adminPortal.nav.applications,
+      icon: "☰",
+    },
+    {
+      key: "reports",
+      href: "/admin/reports",
+      label: dict.adminPortal.nav.reports,
+      icon: "▥",
+      isPlaceholder: true,
+    },
+    {
+      key: "users",
+      href: "/admin/users",
+      label: dict.adminPortal.nav.users,
+      icon: "◉",
+      isPlaceholder: true,
+    },
+    {
+      key: "settings",
+      href: "/admin/settings",
+      label: dict.adminPortal.nav.settings,
+      icon: "⚙",
+      isPlaceholder: true,
+    },
+  ];
+
+  const appSubLinks = [
+    {
+      label: dict.adminPortal.nav.appsAll,
+      href: `/admin/applications?lang=${locale}`,
+      active: pathname === "/admin/applications" && !activeStatusParam,
+    },
+    {
+      label: dict.adminPortal.nav.appsSubmitted,
+      href: `/admin/applications?status=SUBMITTED&lang=${locale}`,
+      active:
+        pathname === "/admin/applications" && activeStatusParam === "SUBMITTED",
+    },
+    {
+      label: dict.adminPortal.nav.appsUnderReview,
+      href: `/admin/applications?status=UNDER_REVIEW&lang=${locale}`,
+      active:
+        pathname === "/admin/applications" &&
+        activeStatusParam === "UNDER_REVIEW",
+    },
+    {
+      label: dict.adminPortal.nav.appsAccepted,
+      href: `/admin/applications?status=ACCEPTED&lang=${locale}`,
+      active:
+        pathname === "/admin/applications" && activeStatusParam === "ACCEPTED",
+    },
+    {
+      label: dict.adminPortal.nav.appsRejected,
+      href: `/admin/applications?status=REJECTED&lang=${locale}`,
+      active:
+        pathname === "/admin/applications" && activeStatusParam === "REJECTED",
+    },
+  ];
+
+  const activeNavItem = navItems.find((item) =>
+    pathname.startsWith(item.href)
+  );
+
+  return (
+    <AdminMockStateProvider
+      initialScrutinyRecords={initialScrutinyRecords}
+      programmes={programmes}
+      courses={courses}
+      defaultProgrammeCode={defaultProgrammeCode}
+    >
+      <div className={styles.workspaceShell} lang={locale}>
+      <header className={styles.adminHeader}>
+        <div className={styles.adminHeaderInner}>
+          <div className={styles.headerLeft}>
+            <button
+              type="button"
+              className={`${styles.sidebarToggleBtn} ${styles.mobileToggleBtn}`}
+              aria-label={dict.adminPortal.toggleSidebarLabel}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              <span aria-hidden="true">☰</span>
+              <span>{dict.adminPortal.menuButton}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`${styles.sidebarToggleBtn} ${styles.desktopToggleBtn}`}
+              aria-label={dict.adminPortal.toggleSidebarLabel}
+              aria-expanded={!sidebarCollapsed}
+              onClick={() => setSidebarCollapsed((prev) => !prev)}
+            >
+              <span aria-hidden="true">☰</span>
+              <span>{dict.adminPortal.menuButton}</span>
+            </button>
+
+            <SmkcLogo
+              variant="admin-sidebar"
+              alt={dict.accessibility.logoAlt}
+              priority
+            />
+
+            <div className={styles.brandText}>
+              <p className={styles.headerOrg}>
+                {dict.organization.name} — {dict.organization.portalTitle}
+              </p>
+              <p className={styles.headerTitle}>
+                {dict.adminPortal.portalTitle}
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.headerRight}>
+            <span className={styles.previewPill}>
+              {dict.adminPortal.previewModeBadge}
+            </span>
+
+            <span className={styles.userChip} title={dict.adminPortal.syntheticUserHint}>
+              <span aria-hidden="true">◎</span>
+              <span>{dict.adminPortal.syntheticUserDisplay}</span>
+            </span>
+
+            <LanguageSwitcher
+              currentLocale={locale}
+              ariaLabel={dict.languageSwitch.ariaLabel}
+              englishLabel={dict.languageSwitch.english}
+              marathiLabel={dict.languageSwitch.marathi}
+              variant="header"
+            />
+
+            <Link
+              href={`/admin/login?lang=${locale}`}
+              className={styles.exitLink}
+            >
+              {dict.adminPortal.exitPreviewButton}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <div
+        className={`${styles.workspaceBody} ${
+          sidebarCollapsed
+            ? styles.workspaceBodyCollapsed
+            : styles.workspaceBodyExpanded
+        }`}
+      >
+        <aside
+          className={`${styles.sidebar} ${
+            mobileMenuOpen ? styles.sidebarMobileOpen : ""
+          }`}
+          aria-label={dict.adminPortal.sidebarAriaLabel}
+        >
+          <ul className={styles.sidebarNavList}>
+            {navItems.map((item) => {
+              const isActive = pathname.startsWith(item.href);
+
+              return (
+                <li key={item.key}>
+                  <Link
+                    href={`${item.href}?lang=${locale}`}
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={item.label}
+                    title={item.label}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={
+                      isActive
+                        ? `${styles.sidebarLink} ${styles.sidebarLinkActive}`
+                        : styles.sidebarLink
+                    }
+                  >
+                    <span className={styles.sidebarClusterLeft}>
+                      <span className={styles.sidebarIcon} aria-hidden="true">
+                        {item.icon}
+                      </span>
+                      <span className={styles.sidebarLabel}>{item.label}</span>
+                    </span>
+
+                    {item.isPlaceholder ? (
+                      <span className={styles.upcomingPill}>
+                        {dict.navigation.upcomingBadge}
+                      </span>
+                    ) : null}
+                  </Link>
+
+                  {item.key === "applications" ? (
+                    <ul
+                      className={styles.sidebarSublist}
+                      aria-label={dict.adminPortal.nav.applicationsSubAria}
+                    >
+                      {appSubLinks.map((sub) => (
+                        <li key={sub.href}>
+                          <Link
+                            href={sub.href}
+                            aria-current={sub.active ? "page" : undefined}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={
+                              sub.active
+                                ? `${styles.sidebarSublink} ${styles.sidebarSublinkActive}`
+                                : styles.sidebarSublink
+                            }
+                          >
+                            <span>{sub.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
+
+        <main id="admin-main-content" className={styles.mainRegion}>
+          <nav
+            className={styles.breadcrumbStrip}
+            aria-label={dict.adminPortal.breadcrumbAriaLabel}
+          >
+            <Link
+              href={`/admin/dashboard?lang=${locale}`}
+              className={styles.breadcrumbLink}
+            >
+              {dict.adminPortal.portalShortTitle}
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span style={{ fontWeight: 700, color: "var(--smkc-text-primary)" }}>
+              {activeNavItem?.label ?? dict.adminPortal.nav.dashboard}
+            </span>
+          </nav>
+
+          <AdminPreviewNotice dict={dict} />
+
+          {children}
+        </main>
+      </div>
+
+      <GoToTop
+        label={dict.navigationAids.goToTopLabel}
+        ariaLabel={dict.navigationAids.goToTopAria}
+        tooltip={dict.navigationAids.goToTopTooltip}
+      />
+    </div>
+    </AdminMockStateProvider>
+  );
+}

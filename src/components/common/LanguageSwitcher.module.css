@@ -1,0 +1,47 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.switcherHeader {
+  padding: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--smkc-gold-accent);
+  border-radius: var(--smkc-radius-md);
+  box-shadow: var(--smkc-shadow-sm);
+}
+
+.switcherErp {
+  padding: 0;
+}
+
+.button {
+  min-width: 52px;
+  min-height: 32px;
+  padding: 0.25rem 0.625rem;
+  font-family: inherit;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: 1.2;
+  color: var(--smkc-text-primary);
+  background-color: var(--smkc-surface-card);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--smkc-transition-fast),
+    color var(--smkc-transition-fast),
+    border-color var(--smkc-transition-fast);
+}
+
+.button:hover:not([aria-pressed="true"]) {
+  background-color: var(--smkc-surface-tint-red);
+  border-color: var(--smkc-red-primary);
+}
+
+.buttonActive {
+  background-color: var(--smkc-red-action-accessible);
+  color: var(--smkc-text-inverse);
+  border-color: var(--smkc-red-dark);
+}

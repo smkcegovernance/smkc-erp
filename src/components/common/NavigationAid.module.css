@@ -1,0 +1,77 @@
+.goToTopButton {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--smkc-radius-pill);
+  background: var(--smkc-gradient-action);
+  color: var(--smkc-text-inverse);
+  border: 2px solid var(--smkc-gold-accent);
+  box-shadow: var(--smkc-shadow-md);
+  font-family: inherit;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--smkc-transition-fast),
+    background var(--smkc-transition-fast),
+    box-shadow var(--smkc-transition-fast);
+}
+
+.goToTopButton:hover {
+  background: var(--smkc-gradient-action-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--smkc-shadow-lg);
+}
+
+.goToTopButton:focus-visible {
+  outline: var(--smkc-focus-outline);
+  outline-offset: 3px;
+  box-shadow: var(--smkc-focus-ring);
+}
+
+@media (max-width: 639px) {
+  .goToTopButton {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goToTopButton {
+    transition: none;
+  }
+
+  .goToTopButton:hover {
+    transform: none;
+  }
+}
+
+:global(body:has([role="dialog"][aria-modal="true"])) .goToTopButton {
+  display: none !important;
+}
+
+@media print {
+  .goToTopButton {
+    display: none !important;
+  }
+}
+
+.backNavWrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.navIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}

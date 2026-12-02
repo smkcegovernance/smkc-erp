@@ -1,0 +1,92 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--smkc-bg-page);
+  color: var(--smkc-text-primary);
+  font-family: var(--smkc-font-sans);
+  font-size: var(--smkc-font-size-base);
+  line-height: var(--smkc-line-height-normal);
+  overflow-x: hidden;
+}
+
+/* Ensure Devanagari text maintains comfortable line height & clean wrapping */
+[lang="mr"] {
+  line-height: var(--smkc-line-height-devanagari);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--smkc-text-link);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--smkc-text-link-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--smkc-focus-outline);
+  outline-offset: 2px;
+  box-shadow: var(--smkc-focus-ring);
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: var(--smkc-space-2) var(--smkc-space-4);
+  background-color: var(--smkc-surface-card);
+  color: var(--smkc-text-primary);
+  border: 2px solid var(--smkc-gold-accent);
+  border-radius: var(--smkc-radius-sm);
+  font-weight: var(--smkc-font-weight-semibold);
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  left: var(--smkc-space-4);
+  top: var(--smkc-space-4);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .skipLink {
+    display: none !important;
+  }
+}

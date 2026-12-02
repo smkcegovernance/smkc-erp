@@ -1,0 +1,592 @@
+SMKC COMPETITION / SKILL TRAINING APPLICATION PORTAL
+COMPLETE PROJECT PLAN
+Working Plan – Requirements and Development Blueprint
+Date: 30 November 2026
+
+============================================================
+1. PROJECT OVERVIEW
+============================================================
+
+Proposed Project Name:
+SMKC Competition & Skill Training Application Portal
+
+Organization:
+Sangli-Miraj-Kupwad City Municipal Corporation (SMKC)
+
+Relevant Department:
+Women and Child Development Department / Social Development Department
+
+Objective:
+To provide a centralized public web-based system through which citizens can apply for competitions, initiatives and skill training programmes conducted by SMKC, while authorized staff can review applications, verify eligibility, and accept or reject applications.
+
+Initial Programme:
+Skill training programme for women.
+
+Future Expansion:
+The same system should support multiple competitions, programmes and training schemes. Each programme should have its own page and, where required, its own application form. However, the system should use a dynamic / configurable architecture rather than requiring separate code for every programme.
+
+============================================================
+2. CONFIRMED TECHNOLOGY STACK
+============================================================
+
+Frontend:
+- Next.js
+- React
+- TypeScript
+- HTML5
+- CSS3
+- Responsive UI
+
+Backend:
+- Next.js server-side functionality / API Routes or Route Handlers
+- Node.js runtime
+- Separate service layer for business logic and validation
+
+Database:
+- Oracle Database
+- node-oracledb is a possible Node.js driver. Final selection depends on the SMKC Oracle version and hosting environment.
+
+Development Tools:
+- Google Antigravity (AI-assisted / vibe coding)
+- Git
+- GitHub
+
+Important:
+- Do not connect directly to Oracle from the browser.
+- Keep database credentials only in server-side environment variables.
+- Do not perform development or testing on the production database.
+- Connect to the actual database only after SMKC provides a development / test database and required network access.
+
+============================================================
+3. DESIGN AND LANGUAGE REQUIREMENTS
+============================================================
+
+Language:
+- Marathi + English (Bilingual).
+
+UI / UX:
+- Follow the design language, layout, navigation, colours, typography, spacing, tables, forms and dashboard experience of the existing SMKC ERP as closely as possible.
+- Do not independently introduce a different theme or unnecessary design direction.
+- Inspect SMKC ERP screenshots, URL or official reference material before preparing the matching design system.
+- Support desktop, tablet and mobile layouts.
+- Use clear and accessible language for citizens.
+- Provide form labels and validation messages in both Marathi and English.
+
+============================================================
+4. SYSTEM MODULES
+============================================================
+
+A. PUBLIC PORTAL
+
+Proposed Pages / Modules:
+
+1. Home Page
+   - SMKC Branding
+   - Department Introduction
+   - Active / Available Competitions and Training Programmes
+   - Important Notices
+   - Clear Navigation to apply
+
+2. About Department
+   - Information about the Women and Child Development / Social Development Department
+   - Programme Objectives
+
+3. Competitions / Training Programmes
+   - Listing of all available programmes
+   - Separate Dynamic Page for each programme
+   - Programme name, duration, eligibility, seats and application status
+
+4. Programme / Course Details
+   - Course information
+   - Duration
+   - Defined seat count
+   - Educational eligibility
+   - Other criteria
+   - Required documents
+   - Apply Now / Applications Closed status
+
+5. Application Form
+   - Applicant personal information
+   - Contact information
+   - Address and local residence information
+   - Educational information
+   - Selected course
+   - Required document uploads
+   - Undertaking / Declaration
+   - Preview / confirmation before submission (to be finalized)
+
+6. Submission Confirmation
+   - Confirmation that the application was successfully received
+   - Unique Application Number
+   - Application receipt / print facility (proposed)
+
+7. Application Status Tracking
+   - View status using Application Number and secure verification (proposed).
+   - Ensure that another applicant's information cannot be accessed.
+
+8. Contact / Help
+   - Relevant department contact information
+   - Application process guidance
+
+B. ADMIN PORTAL
+
+1. Secure Admin Login
+2. Dashboard
+3. Competition / Course Management
+4. Application Management
+5. Application Search
+6. Course-wise Filters
+7. Status-wise Filters
+8. Application Detail View
+9. Uploaded Document Review
+10. Eligibility Verification
+11. Accept Application
+12. Reject Application (Mandatory Reason)
+13. Application Remarks
+14. Application Decision History
+15. Reports / Export
+16. Admin User / Role Management (based on permissions)
+
+Note:
+These are proposed modules. Final admin roles, permissions and workflow must be confirmed by the department.
+
+============================================================
+5. SKILL TRAINING COURSES – EXCEL SOURCE DATA
+============================================================
+
+Source File:
+Kaushalya_Prashikshan_Course_Criteria.xlsx
+Sheet:
+Course Criteria
+
+The file lists 19 courses and a total of 1,170 seats.
+
+Sr. No. | Course Name | Duration | Seats
+
+1  | Tally Basic | 45 Days | 60
+2  | GST Returns | 30 Days | 30
+3  | Basic Graphics Designing | 45 Days | 60
+4  | Digital Mantra (Computer Typing) | 30 Days | 60
+5  | MS-Office | 45 Days | 60
+6  | Tailoring | 30 Days | 120
+7  | Mehndi Designing | 30 Days | 60
+8  | Cake & Chocolate Making | 30 Days | 60
+9  | Home Appliances Basic Repair & Handling | 45 Days | 30
+10 | Hand Embroidery | 30 Days | 60
+11 | Statewise Embroidery (Jardosi Work) | 30 Days | 60
+12 | Social Media Management (Digital Marketing) | 30 Days | 60
+13 | Nail Art | 30 Days | 60
+14 | Mukhwas Making | 30 Days | 60
+15 | Generative AI | 30 Days | 60
+16 | Beauty Parlour | 30 Days | 90
+17 | Cooking | 30 Days | 60
+18 | Driving | 30 Days | 60
+19 | Hastkala (Hand Craft) | 30 Days | 60
+
+TOTAL SEATS: 1,170
+
+Important:
+- These are the course-wise numbers listed in the Excel file.
+- The department must confirm whether these are also the final approved admission capacities / application acceptance limits.
+- Preserve the criteria in the Excel file accurately. Do not independently change the distinction between terms such as “required” and “expected”.
+- Store the complete eligibility and criteria for each course in the course configuration.
+
+============================================================
+6. COURSE ELIGIBILITY AND CRITERIA
+============================================================
+
+The Excel file includes educational qualifications and additional criteria for each course. These include interest, basic skills, willingness to learn, safety / hygiene awareness and willingness to pursue employment or self-employment.
+
+Examples:
+- Tally Basic: Minimum 12th pass, basic computer knowledge, interest in accounting / finance, basic mathematics and transaction knowledge.
+- GST Returns: Minimum 12th pass, basic Tally or accounting knowledge, interest in GST / taxation.
+- Basic Graphics Designing: Minimum 10th pass, basic computer knowledge, interest in art / design.
+- Digital Mantra: Minimum 10th pass, basic Marathi / Hindi / English knowledge, willingness to use a keyboard.
+- MS-Office: Minimum 10th pass, basic computer knowledge, ability to learn Word / Excel / PowerPoint.
+- Tailoring: Minimum 7th pass expected, interest in sewing, regular attendance.
+- Mehndi Designing: Minimum 7th pass expected, interest in drawing and detailed artwork.
+- Cake & Chocolate Making: Minimum 8th pass expected, interest in baking, hygiene and food safety.
+- Home Appliances Basic Repair & Handling: Minimum 10th pass, interest in electrical / electronics work, electrical safety.
+- Hand Embroidery: Minimum 7th pass expected, interest in embroidery and detailed work.
+- Statewise Embroidery (Jardosi Work): Minimum 7th pass expected, interest in traditional craft and willingness to learn Jardosi.
+- Social Media Management: Minimum 12th pass, basic computer / smartphone and social media knowledge, writing ability.
+- Nail Art: Minimum 8th pass expected, interest in beauty / fashion, hygiene and sterilization.
+- Mukhwas Making: Minimum 8th pass expected, awareness of food preparation and storage.
+- Generative AI: Minimum 12th pass, basic computer / smartphone and internet knowledge.
+- Beauty Parlour: Minimum 8th pass expected, hygiene, customer communication and practical participation.
+- Cooking: Minimum 8th pass expected, interest in cooking and food safety.
+- Driving: Minimum 8th pass expected, interest / ability in driving, traffic rules and eligibility required for a Learner's Licence. Applicable motor vehicle rules apply.
+- Hastkala (Hand Craft): Minimum 7th pass expected, interest in handicrafts and making decorative items.
+
+Note:
+This is a summary. Preserve and use the complete criteria for every course from the original Excel file. Final eligibility decisions must follow the relevant department's rules.
+
+============================================================
+7. APPLICATION DOCUMENTS
+============================================================
+
+The following documents were identified for women applicants:
+
+A. Identity and Age Proof
+- Aadhaar Card – stated as mandatory for identity / address verification.
+- PAN Card or Voter ID – secondary identity proof, if available.
+- School Leaving Certificate (LC) or Birth Certificate – age proof.
+
+B. Educational Proof
+- Marksheet or Passing Certificate according to the selected course's eligibility.
+- Do not ask every applicant to submit every educational certificate.
+- Display the required documents dynamically according to the selected course.
+
+C. Local Residence Proof
+- Ration Card
+- Electricity Bill
+- House Tax Receipt
+- Residence Certificate
+These are intended to verify that the applicant resides within Sangli, Miraj or Kupwad municipal limits.
+
+D. Other Documents / Information
+- Passport-size Photograph – 2 to 3 recent colour photographs, as specified.
+- Bank Passbook Copy – if stipend / financial assistance / training material support applies.
+- Income Certificate / Ration Card Type / Caste Certificate – if applicable under final rules.
+- Signed Undertaking – regarding regular attendance and willingness to pursue employment / self-employment.
+
+Important Conditions:
+- Each course should have a configurable document checklist.
+- Admin configuration should distinguish mandatory, optional and conditional documents.
+- Validate file type and file size on the server side.
+- Do not expose sensitive documents through public URLs.
+- Collect only necessary Aadhaar / bank information and restrict access.
+- Do not finalize Aadhaar / bank fields as mandatory until the department confirms the requirement and applicable rules.
+
+============================================================
+8. APPLICATION CAPACITY – CONFIRMED BUSINESS RULE
+============================================================
+
+User-confirmed rule:
+
+“Once the specified number of applications has been received, applications for that course must close permanently.”
+
+Example:
+Tally Basic:
+- Limit: 60
+- Applications 1 to 60 may be accepted.
+- After the 60th application is successfully recorded, applications close permanently.
+- Even if an application is rejected later, the place must not reopen for another application.
+- The application window must not automatically reopen.
+
+The proposal is to apply each course's listed Excel count as its application limit.
+
+Technical Implementation:
+- Application Limit for each course.
+- Successful Application Count for each course.
+- Applications Open / Closed status.
+- Enforce the limit on the server side.
+- Use Oracle transactions / atomic updates / appropriate locking for concurrent requests.
+- Do not rely only on disabling the Apply button in the frontend.
+- An application exceeding the limit must not be saved.
+- Do not decrement the count after an application is rejected.
+- The department must clarify how duplicate / failed / incomplete submissions should be counted.
+
+Public UI:
+- Show Apply Now while applications are open.
+- When the limit is reached, show Applications Closed – Maximum Limit Reached.
+- Show Applied Count / Limit / Closed Status in the Admin Dashboard.
+
+============================================================
+9. PROPOSED DATA / DATABASE MODULES
+============================================================
+
+The final schema has not yet been designed. The following tables are an initial proposal:
+
+1. COMPETITIONS
+   - Basic information about competitions / programmes.
+
+2. COURSES
+   - Skill training course details, duration, seats and eligibility.
+
+3. COURSE_FORM_FIELDS
+   - Dynamic form fields for each course.
+
+4. COURSE_DOCUMENT_REQUIREMENTS
+   - Course-wise document requirements.
+
+5. APPLICANTS
+   - Applicant's basic information.
+
+6. APPLICATIONS
+   - Application, Application Number, Course, Submission Date and Status.
+
+7. APPLICATION_DOCUMENTS
+   - Secure metadata / storage references for uploaded documents.
+
+8. ADMIN_USERS
+   - Authorized users.
+
+9. ROLES
+   - Admin / Reviewer and other roles.
+
+10. APPLICATION_REMARKS
+    - Application comments / rejection reasons / correction notes.
+
+11. APPLICATION_HISTORY
+    - Status changes, decisions, decision-making staff member and timestamp.
+
+12. AUDIT_LOGS
+    - Audit trail of important admin actions.
+
+This list is preliminary. Before creating the actual Oracle schema, review data privacy, department workflow and hosting environment.
+
+============================================================
+10. PROPOSED FOLDER STRUCTURE
+============================================================
+
+smkc-competition-portal/
+|
+|-- public/
+|   |-- images/
+|   |-- logos/
+|   |-- documents/
+|
+|-- src/
+|   |-- app/
+|   |   |-- (public)/
+|   |   |   |-- page.tsx
+|   |   |   |-- competitions/
+|   |   |   |   |-- page.tsx
+|   |   |   |   |-- [slug]/
+|   |   |   |       |-- page.tsx
+|   |   |   |-- apply/
+|   |   |   |   |-- [slug]/
+|   |   |   |       |-- page.tsx
+|   |   |   |-- track-application/
+|   |   |
+|   |   |-- admin/
+|   |   |   |-- login/
+|   |   |   |-- dashboard/
+|   |   |   |-- competitions/
+|   |   |   |-- applications/
+|   |   |   |-- users/
+|   |   |
+|   |   |-- api/
+|   |       |-- competitions/
+|   |       |-- applications/
+|   |       |-- admin/
+|   |       |-- auth/
+|   |
+|   |-- components/
+|   |   |-- common/
+|   |   |-- public/
+|   |   |-- admin/
+|   |   |-- forms/
+|   |
+|   |-- lib/
+|   |   |-- db/
+|   |   |-- auth/
+|   |   |-- validations/
+|   |   |-- utils/
+|   |
+|   |-- services/
+|   |-- types/
+|   |-- styles/
+|
+|-- .env.example
+|-- package.json
+|-- README.md
+
+This is a proposed structure only. Final adjustments will follow the selected Next.js version and App Router conventions.
+
+============================================================
+11. DEVELOPMENT ROADMAP
+============================================================
+
+The user's selected main sequence:
+Frontend → Backend → Authentication & Security → Oracle Connection.
+
+PHASE 1 – FRONTEND DEVELOPMENT
+- Set up Next.js project.
+- Review SMKC ERP UI / UX reference.
+- Implement Marathi + English language support.
+- Public Home Page.
+- Department Information.
+- Course / Competition Listing.
+- 19 Dynamic Course Pages.
+- Course Details and Eligibility.
+- Dynamic Application Forms.
+- Dynamic Document Upload UI.
+- Submission Confirmation UI.
+- Application Tracking UI (if included in final scope).
+- Admin Login UI (mock).
+- Admin Dashboard UI (mock).
+- Application Review UI (mock).
+- Responsive Design.
+- Use Mock Data initially.
+
+PHASE 2 – BACKEND DEVELOPMENT
+- API Structure.
+- Request Validation.
+- Application Submission.
+- Unique Application Number Generation.
+- Course / Competition CRUD.
+- Application Retrieval.
+- Accept / Reject Workflow.
+- Mandatory Rejection Reason.
+- Application History.
+- Application Limit Enforcement.
+- Secure File Upload Handling.
+- Business Logic / Service Layer.
+
+PHASE 3 – AUTHENTICATION AND SECURITY
+- Admin Authentication.
+- Password Hashing.
+- Secure Session / Cookie Management.
+- Role-Based Access Control.
+- Protected Admin Routes.
+- Protected Admin APIs.
+- Input Validation.
+- Rate Limiting.
+- CSRF Protection (according to architecture).
+- Secure File Access.
+- Audit Logging.
+- Sensitive Data Protection.
+- Separate Public and Admin Permissions.
+
+PHASE 4 – ORACLE DATABASE INTEGRATION
+- Confirm SMKC Oracle version and connectivity.
+- Obtain Development / Test Database access.
+- Design Oracle schema.
+- Create tables, constraints and indexes.
+- Check node-oracledb compatibility.
+- Configure server-side connection pool.
+- Integrate CRUD operations.
+- Implement transaction management.
+- Implement atomic / transaction-safe application limit logic.
+- Replace mock data with Oracle data.
+
+PHASE 5 – INTEGRATION AND TESTING
+- Frontend + Backend Integration.
+- Oracle Integration Testing.
+- Form Validation.
+- Document Upload Testing.
+- Duplicate Submission Testing.
+- Application Limit Boundary Testing.
+- Concurrent Submission Testing.
+- Accept / Reject Testing.
+- Role / Permission Testing.
+- Unauthorized Access Testing.
+- Marathi / English UI Testing.
+- Mobile / Tablet / Desktop Testing.
+- Performance and Security Testing.
+
+PHASE 6 – SMKC DEPLOYMENT
+- Obtain SMKC hosting environment details.
+- Check server / runtime compatibility.
+- Verify Oracle network connectivity.
+- Configure environment variables.
+- Confirm HTTPS / domain / reverse proxy requirements.
+- Configure production database credentials.
+- Confirm backup and recovery process.
+- Deploy.
+- Perform production smoke testing.
+- Conduct User Acceptance Testing with the department.
+
+Important:
+Deployment must follow the authorized user / SMKC process. Do not change production hosting or databases without explicit approval.
+
+============================================================
+12. ANTIGRAVITY WORKFLOW
+============================================================
+
+Working Method:
+
+1. Finalize requirements and design references first.
+2. Prepare a clear Antigravity prompt for each phase.
+3. The user executes the prompt in Antigravity.
+4. The user shares output / screenshots / code changes for review.
+5. Perform code review and required testing.
+6. If issues exist, prepare a focused fix prompt within the approved scope.
+7. Start the next phase only after the current phase is reviewed.
+
+Antigravity Rules:
+- Do not build the entire project with one prompt.
+- Do not add features without user approval.
+- Avoid unnecessary refactoring.
+- Do not connect to production databases or deploy without approval.
+- Inspect existing project files before modifying them.
+- Report changes made and testing results for each phase.
+- Never hardcode secrets / credentials in source code.
+
+============================================================
+13. IMPORTANT OPEN QUESTIONS – CONFIRM BEFORE DEVELOPMENT
+============================================================
+
+The following points are not yet finalized. Do not make assumptions.
+
+1. SMKC ERP URL / Screenshots / UI Reference.
+2. Can an applicant select only one course or multiple courses?
+3. Can the same applicant apply for different courses?
+4. How should duplicate applications for the same course be prevented?
+5. Is there an applicant age limit?
+6. Which local residence proofs are finally accepted?
+7. Is Aadhaar strictly mandatory? Are alternative identity documents accepted?
+8. Final document list for each course.
+9. Some courses say educational qualification is “required” while others say “expected”. What is the final eligibility rule?
+10. Application start and closing dates.
+11. The permanent closure rule applies to all 19 courses; this is the current understanding.
+12. A rejected application does not reopen a seat; this is confirmed.
+13. Can applicants edit / correct an application after submission?
+14. Can applicants withdraw an application?
+15. Are Under Review / Needs Correction statuses required?
+16. Will one Admin make the final acceptance decision, or will different officers be responsible?
+17. Will each course have a separate Reviewer?
+18. Are SMS / Email notifications required?
+19. What should the Application Number format be?
+20. Should documents be stored on SMKC servers or in separate secure storage?
+21. Oracle Database version and hosting environment.
+22. Will SMKC provide a Development / Testing Database?
+23. Who will create Admin accounts?
+24. Which report formats are required: Excel / PDF / other?
+25. Is 1,170 the final approved training capacity?
+
+============================================================
+14. IMMEDIATE NEXT STEPS
+============================================================
+
+Step 1:
+Obtain SMKC ERP screenshots / URL / reference material.
+
+Step 2:
+Finalize the Page / Menu Structure for the Public Portal and Admin Portal.
+
+Step 3:
+Prepare final mapping of Excel criteria and documents for all 19 courses.
+
+Step 4:
+Confirm pending business rules with the department or official project information.
+
+Step 5:
+Define the preliminary data model and API contracts for the frontend.
+
+Step 6:
+Prepare the Antigravity prompt for Phase 1 Frontend Development.
+
+Step 7:
+Build and review the frontend step by step.
+
+============================================================
+15. PROJECT WORKING PRINCIPLES
+============================================================
+
+- Prioritize accuracy and the actual SMKC process.
+- Discuss first, then prepare the prompt, then implement.
+- Do not expand project scope without user approval.
+- Keep Public and Admin portals separate.
+- Provide Marathi + English bilingual support.
+- Match the existing SMKC ERP UI / UX.
+- Use a dynamic competition / course architecture.
+- Enforce application limits on the backend / database side.
+- Protect sensitive information.
+- Maintain an audit trail for important actions.
+- Start with mock data; integrate Oracle later.
+- Deploy to production only with proper authorization.
+
+END OF PROJECT PLAN

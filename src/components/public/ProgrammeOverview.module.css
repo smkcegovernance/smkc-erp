@@ -1,0 +1,92 @@
+.introSection {
+  background-color: var(--smkc-surface-card);
+  border: 1px solid var(--smkc-border-soft);
+  border-top: 4px solid var(--smkc-red-primary);
+  border-radius: var(--smkc-radius-lg);
+  box-shadow: var(--smkc-shadow-sm);
+  padding: var(--smkc-space-5);
+}
+
+@media (min-width: 768px) {
+  .introSection {
+    padding: var(--smkc-space-6);
+  }
+}
+
+.introHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--smkc-space-3);
+  margin-bottom: var(--smkc-space-3);
+}
+
+.deptMeta {
+  margin: 0 0 var(--smkc-space-1) 0;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-red-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--smkc-font-size-2xl);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: var(--smkc-line-height-tight);
+  color: var(--smkc-text-primary);
+}
+
+.introBody {
+  margin: 0 0 var(--smkc-space-4) 0;
+  font-size: var(--smkc-font-size-base);
+  color: var(--smkc-text-secondary);
+  max-width: 72ch;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--smkc-space-3);
+  margin-top: var(--smkc-space-4);
+}
+
+@media (min-width: 640px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--smkc-space-4);
+  }
+}
+
+.statItem {
+  background-color: var(--smkc-surface-muted);
+  border: 1px solid var(--smkc-border-soft);
+  border-inline-start: 3px solid var(--smkc-gold-accent);
+  border-radius: var(--smkc-radius-md);
+  padding: var(--smkc-space-3) var(--smkc-space-4);
+}
+
+.statValue {
+  display: block;
+  font-size: var(--smkc-font-size-xl);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: 1.25;
+  color: var(--smkc-red-dark);
+}
+
+.statLabel {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-text-primary);
+}
+
+.statNote {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-muted);
+}

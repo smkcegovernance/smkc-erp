@@ -1,0 +1,492 @@
+/*
+ * =============================================================================
+ * Reusable UI Component Primitives (Derived from SMKC ERP Design System)
+ * =============================================================================
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--smkc-container-max);
+  margin: 0 auto;
+  padding: 0 var(--smkc-space-4);
+}
+
+.containerNarrow {
+  width: 100%;
+  max-width: var(--smkc-container-narrow);
+  margin: 0 auto;
+  padding: 0 var(--smkc-space-4);
+}
+
+@media (min-width: 768px) {
+  .container,
+  .containerNarrow {
+    padding: 0 var(--smkc-space-6);
+  }
+}
+
+.goldDivider {
+  height: 3px;
+  width: 100%;
+  background: var(--smkc-gradient-gold-divider);
+  border: 0;
+  margin: 0;
+}
+
+/* -----------------------------------------------------------------------------
+ * Page Heading
+ * -------------------------------------------------------------------------- */
+.pageHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--smkc-space-4);
+  padding-bottom: var(--smkc-space-4);
+  border-bottom: 2px solid var(--smkc-gold-accent);
+  margin-bottom: var(--smkc-space-6);
+}
+
+.pageEyebrow {
+  margin: 0 0 var(--smkc-space-1) 0;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--smkc-red-dark);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-2xl);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: var(--smkc-line-height-tight);
+  color: var(--smkc-text-primary);
+}
+
+.pageSubtitle {
+  margin: var(--smkc-space-2) 0 0 0;
+  font-size: var(--smkc-font-size-base);
+  color: var(--smkc-text-secondary);
+}
+
+.pageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--smkc-space-2);
+}
+
+/* -----------------------------------------------------------------------------
+ * Buttons (ERP Red Gradient Action, Secondary, Outline, Disabled)
+ * -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--smkc-space-2);
+  min-height: 42px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--smkc-radius-md);
+  font-family: inherit;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-semibold);
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background var(--smkc-transition-fast),
+    border-color var(--smkc-transition-fast),
+    box-shadow var(--smkc-transition-fast),
+    transform var(--smkc-transition-fast);
+}
+
+.btnFullWidth {
+  width: 100%;
+}
+
+.btnPrimary {
+  background: var(--smkc-gradient-action);
+  color: var(--smkc-text-inverse);
+  box-shadow: var(--smkc-shadow-button);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--smkc-gradient-action-hover);
+  color: var(--smkc-text-inverse);
+}
+
+.btnSecondary {
+  background-color: var(--smkc-surface-muted);
+  color: var(--smkc-text-primary);
+  border-color: var(--smkc-border-soft);
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background-color: var(--smkc-bg-page-subtle);
+  border-color: var(--smkc-border-strong);
+}
+
+.btnOutline {
+  background-color: var(--smkc-surface-card);
+  color: var(--smkc-red-dark);
+  border-color: var(--smkc-red-primary);
+}
+
+.btnOutline:hover:not(:disabled) {
+  background-color: var(--smkc-surface-tint-red);
+  border-color: var(--smkc-red-dark);
+}
+
+.btn:disabled,
+.btnDisabled {
+  background: var(--smkc-disabled-bg);
+  color: var(--smkc-disabled-text);
+  border-color: var(--smkc-disabled-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------------------------
+ * Cards
+ * -------------------------------------------------------------------------- */
+.card {
+  background-color: var(--smkc-surface-card);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-lg);
+  box-shadow: var(--smkc-shadow-sm);
+  padding: var(--smkc-space-5);
+}
+
+.cardElevated {
+  background-color: var(--smkc-surface-elevated);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-xl);
+  box-shadow: var(--smkc-shadow-card);
+  padding: var(--smkc-space-6);
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--smkc-space-3);
+  padding-bottom: var(--smkc-space-3);
+  margin-bottom: var(--smkc-space-4);
+  border-bottom: 1px solid var(--smkc-border-subtle);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--smkc-font-size-md);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+}
+
+.cardBody {
+  color: var(--smkc-text-secondary);
+}
+
+/* -----------------------------------------------------------------------------
+ * Form Controls (Matching SMKC ERP Inputs & Labels)
+ * -------------------------------------------------------------------------- */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+.fieldLabel {
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--smkc-text-primary);
+}
+
+.requiredMark {
+  color: var(--smkc-red-dark);
+  margin-inline-start: 2px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  font-family: inherit;
+  font-size: var(--smkc-font-size-base);
+  color: var(--smkc-text-primary);
+  background-color: var(--smkc-input-bg);
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  transition:
+    background-color var(--smkc-transition-fast),
+    border-color var(--smkc-transition-fast),
+    box-shadow var(--smkc-transition-fast);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--smkc-text-muted);
+}
+
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled) {
+  background-color: var(--smkc-input-bg-hover);
+  border-color: var(--smkc-border-strong);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  background-color: var(--smkc-input-bg-focus);
+  border-color: var(--smkc-red-primary);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  background-color: var(--smkc-disabled-bg);
+  color: var(--smkc-disabled-text);
+  border-color: var(--smkc-disabled-border);
+  cursor: not-allowed;
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.inputPasswordWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputPasswordWrap .input {
+  padding-inline-end: 2.75rem;
+}
+
+.inputPasswordIcon {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--smkc-text-muted);
+  pointer-events: none;
+}
+
+.choiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--smkc-space-2);
+}
+
+.choiceRow {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--smkc-space-2);
+  font-size: var(--smkc-font-size-sm);
+  color: var(--smkc-text-primary);
+  cursor: pointer;
+}
+
+.checkbox,
+.radio {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--smkc-red-primary);
+  flex-shrink: 0;
+}
+
+.fieldHint {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  color: var(--smkc-text-muted);
+}
+
+.validationError {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-status-error-text);
+}
+
+.validationSuccess {
+  margin: 0;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-semibold);
+  color: var(--smkc-status-success-text);
+}
+
+/* -----------------------------------------------------------------------------
+ * Status Indicators & Alerts
+ * -------------------------------------------------------------------------- */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--smkc-space-1);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--smkc-radius-pill);
+  border: 1px solid transparent;
+  font-size: var(--smkc-font-size-xs);
+  font-weight: var(--smkc-font-weight-bold);
+  line-height: 1.3;
+}
+
+.statusOpen {
+  background-color: var(--smkc-status-success-bg);
+  border-color: var(--smkc-status-success-border);
+  color: var(--smkc-status-success-text);
+}
+
+.statusClosed {
+  background-color: var(--smkc-status-error-bg);
+  border-color: var(--smkc-status-error-border);
+  color: var(--smkc-status-error-text);
+}
+
+.statusPending {
+  background-color: var(--smkc-status-warning-bg);
+  border-color: var(--smkc-status-warning-border);
+  color: var(--smkc-status-warning-text);
+}
+
+.statusInfo {
+  background-color: var(--smkc-status-info-bg);
+  border-color: var(--smkc-status-info-border);
+  color: var(--smkc-status-info-text);
+}
+
+.alert {
+  border-radius: var(--smkc-radius-md);
+  border: 1px solid var(--smkc-border-soft);
+  border-inline-start-width: 4px;
+  padding: var(--smkc-space-4);
+}
+
+.alertInfo {
+  background-color: var(--smkc-status-info-bg);
+  border-color: var(--smkc-status-info-border);
+  color: var(--smkc-status-info-text);
+}
+
+.alertSuccess {
+  background-color: var(--smkc-status-success-bg);
+  border-color: var(--smkc-status-success-border);
+  color: var(--smkc-status-success-text);
+}
+
+.alertWarning {
+  background-color: var(--smkc-status-warning-bg);
+  border-color: var(--smkc-status-warning-border);
+  color: var(--smkc-status-warning-text);
+}
+
+.alertError {
+  background-color: var(--smkc-status-error-bg);
+  border-color: var(--smkc-status-error-border);
+  color: var(--smkc-status-error-text);
+}
+
+.alertTitle {
+  margin: 0 0 var(--smkc-space-1) 0;
+  font-size: var(--smkc-font-size-sm);
+  font-weight: var(--smkc-font-weight-bold);
+}
+
+.alertBody {
+  margin: 0;
+  font-size: var(--smkc-font-size-sm);
+}
+
+/* -----------------------------------------------------------------------------
+ * Loading Indicator
+ * -------------------------------------------------------------------------- */
+.loadingContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--smkc-space-2);
+  font-size: var(--smkc-font-size-sm);
+  color: var(--smkc-text-secondary);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--smkc-radius-pill);
+  border: 2.5px solid var(--smkc-border-soft);
+  border-top-color: var(--smkc-red-primary);
+  animation: smkcSpin 0.8s linear infinite;
+}
+
+@keyframes smkcSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * Table Foundation
+ * -------------------------------------------------------------------------- */
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--smkc-border-soft);
+  border-radius: var(--smkc-radius-md);
+  background-color: var(--smkc-surface-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--smkc-font-size-sm);
+  text-align: start;
+}
+
+.table caption {
+  padding: var(--smkc-space-3) var(--smkc-space-4);
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+  text-align: start;
+  background-color: var(--smkc-surface-elevated);
+  border-bottom: 1px solid var(--smkc-border-subtle);
+}
+
+.table th {
+  padding: 0.75rem 1rem;
+  font-weight: var(--smkc-font-weight-bold);
+  color: var(--smkc-text-primary);
+  background-color: var(--smkc-surface-muted);
+  border-bottom: 2px solid var(--smkc-gold-accent);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.75rem 1rem;
+  color: var(--smkc-text-secondary);
+  border-bottom: 1px solid var(--smkc-border-subtle);
+  vertical-align: top;
+}
+
+.table tbody tr:hover {
+  background-color: var(--smkc-surface-elevated);
+}
+
+.tableEmpty {
+  text-align: center;
+  padding: var(--smkc-space-6);
+  color: var(--smkc-text-muted);
+}
