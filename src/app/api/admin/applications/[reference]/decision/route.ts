@@ -1,34 +1,46 @@
 import { isValidDemoReferenceSyntax } from "@/config/application-status.config";
-import {
-  apiError,
-  apiSuccess,
-  assertDevelopmentApiPreviewEnabled,
-} from "@/lib/backend/api-response";
+import { DEFAULT_PROGRAMME_CODE } from "@/config/programme.config";
+import { requireAuthenticatedAdminApi } from "@/lib/auth/server-auth";
+import { apiError, apiSuccess } from "@/lib/backend/api-response";
 import { BackendError } from "@/lib/backend/errors";
+import { parseStrictJsonBody } from "@/lib/security/csrf";
 
 export async function POST(
   request: Request,
   context: { params: Promise<{ reference: string }> }
 ) {
   try {
-    assertDevelopmentApiPreviewEnabled();
+    const body = await parseStrictJsonBody(request);
+    const decisionType = body.decision === "REJECTED" ? "REJECTED" : "ACCEPTED";
+
+    const auth = await requireAuthenticatedAdminApi({
+      request,
+      permission:
+        decisionType === "REJECTED"
+          ? "applications:reject"
+          : "applications:accept",
+      departmentCode: "WCD",
+      programmeCode: DEFAULT_PROGRAMME_CODE,
+      requireCsrf: true,
+    });
+
     const { reference } = await context.params;
     if (!isValidDemoReferenceSyntax(reference)) {
       throw new BackendError({
         code: "INVALID_APPLICATION_REFERENCE",
         messageEn:
-          "Only synthetic DEMO-SMKC-YYYY-NNNNNN references are permitted in Phase 2 development preview.",
+          "Only synthetic DEMO-SMKC-YYYY-NNNNNN references are permitted in Phase 3 isolated testing.",
         messageMr:
-          "टप्पा २ विकास प्रात्यक्षिकात केवळ नमुना DEMO-SMKC-YYYY-NNNNNN क्रमांकच अनुज्ञेय आहेत.",
+          "टप्पा ३ चाचणीमध्ये केवळ नमुना DEMO-SMKC-YYYY-NNNNNN क्रमांकच अनुज्ञेय आहेत.",
       });
     }
 
-    await request.json().catch(() => null);
     return apiSuccess({
       isSyntheticPreview: true,
       reference,
+      actorId: auth.actor.actorId,
       persisted: false,
-      note: "Administrative decision persistence is deferred until Phase 3 authentication and Phase 4 Oracle integration.",
+      note: "Durable administrative decision persistence belongs to Phase 4 Oracle Integration.",
     });
   } catch (error) {
     return apiError(error);

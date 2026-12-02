@@ -73,5 +73,7 @@ Phase 1.6–1.7 Admin Portal routes run strictly from in-memory session state (`
 - **Fail-Closed Public Mutation / Tracking Endpoints:**
   - `POST /api/public/applications` — Enforces `PRODUCTION_DEFAULT_POLICY` and fails closed (`403 REGISTRATION_UNAVAILABLE`) until Phase 3/4 and departmental schedule confirmation.
   - `POST /api/public/applications/track` — Enforces `TrackingService` authorization boundary and fails closed (`403 UNAUTHORIZED_OPERATION`) until OTP/identity verification (`PD-06`) is approved.
-- **Development-Guarded Admin Endpoints (`assertDevelopmentApiPreviewEnabled()`):**
-  - `GET /api/admin/applications`, `GET /api/admin/reports`, `POST /api/admin/applications/[reference]/decision` — Strictly return `403 UNAUTHORIZED_OPERATION` outside local development mode (`isDevelopmentFormPreviewEnabled()`) and never trust client headers or query parameters for officer identity/authorization.
+- **Development-Guarded Admin Endpoints (`requireAuthenticatedAdminApi()`):**
+  - `GET /api/admin/applications`, `GET /api/admin/reports`, `POST /api/admin/applications/[reference]/decision` — Strictly return `403 UNAUTHORIZED_OPERATION` in production mode, and in isolated local dev/test require a valid `smkc_admin_session` cookie, granular RBAC permission, department/programme scope, and (for `POST`) Same-Origin + `x-smkc-csrf-token` verification. Never trust client headers or query parameters for officer identity/authorization.
+- **Phase 3 Authentication Endpoints (`/api/auth/*`):**
+  - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session` — Fail closed (`503 UNRESOLVED_MANDATORY_POLICY`) in production mode; executable in isolated synthetic test/dev mode with Same-Origin/CSRF checks, rate limiting, and `HttpOnly` opaque session cookies.

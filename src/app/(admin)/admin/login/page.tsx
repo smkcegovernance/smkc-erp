@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
 import { AdminLoginShell } from "@/components/admin/AdminLoginShell";
 import { Button } from "@/components/common/Button";
 import { Alert, StatusBadge } from "@/components/common/Feedback";
@@ -70,44 +71,66 @@ export default async function AdminLoginPage({
 
         <Alert variant="info">{dict.adminPortal.authorizedPersonnelNotice}</Alert>
 
-        <FormField
-          id="admin-user-id"
-          label={dict.adminPortal.userIdLabel}
-          hint={dict.adminPortal.disabledCredentialHint}
-        >
-          <TextInput
-            id="admin-user-id"
-            name="userId"
-            disabled
-            aria-disabled="true"
-            placeholder={dict.adminPortal.userIdPlaceholder}
-            autoComplete="off"
+        {previewEnabled ? (
+          <AdminLoginForm
+            locale={locale}
+            userIdLabel={dict.adminPortal.userIdLabel}
+            userIdPlaceholder={dict.adminPortal.userIdPlaceholder}
+            passwordLabel={dict.adminPortal.passwordLabel}
+            passwordPlaceholder={dict.adminPortal.passwordPlaceholder}
+            signInLabel={
+              locale === "mr"
+                ? "लॉग-इन करा (प्रायोगिक चाचणी)"
+                : "Sign In (Synthetic Test)"
+            }
+            authErrorFallback={
+              locale === "mr"
+                ? "अवैध युजर आयडी किंवा पासवर्ड."
+                : "Invalid User ID or password."
+            }
           />
-        </FormField>
+        ) : (
+          <>
+            <FormField
+              id="admin-user-id"
+              label={dict.adminPortal.userIdLabel}
+              hint={dict.adminPortal.disabledCredentialHint}
+            >
+              <TextInput
+                id="admin-user-id"
+                name="userId"
+                disabled
+                aria-disabled="true"
+                placeholder={dict.adminPortal.userIdPlaceholder}
+                autoComplete="off"
+              />
+            </FormField>
 
-        <FormField
-          id="admin-password"
-          label={dict.adminPortal.passwordLabel}
-          hint={dict.adminPortal.disabledCredentialHint}
-        >
-          <PasswordInput
-            id="admin-password"
-            name="password"
-            disabled
-            aria-disabled="true"
-            placeholder={dict.adminPortal.passwordPlaceholder}
-            autoComplete="off"
-          />
-        </FormField>
+            <FormField
+              id="admin-password"
+              label={dict.adminPortal.passwordLabel}
+              hint={dict.adminPortal.disabledCredentialHint}
+            >
+              <PasswordInput
+                id="admin-password"
+                name="password"
+                disabled
+                aria-disabled="true"
+                placeholder={dict.adminPortal.passwordPlaceholder}
+                autoComplete="off"
+              />
+            </FormField>
 
-        <Button
-          variant="primary"
-          fullWidth
-          disabled
-          aria-disabled="true"
-        >
-          {dict.adminPortal.signInDisabledButton}
-        </Button>
+            <Button
+              variant="primary"
+              fullWidth
+              disabled
+              aria-disabled="true"
+            >
+              {dict.adminPortal.signInDisabledButton}
+            </Button>
+          </>
+        )}
 
         {previewEnabled ? (
           <div

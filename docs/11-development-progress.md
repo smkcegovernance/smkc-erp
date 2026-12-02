@@ -1,7 +1,7 @@
 # 11 — Development Progress
 
 **Last Updated:** 2026-12-02  
-**Current Phase:** Phase 2 — Backend Development and Business Logic Architecture (Complete — Pending User Review)
+**Current Phase:** Phase 3 — Authentication and Security Development (Complete — Pending User Review)
 
 ---
 
@@ -52,4 +52,17 @@
 | Server-side validation & domain services | Completed | `src/validations/backend-application.ts`, `src/services/*.service.ts` (12 services), `src/modules/backend-container.ts` (`import "server-only"`) |
 | Typed Next.js API Route Handlers & prod guards | Completed | `src/lib/backend/api-response.ts`, `/api/public/programmes`, `/api/public/courses`, `/api/public/courses/[slug]`, `/api/public/applications`, `/api/public/applications/track`, `/api/admin/*` |
 | Backend automated test suite & Phase 2 docs | Completed | `tests/backend-architecture.test.mjs`, `tests/helpers/register-backend-loader.mjs`, updated `README.md`, `docs/02`, `docs/03`, `docs/08`, `docs/09`, `docs/11` |
-| **Next Gate (Phase 3)** | Pending Approval | Await user review of Phase 2 before starting **Phase 3 — Authentication & Security** |
+| **Next Gate (Phase 3)** | Completed | Proceeded to Phase 3 per authorization |
+
+---
+
+## Phase 3 Checklist (Authentication and Security Development)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Security models, RBAC matrix & env validation | Completed | `src/types/security.ts`, `src/config/security-policy.config.ts`, `src/lib/security/env.ts`, `docs/13-security-architecture.md` |
+| Argon2id password hashing, opaque sessions, rate-limit & CSRF | Completed | `src/lib/security/password.ts` (native Node 24 Argon2id), `src/lib/security/session.ts`, `src/lib/security/rate-limiter.ts`, `src/lib/security/csrf.ts` |
+| Auth provider, session lifecycle, RBAC & doc/OTP security | Completed | `src/services/auth.service.ts`, `src/services/session.service.ts`, `src/services/authorization.service.ts`, `src/services/applicant-verification.service.ts`, `src/services/document-security.service.ts`, `src/repositories/in-memory/in-memory-security-store.ts` |
+| Security headers, hardened APIs & guarded login UI | Completed | `src/proxy.ts`, `next.config.ts`, `src/lib/auth/server-auth.ts`, `src/app/api/auth/*`, `src/app/api/admin/*`, `src/components/admin/AdminLoginForm.tsx`, `AdminWorkspaceShell.tsx` |
+| Automated security tests, dependency audit & verification | Completed | `tests/security-architecture.test.mjs`, `npm audit` (`0` vulnerabilities), `courses:validate`, `test` (`59/59`), `typecheck`, `lint`, `build`, prod checks |
+| **Next Gate (Phase 4)** | Pending Approval | Await user review of Phase 3 before starting **Phase 4 — Oracle Database Integration** |

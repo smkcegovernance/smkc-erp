@@ -1,14 +1,17 @@
-import {
-  apiError,
-  apiSuccess,
-  assertDevelopmentApiPreviewEnabled,
-} from "@/lib/backend/api-response";
-import { getAdminPortalDataset } from "@/lib/admin/admin-portal-data";
 import { DEFAULT_PROGRAMME_CODE } from "@/config/programme.config";
+import { getAdminPortalDataset } from "@/lib/admin/admin-portal-data";
+import { requireAuthenticatedAdminApi } from "@/lib/auth/server-auth";
+import { apiError, apiSuccess } from "@/lib/backend/api-response";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    assertDevelopmentApiPreviewEnabled();
+    await requireAuthenticatedAdminApi({
+      request,
+      permission: "applications:view",
+      departmentCode: "WCD",
+      programmeCode: DEFAULT_PROGRAMME_CODE,
+    });
+
     const dataset = getAdminPortalDataset(DEFAULT_PROGRAMME_CODE);
     return apiSuccess({
       isSyntheticPreview: true,

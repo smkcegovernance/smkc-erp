@@ -34,4 +34,4 @@
 | PD-16 | Bilingual translation sign-off | Review & approve the 96 English course criteria translations (`pending_review`), 19 Marathi course labels (`pending_review`), and provisional undertaking text | Phase 1.5 / Before Go-Live |
 | PD-17 | Required report formats | Confirm whether Admin exports require Excel (`.xlsx`), PDF, CSV, or both | Phase 2 |
 | PD-18 | Oracle DB & hosting details | Oracle Database version, Dev/Test DB access, document storage path policy, and verification of production Node.js version (`>=20.9.0` required by Next.js 16) | Phase 4 & 6 |
-| PD-19 | Local Git setup | Official MinGit `2.56.1.windows.1` installed locally (`%LOCALAPPDATA%\Programs\Git\cmd\git.exe`) and local repository initialized on `main`; target GitHub repository remote configuration & push authorization remain pending | Phase 2+ / Hosting |
+| PD-19 | Local Git setup | Local Git (`2.56.1.windows.1`) setup and local repository (`main`) completed; target GitHub repository remote configuration & push authorization remain pending | Phase 4+ / Hosting |

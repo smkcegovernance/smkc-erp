@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { GoToTop } from "@/components/common/GoToTop";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
@@ -11,6 +11,7 @@ import type { CourseDetailViewModel } from "@/types/course";
 import type { SupportedLocale, TranslationDictionary } from "@/types/i18n";
 import type { ProgrammeDefinition } from "@/types/programme";
 import type { AdminScrutinyRecord } from "@/types/scrutiny";
+import type { PublicAdminUserProfile } from "@/types/security";
 import { AdminMockStateProvider } from "./AdminMockStateProvider";
 import styles from "./AdminPortal.module.css";
 import { AdminPreviewNotice } from "./AdminPreviewNotice";
@@ -22,6 +23,8 @@ interface AdminWorkspaceShellProps {
   programmes: readonly ProgrammeDefinition[];
   courses: readonly CourseDetailViewModel[];
   defaultProgrammeCode: string;
+  authenticatedProfile?: PublicAdminUserProfile | null;
+  csrfToken?: string | null;
   children: ReactNode;
 }
 
@@ -40,12 +43,32 @@ export function AdminWorkspaceShell({
   programmes,
   courses,
   defaultProgrammeCode,
+  authenticatedProfile = null,
+  csrfToken = null,
   children,
 }: AdminWorkspaceShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        headers: {
+          ...(csrfToken ? { "x-smkc-csrf-token": csrfToken } : {}),
+        },
+      });
+      router.push(`/admin/login?lang=${locale}`);
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   const activeStatusParam = searchParams.get("status");
 
@@ -185,12 +208,29 @@ export function AdminWorkspaceShell({
 
           <div className={styles.headerRight}>
             <span className={styles.previewPill}>
-              {dict.adminPortal.previewModeBadge}
+              {authenticatedProfile
+                ? locale === "mr"
+                  ? "प्रायोगिक सत्र (अधिकृत चाचणी)"
+                  : "Synthetic Auth Session"
+                : dict.adminPortal.previewModeBadge}
             </span>
 
-            <span className={styles.userChip} title={dict.adminPortal.syntheticUserHint}>
+            <span
+              className={styles.userChip}
+              title={
+                authenticatedProfile
+                  ? `${authenticatedProfile.departmentNameEn} | ${authenticatedProfile.roles.join(", ")}`
+                  : dict.adminPortal.syntheticUserHint
+              }
+            >
               <span aria-hidden="true">◎</span>
-              <span>{dict.adminPortal.syntheticUserDisplay}</span>
+              <span>
+                {authenticatedProfile
+                  ? locale === "mr"
+                    ? authenticatedProfile.displayNameMr
+                    : authenticatedProfile.displayNameEn
+                  : dict.adminPortal.syntheticUserDisplay}
+              </span>
             </span>
 
             <LanguageSwitcher
@@ -201,12 +241,23 @@ export function AdminWorkspaceShell({
               variant="header"
             />
 
-            <Link
-              href={`/admin/login?lang=${locale}`}
-              className={styles.exitLink}
-            >
-              {dict.adminPortal.exitPreviewButton}
-            </Link>
+            {authenticatedProfile ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className={styles.exitLink}
+              >
+                {locale === "mr" ? "लॉग-आउट" : "Logout"}
+              </button>
+            ) : (
+              <Link
+                href={`/admin/login?lang=${locale}`}
+                className={styles.exitLink}
+              >
+                {dict.adminPortal.exitPreviewButton}
+              </Link>
+            )}
           </div>
         </div>
       </header>

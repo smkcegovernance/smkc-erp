@@ -3,6 +3,7 @@ import { AdminPreviewUnavailable } from "@/components/admin/AdminPreviewUnavaila
 import { AdminWorkspaceShell } from "@/components/admin/AdminWorkspaceShell";
 import { DEFAULT_PROGRAMME_CODE } from "@/config/programme.config";
 import { getAdminPortalDataset } from "@/lib/admin/admin-portal-data";
+import { resolveOptionalAdminSession } from "@/lib/auth/server-auth";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
@@ -21,7 +22,10 @@ export default async function AdminWorkspaceLayout({
     return <AdminPreviewUnavailable locale={locale} dict={dict} />;
   }
 
-  const dataset = getAdminPortalDataset(DEFAULT_PROGRAMME_CODE);
+  const [dataset, sessionContext] = await Promise.all([
+    Promise.resolve(getAdminPortalDataset(DEFAULT_PROGRAMME_CODE)),
+    resolveOptionalAdminSession(),
+  ]);
 
   return (
     <Suspense fallback={null}>
@@ -32,6 +36,8 @@ export default async function AdminWorkspaceLayout({
         programmes={dataset.programmes}
         courses={dataset.courses}
         defaultProgrammeCode={DEFAULT_PROGRAMME_CODE}
+        authenticatedProfile={sessionContext?.user ?? null}
+        csrfToken={sessionContext?.session.csrfToken ?? null}
       >
         {children}
       </AdminWorkspaceShell>

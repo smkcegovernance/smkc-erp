@@ -2,8 +2,8 @@
 
 Official municipal citizen participation and online application portal for **Sangli, Miraj & Kupwad City Municipal Corporation (SMKC)** — initially supporting the **Women's Skill Training Programme (`महिला कौशल्य प्रशिक्षण कार्यक्रम`)** under the Women and Child Development Department / Social Development Department, and architected for future municipal competitions, training schemes, and public initiatives.
 
-> **Current Phase:** Phase 2 — Backend Development and Business Logic Architecture (Server-only Modular Monolith Services, Repository Interfaces, In-Memory Transactional Test Adapter, Guarded Next.js API Route Handlers, and Automated Backend Test Suite; plus preserved Phase 1.7 UI Previews, `GoToTop`, `BackNavigation`, and confirmed **Alt + Shift + A** shortcut).  
-> Officer authentication (`Phase 3`), Oracle Database connectivity (`Phase 4`), real public citizen submissions, and production deployment remain **disabled / fail-closed** pending departmental approvals.
+> **Current Phase:** Phase 3 — Authentication and Security Development (Argon2id Password Hashing, Opaque Digest Sessions & Rotation, Proposed RBAC + Department/Programme/Record Authorization, CSRF/Origin/Rate-Limit/Security Headers, Citizen Verification Boundary, Private Document Security, Guarded Synthetic `/admin/login` & `/api/auth/*`; plus preserved Phase 1.7–Phase 2 features).  
+> Production officer authentication, Oracle persistence (`Phase 4`), real citizen registration/OTP, and deployment remain **disabled / fail-closed** pending departmental approvals.
 
 ---
 
