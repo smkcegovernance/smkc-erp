@@ -19,6 +19,7 @@ interface AdminLoginFormProps {
   passwordPlaceholder: string;
   signInLabel: string;
   authErrorFallback: string;
+  loginEndpoint?: string;
 }
 
 export function AdminLoginForm({
@@ -29,6 +30,7 @@ export function AdminLoginForm({
   passwordPlaceholder,
   signInLabel,
   authErrorFallback,
+  loginEndpoint = "/api/auth/login",
 }: AdminLoginFormProps) {
   const router = useRouter();
   const [username, setUsername] = useState("");
@@ -42,7 +44,7 @@ export function AdminLoginForm({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(loginEndpoint, {
         method: "POST",
         headers: {
           "content-type": "application/json",

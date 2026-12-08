@@ -219,6 +219,21 @@ export function createApiRequestHandler(options: {
         return;
       }
 
+      if (method === "POST" && pathname === "/api/v1/applications/track/challenge") {
+        apiRateLimiter.consume(
+          `track-challenge:${req.headers.host ?? "local"}`,
+          20,
+          60 * 1000,
+          60 * 1000
+        );
+        const body = await readJsonBody(req);
+        const data = await services.issueTrackingChallenge(
+          String(body.applicationNumber ?? "")
+        );
+        sendJson(res, 200, { ok: true, data }, correlationId);
+        return;
+      }
+
       if (method === "POST" && pathname === "/api/v1/applications/track") {
         apiRateLimiter.consume(
           `track:${req.headers.host ?? "local"}`,

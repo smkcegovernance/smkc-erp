@@ -8,13 +8,22 @@ interface ProgrammeOverviewProps {
   locale: SupportedLocale;
   dict: TranslationDictionary;
   stats: ProgrammeSummaryStats;
+  registrationOpen?: boolean;
 }
 
 export function ProgrammeOverview({
   locale,
   dict,
   stats,
+  registrationOpen,
 }: ProgrammeOverviewProps) {
+  const badgeVariant = registrationOpen ? "open" : "pending";
+  const badgeLabel = registrationOpen
+    ? locale === "mr"
+      ? "नोंदणी सुरू आहे"
+      : "Registration Open"
+    : dict.homepage.registrationStatusBadge;
+
   return (
     <section
       className={styles.introSection}
@@ -29,9 +38,7 @@ export function ProgrammeOverview({
             {dict.homepage.heading}
           </h1>
         </div>
-        <StatusBadge variant="pending">
-          {dict.homepage.registrationStatusBadge}
-        </StatusBadge>
+        <StatusBadge variant={badgeVariant}>{badgeLabel}</StatusBadge>
       </div>
 
       <p className={styles.introBody}>{dict.homepage.intro}</p>

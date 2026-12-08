@@ -10,13 +10,17 @@ import {
 } from "@/components/common/FormControls";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import ui from "@/components/common/ui.module.css";
+import { getPortalDataMode } from "@/lib/api/config";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
 export const dynamic = "force-dynamic";
 
 interface AdminLoginPageProps {
-  searchParams: Promise<{ lang?: string | string[] }>;
+  searchParams: Promise<{
+    lang?: string | string[];
+    sessionExpired?: string | string[];
+  }>;
 }
 
 export default async function AdminLoginPage({
@@ -26,7 +30,13 @@ export default async function AdminLoginPage({
   const { locale, dict } = await getServerLocaleContext(
     resolvedSearchParams.lang
   );
+  const dataMode = getPortalDataMode();
+  const isExternalApiMode = dataMode === "external-api";
   const previewEnabled = isDevelopmentFormPreviewEnabled();
+  const sessionExpired =
+    resolvedSearchParams.sessionExpired === "1" ||
+    (Array.isArray(resolvedSearchParams.sessionExpired) &&
+      resolvedSearchParams.sessionExpired[0] === "1");
 
   return (
     <main lang={locale}>
@@ -62,16 +72,41 @@ export default async function AdminLoginPage({
           >
             {dict.adminPortal.loginSectionHeading}
           </span>
-          <StatusBadge variant={previewEnabled ? "pending" : "closed"}>
-            {previewEnabled
-              ? dict.adminPortal.authPendingBadge
-              : dict.adminPortal.unavailableBadge}
+          <StatusBadge
+            variant={
+              isExternalApiMode ? "open" : previewEnabled ? "pending" : "closed"
+            }
+          >
+            {isExternalApiMode
+              ? dict.portalApi.authenticatedSessionBadge
+              : previewEnabled
+                ? dict.adminPortal.authPendingBadge
+                : dict.adminPortal.unavailableBadge}
           </StatusBadge>
         </div>
 
         <Alert variant="info">{dict.adminPortal.authorizedPersonnelNotice}</Alert>
 
-        {previewEnabled ? (
+        {isExternalApiMode && sessionExpired ? (
+          <Alert variant="warning">{dict.portalApi.sessionExpiredNotice}</Alert>
+        ) : null}
+
+        {isExternalApiMode ? (
+          <AdminLoginForm
+            locale={locale}
+            userIdLabel={dict.adminPortal.userIdLabel}
+            userIdPlaceholder={dict.adminPortal.userIdPlaceholder}
+            passwordLabel={dict.adminPortal.passwordLabel}
+            passwordPlaceholder={dict.adminPortal.passwordPlaceholder}
+            signInLabel={dict.portalApi.signInActiveButton}
+            authErrorFallback={
+              locale === "mr"
+                ? "अवैध युजर आयडी किंवा पासवर्ड."
+                : "Invalid User ID or password."
+            }
+            loginEndpoint="/api/bff/auth/login"
+          />
+        ) : previewEnabled ? (
           <AdminLoginForm
             locale={locale}
             userIdLabel={dict.adminPortal.userIdLabel}
@@ -132,7 +167,7 @@ export default async function AdminLoginPage({
           </>
         )}
 
-        {previewEnabled ? (
+        {!isExternalApiMode && previewEnabled ? (
           <div
             style={{
               marginTop: "0.5rem",

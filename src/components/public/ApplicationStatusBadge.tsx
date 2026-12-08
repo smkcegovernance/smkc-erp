@@ -12,7 +12,9 @@ export function ApplicationStatusBadge({
   status,
   locale,
 }: ApplicationStatusBadgeProps) {
-  const cfg = getApplicationStatusConfig(status);
+  const cfg =
+    getApplicationStatusConfig(status) ??
+    getApplicationStatusConfig("SUBMITTED")!;
 
   return (
     <StatusBadge variant={cfg.statusVariant}>

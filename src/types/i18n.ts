@@ -747,6 +747,30 @@ export interface TranslationDictionary {
     backToSearch: string;
     backToScrutiny: string;
   };
+  portalApi: {
+    serviceUnavailableTitle: string;
+    serviceUnavailableBody: string;
+    correlationIdLabel: string;
+    retryButton: string;
+    submitApplicationButton: string;
+    submittingButton: string;
+    requestOtpButton: string;
+    requestingOtpButton: string;
+    otpCodeLabel: string;
+    otpCodePlaceholder: string;
+    verifyAndTrackButton: string;
+    verifyingTrackButton: string;
+    syntheticOtpBannerLabel: string;
+    authenticatedSessionBadge: string;
+    devPreviewSessionBadge: string;
+    sessionExpiredNotice: string;
+    signingInButton: string;
+    signInActiveButton: string;
+    startScrutinyButton: string;
+    processingButton: string;
+    apiReportsTitle: string;
+    apiReportsSubtitle: string;
+  };
   footer: {
     corporationName: string;
     portalIdentity: string;

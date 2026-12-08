@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { GoToTop } from "@/components/common/GoToTop";
+import { StatusBadge } from "@/components/common/Feedback";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { SmkcLogo } from "@/components/common/SmkcLogo";
 import type { AdminNavSectionKey } from "@/types/admin";
@@ -25,6 +26,7 @@ interface AdminWorkspaceShellProps {
   defaultProgrammeCode: string;
   authenticatedProfile?: PublicAdminUserProfile | null;
   csrfToken?: string | null;
+  dataMode?: "mock" | "external-api";
   children: ReactNode;
 }
 
@@ -45,6 +47,7 @@ export function AdminWorkspaceShell({
   defaultProgrammeCode,
   authenticatedProfile = null,
   csrfToken = null,
+  dataMode = "mock",
   children,
 }: AdminWorkspaceShellProps) {
   const pathname = usePathname();
@@ -57,7 +60,11 @@ export function AdminWorkspaceShell({
   async function handleLogout() {
     setLoggingOut(true);
     try {
-      await fetch("/api/auth/logout", {
+      const logoutUrl =
+        dataMode === "external-api"
+          ? "/api/bff/auth/logout"
+          : "/api/auth/logout";
+      await fetch(logoutUrl, {
         method: "POST",
         headers: {
           ...(csrfToken ? { "x-smkc-csrf-token": csrfToken } : {}),
@@ -102,7 +109,7 @@ export function AdminWorkspaceShell({
       href: "/admin/reports",
       label: dict.adminPortal.nav.reports,
       icon: "▥",
-      isPlaceholder: true,
+      isPlaceholder: dataMode !== "external-api",
     },
     {
       key: "users",
@@ -363,7 +370,15 @@ export function AdminWorkspaceShell({
             </span>
           </nav>
 
-          <AdminPreviewNotice dict={dict} />
+          {dataMode === "external-api" ? (
+            <div style={{ marginBottom: "0.75rem" }}>
+              <StatusBadge variant="open">
+                {dict.portalApi.authenticatedSessionBadge}
+              </StatusBadge>
+            </div>
+          ) : (
+            <AdminPreviewNotice dict={dict} />
+          )}
 
           {children}
         </main>

@@ -29,6 +29,7 @@ interface ApplicationPreviewProps {
   dict: TranslationDictionary;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onEditStep: (stepIndex: number) => void;
+  dataMode?: "mock" | "external-api";
 }
 
 const EDUCATION_MAP = new Map(
@@ -52,6 +53,7 @@ export function ApplicationPreview({
   dict,
   headingRef,
   onEditStep,
+  dataMode = "mock",
 }: ApplicationPreviewProps) {
   const preview = buildApplicationPreviewSummary(
     course,
@@ -315,22 +317,24 @@ export function ApplicationPreview({
         </section>
       </div>
 
-      <div className={styles.finalSubmitPanel}>
-        <Alert variant="warning">
-          {dict.applicationForm.previewSection.submitDisabledNotice}
-        </Alert>
-        <div className={styles.navButtonGroup}>
-          <Button variant="primary" disabled aria-disabled="true">
-            {dict.applicationForm.previewSection.submitDisabledButton}
-          </Button>
-          <Link
-            href={`/application/success?course=${course.slug}&lang=${locale}`}
-            className={`${ui.btn} ${ui.btnOutline}`}
-          >
-            {dict.applicationAck.previewSampleAckButton}
-          </Link>
+      {dataMode === "mock" ? (
+        <div className={styles.finalSubmitPanel}>
+          <Alert variant="warning">
+            {dict.applicationForm.previewSection.submitDisabledNotice}
+          </Alert>
+          <div className={styles.navButtonGroup}>
+            <Button variant="primary" disabled aria-disabled="true">
+              {dict.applicationForm.previewSection.submitDisabledButton}
+            </Button>
+            <Link
+              href={`/application/success?course=${course.slug}&lang=${locale}`}
+              className={`${ui.btn} ${ui.btnOutline}`}
+            >
+              {dict.applicationAck.previewSampleAckButton}
+            </Link>
+          </div>
         </div>
-      </div>
+      ) : null}
     </Card>
   );
 }

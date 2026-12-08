@@ -41,7 +41,7 @@ export interface ApplicationReferenceConfig {
 }
 
 export interface ApplicationAcknowledgementViewModel {
-  isDemonstration: true;
+  isDemonstration: boolean;
   watermarkMr: string;
   watermarkEn: string;
   sampleApplicationNumber: string;
@@ -65,7 +65,7 @@ export interface ApplicationAcknowledgementViewModel {
 }
 
 export interface ApplicationTrackingRecord {
-  isSynthetic: true;
+  isSynthetic: boolean;
   applicationNumber: string;
   syntheticApplicantName: string;
   programmeCode: string;

@@ -73,7 +73,7 @@ export interface PublicAdminUserProfile {
   allowedProgrammeCodes: readonly string[];
   roles: readonly ProposedAdminRoleCode[];
   effectivePermissions: readonly AdminPermission[];
-  isSyntheticTestAccount: true;
+  isSyntheticTestAccount: boolean;
 }
 
 export interface AuthSessionRecord {

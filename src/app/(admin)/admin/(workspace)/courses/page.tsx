@@ -1,6 +1,7 @@
 import { AdminPreviewUnavailable } from "@/components/admin/AdminPreviewUnavailable";
 import { CourseMasterView } from "@/components/admin/CourseMasterView";
 import { getAdminPortalDataset } from "@/lib/admin/admin-portal-data";
+import { getPortalDataMode } from "@/lib/api/config";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
@@ -16,7 +17,10 @@ export default async function AdminCoursesPage({
   const resolved = await searchParams;
   const { locale, dict } = await getServerLocaleContext(resolved.lang);
 
-  if (!isDevelopmentFormPreviewEnabled()) {
+  if (
+    getPortalDataMode() !== "external-api" &&
+    !isDevelopmentFormPreviewEnabled()
+  ) {
     return <AdminPreviewUnavailable locale={locale} dict={dict} />;
   }
 

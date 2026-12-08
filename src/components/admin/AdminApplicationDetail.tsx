@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BackNavigation } from "@/components/common/BackNavigation";
 import { Button } from "@/components/common/Button";
@@ -25,19 +26,30 @@ interface AdminApplicationDetailProps {
   initialRecord: AdminScrutinyRecord;
   locale: SupportedLocale;
   dict: TranslationDictionary;
+  dataMode?: "mock" | "external-api";
 }
 
 export function AdminApplicationDetail({
   initialRecord,
   locale,
   dict,
+  dataMode = "mock",
 }: AdminApplicationDetailProps) {
+  const router = useRouter();
   const mockState = useOptionalAdminMockState();
   const [showUnsavedLeavePrompt, setShowUnsavedLeavePrompt] = useState(false);
+  const [isMutating, setIsMutating] = useState(false);
+  const [mutationError, setMutationError] = useState<{
+    message: string;
+    correlationId?: string;
+  } | null>(null);
 
   const record =
-    mockState?.getRecordByReference(initialRecord.tracking.applicationNumber) ??
-    initialRecord;
+    dataMode === "external-api"
+      ? initialRecord
+      : (mockState?.getRecordByReference(
+          initialRecord.tracking.applicationNumber
+        ) ?? initialRecord);
 
   const s = dict.adminPortal.scrutiny;
   const refNumber = record.tracking.applicationNumber;
@@ -65,9 +77,60 @@ export function AdminApplicationDetail({
   const backHref = `/admin/applications?${returnQuery.toString()}`;
 
   const needsUnsavedConfirm =
+    dataMode === "mock" &&
     record.tracking.status === "UNDER_REVIEW" &&
     record.isModifiedInSession &&
     !showUnsavedLeavePrompt;
+
+  async function runApiMutation(
+    url: string,
+    method: "POST" | "PUT",
+    body?: Record<string, unknown>
+  ) {
+    if (isMutating) {
+      return;
+    }
+    setIsMutating(true);
+    setMutationError(null);
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: body ? { "Content-Type": "application/json" } : undefined,
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const json = (await res.json()) as {
+        ok: boolean;
+        error?: {
+          code?: string;
+          messageEn?: string;
+          messageMr?: string;
+          correlationId?: string;
+        };
+      };
+      if (
+        res.status === 401 ||
+        json.error?.code === "UNAUTHORIZED_OPERATION"
+      ) {
+        router.push(`/admin/login?lang=${locale}&sessionExpired=1`);
+        return;
+      }
+      if (!res.ok || !json.ok) {
+        setMutationError({
+          message:
+            locale === "mr"
+              ? (json.error?.messageMr ?? dict.portalApi.serviceUnavailableBody)
+              : (json.error?.messageEn ?? dict.portalApi.serviceUnavailableBody),
+          correlationId: json.error?.correlationId,
+        });
+        return;
+      }
+      router.refresh();
+    } catch {
+      setMutationError({ message: dict.portalApi.serviceUnavailableBody });
+    } finally {
+      setIsMutating(false);
+    }
+  }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--smkc-space-4)" }}>
@@ -260,9 +323,17 @@ export function AdminApplicationDetail({
           isEditable={isEditable}
           locale={locale}
           dict={dict}
-          onChangeItem={(criterionId, status, remarks) =>
-            mockState?.updateCriterion(refNumber, criterionId, status, remarks)
-          }
+          onChangeItem={(criterionId, status, remarks) => {
+            if (dataMode === "external-api") {
+              void runApiMutation(
+                `/api/bff/admin/applications/${encodeURIComponent(refNumber)}/eligibility/${encodeURIComponent(criterionId)}`,
+                "PUT",
+                { status, remarks }
+              );
+              return;
+            }
+            mockState?.updateCriterion(refNumber, criterionId, status, remarks);
+          }}
         />
       </section>
 
@@ -276,9 +347,17 @@ export function AdminApplicationDetail({
           isEditable={isEditable}
           locale={locale}
           dict={dict}
-          onChangeDocument={(documentId, status, remarks) =>
-            mockState?.updateDocument(refNumber, documentId, status, remarks)
-          }
+          onChangeDocument={(documentId, status, remarks) => {
+            if (dataMode === "external-api") {
+              void runApiMutation(
+                `/api/bff/admin/applications/${encodeURIComponent(refNumber)}/documents/${encodeURIComponent(documentId)}`,
+                "PUT",
+                { status, remarks }
+              );
+              return;
+            }
+            mockState?.updateDocument(refNumber, documentId, status, remarks);
+          }}
         />
       </section>
 
@@ -338,13 +417,60 @@ export function AdminApplicationDetail({
 
       {/* Section 9: Final Decision */}
       <section id="scrutiny-decision" aria-label={s.sections.finalDecisionTitle}>
+        {mutationError ? (
+          <div style={{ marginBottom: "0.75rem" }}>
+            <Alert variant="error" title={dict.portalApi.serviceUnavailableTitle}>
+              <p style={{ margin: 0 }}>{mutationError.message}</p>
+              {mutationError.correlationId ? (
+                <p
+                  style={{
+                    margin: "0.375rem 0 0",
+                    fontSize: "0.8125rem",
+                    fontFamily: "var(--smkc-font-mono, monospace)",
+                  }}
+                >
+                  {dict.portalApi.correlationIdLabel}{" "}
+                  {mutationError.correlationId}
+                </p>
+              ) : null}
+            </Alert>
+          </div>
+        ) : null}
         <ApplicationDecisionPanel
           record={record}
           locale={locale}
           dict={dict}
-          onStartScrutiny={() => mockState?.startScrutiny(refNumber)}
-          onAccept={() => mockState?.acceptApplication(refNumber)}
-          onReject={(reason) => mockState?.rejectApplication(refNumber, reason)}
+          onStartScrutiny={() => {
+            if (dataMode === "external-api") {
+              void runApiMutation(
+                `/api/bff/admin/applications/${encodeURIComponent(refNumber)}/start-scrutiny`,
+                "POST"
+              );
+              return;
+            }
+            mockState?.startScrutiny(refNumber);
+          }}
+          onAccept={() => {
+            if (dataMode === "external-api") {
+              void runApiMutation(
+                `/api/bff/admin/applications/${encodeURIComponent(refNumber)}/accept`,
+                "POST"
+              );
+              return;
+            }
+            mockState?.acceptApplication(refNumber);
+          }}
+          onReject={(reason) => {
+            if (dataMode === "external-api") {
+              void runApiMutation(
+                `/api/bff/admin/applications/${encodeURIComponent(refNumber)}/reject`,
+                "POST",
+                { rejectionReason: reason }
+              );
+              return;
+            }
+            mockState?.rejectApplication(refNumber, reason);
+          }}
         />
       </section>
 

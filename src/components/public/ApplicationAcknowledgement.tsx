@@ -22,27 +22,29 @@ export function ApplicationAcknowledgement({
 }: ApplicationAcknowledgementProps) {
   return (
     <div className={styles.stack}>
-      <div className={styles.noPrint}>
-        <div className={styles.demoBanner}>
-          <div className={styles.referenceRow}>
-            <strong style={{ fontSize: "0.95rem" }}>
-              {dict.applicationAck.devBannerTitle}
-            </strong>
-            <StatusBadge variant="pending">
-              {dict.applicationForm.devNoticeBadge}
-            </StatusBadge>
+      {receipt.isDemonstration ? (
+        <div className={styles.noPrint}>
+          <div className={styles.demoBanner}>
+            <div className={styles.referenceRow}>
+              <strong style={{ fontSize: "0.95rem" }}>
+                {dict.applicationAck.devBannerTitle}
+              </strong>
+              <StatusBadge variant="pending">
+                {dict.applicationForm.devNoticeBadge}
+              </StatusBadge>
+            </div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "0.875rem",
+                color: "var(--smkc-text-secondary)",
+              }}
+            >
+              {dict.applicationAck.devBannerBody}
+            </p>
           </div>
-          <p
-            style={{
-              margin: 0,
-              fontSize: "0.875rem",
-              color: "var(--smkc-text-secondary)",
-            }}
-          >
-            {dict.applicationAck.devBannerBody}
-          </p>
         </div>
-      </div>
+      ) : null}
 
       <AcknowledgementReceipt receipt={receipt} locale={locale} dict={dict} />
 

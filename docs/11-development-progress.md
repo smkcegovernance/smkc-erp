@@ -92,4 +92,18 @@
 | API & concurrency test suite (synthetic adapter) | Completed | `services/smkc-api-server/tests/api-server.test.ts` (`3/3` HTTP suites passed: race, idempotency, rollback, RBAC, concurrent decisions) |
 | Oracle 12c Dev/Test DDL install & Unicode round-trip | Pending Env Access | No Oracle 12c Dev/Test instance configured in environment yet (`209` doc req rows verified as `19 courses × 11 per-course docs`) |
 | Phase 4B-R (Review, Stabilization & Admin → Citizen Portal) | Completed | Verified Oracle DDL vs repository object-name consistency (`30` tables, `3` views, `16` sequences, `0` mismatches) & `209` unique doc req rows; added schema-drift & `Citizen Portal` (`नागरिक पोर्टल`) tests; added header `Citizen Portal` new-tab link (`/?lang=<locale>`, `noopener noreferrer`); updated `AGENTS.md` permanent self-review rule; live Oracle execution remains pending Dev/Test Oracle access |
-| **Next Gate (Phase 4C)** | Pending Approval | Await user review of Phase 4B / 4B-R & Oracle verification before **Phase 4C — Next.js Portal → External API Integration** |
+| **Next Gate (Phase 4C)** | Completed | **Phase 4C — Next.js Portal → External API Integration** completed and verified (`SMKC_PORTAL_DATA_MODE=mock|external-api`, BFF `/api/bff/*`, `69/69` portal tests, `3/3` API server tests, live E2E Browser QA passed) |
+
+---
+
+## Phase 4C Checklist (Next.js Portal → External API Integration)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Centralized Portal BFF API Client & Errors | Completed | `src/lib/api/config.ts`, `src/lib/api/errors.ts`, `src/lib/api/client.ts`, `src/lib/api/public-api.ts`, `src/lib/api/auth-api.ts`, `src/lib/api/admin-api.ts`, `src/lib/api/admin-mapper.ts`, `src/lib/api/bff-helpers.ts` (`server-only`, timeout, `x-correlation-id`, zero silent mock fallback) |
+| Portal BFF Route Handlers (`/api/bff/*`) | Completed | Public (`applications`, `acknowledgement`, `track/challenge`, `track`), Auth (`login`, `logout`, `session` with `HttpOnly` `smkc_ext_api_session`), Admin (`dashboard`, `applications`, `[reference]`, `start-scrutiny`, `eligibility`, `documents`, `accept`, `reject`, `reports`) |
+| Public & Admin Portal Integration | Completed | Live programme/course availability, idempotent submission, OTP tracking, authenticated admin session, scrutiny/accept/reject workflow, and course reports; bilingual Marathi/English UI & `ApiServiceUnavailableNotice` |
+| External API Server Dev Adapter Support | Completed | `services/smkc-api-server/src/server.ts` & `src/http/router.ts` (`InMemoryApiRepositories` when Oracle unconfigured in synthetic dev mode + `POST /api/v1/applications/track/challenge`) |
+| Integration Tests & Live E2E Browser QA | Completed | `tests/phase4c-api-integration.test.mjs` (`69/69` portal tests, `3/3` API server tests), `courses:validate`, `typecheck`, `lint`, `build`, and live E2E Browser QA across desktop & mobile (`390x844`) |
+| Documentation | Completed | `docs/17-portal-api-integration.md`, `docs/11-development-progress.md`, `.env.example` |
+| **Next Gate (Phase 5)** | Pending Approval | Await user review of Phase 4C and authorized Dev/Test Oracle 12c verification before **Phase 5** |
