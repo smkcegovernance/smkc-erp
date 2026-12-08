@@ -1,0 +1,17 @@
+-- 01_schema_version.sql
+-- Conservative Oracle 12c Schema Version Tracking Table
+
+CREATE TABLE EP_SCHEMA_VERSIONS (
+  VERSION_CODE       VARCHAR2(32)   NOT NULL,
+  PHASE_TAG          VARCHAR2(32)   NOT NULL,
+  DESCRIPTION        NVARCHAR2(500) NOT NULL,
+  APPLIED_AT         TIMESTAMP(6)   DEFAULT SYSTIMESTAMP NOT NULL,
+  CONSTRAINT PK_EP_SCHEMA_VERSIONS PRIMARY KEY (VERSION_CODE)
+);
+
+INSERT INTO EP_SCHEMA_VERSIONS (VERSION_CODE, PHASE_TAG, DESCRIPTION)
+VALUES (
+  '4A.1.0',
+  'PHASE_4A',
+  N'Initial Oracle 12c schema specification for SMKC e-Participation External API Server'
+);

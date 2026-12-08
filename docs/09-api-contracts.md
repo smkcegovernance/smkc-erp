@@ -1,7 +1,7 @@
 # 09 — API Contracts
 
-**Document Status:** PRELIMINARY DESIGN — NOT FINALIZED  
-**Active in Phase 0:** Only `GET /api/health` is implemented.
+**Document Status:** Phase 4A Realigned (`/api/v1` External API Contract Defined in [`16-external-api-v1-contract.md`](16-external-api-v1-contract.md))  
+**Architectural Split:** Next.js Route Handlers (`src/app/api/*`) act strictly as Portal BFF / Phase 2–3 isolated dev-test routes. Authoritative production APIs live on the separate External API Server under `/api/v1` (Phase 4B).
 
 ---
 

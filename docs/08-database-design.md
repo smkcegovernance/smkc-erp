@@ -1,7 +1,8 @@
 # 08 — Database Design
 
-**Document Status:** PRELIMINARY PROPOSAL ONLY — NOT FINALIZED  
-**Phase Gate:** No Oracle Database is created, installed, or connected in Phase 0.
+**Document Status:** Phase 4A Oracle 12c Package Specification (`database/oracle12c/`)  
+**Phase Gate:** No Oracle Database is connected or DDL executed in Phase 4A. Authoritative Oracle 12c connectivity belongs exclusively to the separate **External API Server (Phase 4B)** — the Next.js portal never connects directly to Oracle.  
+**Detailed Artifacts:** See [`database/oracle12c/00_README.md`](../database/oracle12c/00_README.md) and [`15-oracle12c-data-dictionary-er.md`](15-oracle12c-data-dictionary-er.md).
 
 ---
 

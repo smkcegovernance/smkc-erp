@@ -1,45 +1,39 @@
-# 10 — Development Roadmap
+# 10 — Development Roadmap (Revised Architecture)
 
-**Document Status:** Phase-Gated Execution Plan  
+**Document Status:** Phase-Gated Execution Plan (Revised at Phase 4A)  
 **Rule:** Progression to each subsequent phase requires explicit user review and approval.
 
 ---
 
-## Phase 0 — Project Initialization & Architecture Setup *(Current Phase)*
-- Inspect workspace and reference documents
-- Initialize Next.js (App Router) + strict TypeScript + ESLint + CSS Modules
-- Establish Modular Monolith folder structure
-- Extract & independently validate all 19 Excel courses (1,170 seats, 96 criteria/notes)
-- Set up bilingual (`mr` / `en`) configuration and minimal neutral initialization page
-- Author project documentation (`docs/01`–`12`), `README.md`, `.env.example`, and `AGENTS.md`
-- Verify dev server, production build, lint, typecheck, and dataset validation
+## Completed Phases (Phase 0 – Phase 3)
 
-## Phase 1 — Frontend Development *(Requires SMKC ERP UI Reference & Pending Confirmations)*
-- Apply official SMKC ERP visual system (colors, typography, tables, forms, branding)
-- Build Public Portal navigation (`Home`, `Apply Online`, `Track Application`, `Contact Us`, `MR/EN Switch`)
-- Implement reusable dynamic programme/course pages (`[slug]`) and dynamic application form UI using non-PII mock data
-- Implement mock submission confirmation and application tracking UI
-- Implement non-production mock Admin Portal UI layouts (login, dashboard, review, mandatory rejection reason prompt)
+- **Phase 0 — Project Initialization & Architecture Setup:** Next.js `16.4.6` App Router + strict TypeScript + ESLint + CSS Modules, Modular Monolith folder structure, 19-course Excel extraction/validation (`1,170` seats, `96` criteria/notes), bilingual `mr`/`en` configuration, baseline `docs/01`–`12`.
+- **Phase 1 (1.1–1.7) — Frontend Portal, Admin Preview, Scrutiny & Navigation:** Official `725×725` SMKC logo, SMKC ERP red-and-gold design system, Public Portal (`/`, `/apply`, `/courses/[slug]`, `/apply/[slug]`, `/application/success`, `/track-application`), guarded Admin Portal (`/admin/login`, `/admin/dashboard`, `/admin/applications/[reference]`, etc.), `GoToTop`, `BackNavigation`, and confirmed `Alt + Shift + A` shortcut.
+- **Phase 2 — Backend Development and Business Logic Architecture:** Server-only domain services, validation rules, capacity/idempotency/transaction logic, in-memory test adapter, and guarded Next.js Route Handlers (retained as reusable domain contracts/test mocks; superseded as direct production Oracle host).
+- **Phase 3 — Authentication and Security Development:** Argon2id password hashing, SHA-256 opaque session tokens, deny-by-default RBAC + department/programme/record-level authorization, rate limiting, CSRF/Same-Origin guards, CSP & security headers, document magic-byte/quarantine checks, and citizen verification challenge boundaries.
 
-## Phase 2 — Backend Development
-- Implement Next.js Route Handlers, validation schemas, business services, and mock/repository layer
-- Implement server-side course application limit enforcement and permanent closure rule
-- Implement unique Application Number generation and accept/reject workflow with mandatory rejection reason & history
-- Implement private server-side document upload handling outside `public/`
+---
 
-## Phase 3 — Authentication & Security
-- Implement production-grade admin authentication, password hashing, and secure HTTP-only sessions
-- Enforce Role-Based Access Control (RBAC) across Admin routes and APIs
-- Add rate limiting, CSRF defenses, secure private document streaming, and audit logging
+## Revised Phase 4–6 Roadmap *(Supersedes Direct Next.js → Oracle Plan)*
 
-## Phase 4 — Oracle Database Integration
-- Confirm SMKC Oracle version, runtime compatibility, and dev/test DB connectivity
-- Finalize and deploy Oracle schema (`database/schema/`, `database/migrations/`)
-- Implement server-only connection pool and atomic Oracle transactions for application capacity enforcement
-- Replace mock repositories with Oracle repositories
+> **Approved Architecture Change:** The SMKC e-Participation Next.js application will **NOT** connect directly to Oracle Database (`node-oracledb` inside Next.js is superseded). Authoritative Oracle 12c connectivity and transactions live in a separate **SMKC e-Participation API Server** accessed over HTTPS/JSON.
 
-## Phase 5 — Integration & Testing
-- End-to-end integration testing, concurrency / limit-boundary testing, duplicate-prevention testing, security/authorization testing, bilingual & responsive QA
+### Phase 4A — Architecture Change, Oracle 12c Database Design & External API Contract *(Current Phase)*
+- Realign architecture, roadmap, Phase 2 business logic, and Phase 3 security boundaries across Browser/Portal, External API Server, and Oracle Database 12c.
+- Prepare conservative Oracle 12c SQL package (`database/oracle12c/01`–`15` + master installer) with verified 19-course / 96-criteria / RBAC seed scripts.
+- Author complete Data Dictionary, ER Diagram, Transaction Specifications, and versioned `/api/v1` External API Contract + API-to-Database Mapping.
 
-## Phase 6 — SMKC Deployment *(Requires Explicit Authorization)*
-- Verify SMKC server Node.js runtime (`>=20.9.0`), Oracle connectivity, HTTPS/reverse proxy, backup/recovery, smoke testing, and departmental UAT
+### Phase 4B — External API Server Development & Oracle 12c Database Implementation
+- Provision and verify SMKC Dev/Test Oracle 12c instance (`AL32UTF8` / `NVARCHAR2` Devanagari check) and execute `database/oracle12c/` scripts.
+- Build the separate SMKC e-Participation API Server implementing `/api/v1` contracts, Oracle `FOR UPDATE` capacity locking, durable idempotency, Argon2id/session/RBAC persistence, private document storage, and audit logging.
+
+### Phase 4C — Next.js Portal → External API Integration
+- Configure authenticated server-to-API BFF/client adapters in the Next.js portal to consume `/api/v1` over HTTPS/JSON without holding Oracle credentials.
+- Wire public registration/tracking and admin scrutiny/decision/reporting flows to the External API once departmental approvals (`PD-01`–`PD-18`) are granted.
+
+### Phase 5 — End-to-End Integration, Security, Concurrency & UAT Testing
+- End-to-end integration testing across Browser → Next.js Portal → External API → Oracle 12c.
+- Real Oracle concurrency / last-slot contention testing, idempotency retry testing, security/RBAC penetration checks, bilingual & responsive QA, and departmental UAT.
+
+### Phase 6 — SMKC Deployment / Go-Live *(Requires Explicit Authorization)*
+- Verify target server Node.js runtime (`>=20.9.0`), separate API server hosting, Oracle 12c connectivity, HTTPS/reverse proxy, HSTS, backup/recovery, smoke testing, and SMKC go-live sign-off.

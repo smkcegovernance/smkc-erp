@@ -12,7 +12,7 @@
 | BR-02 | **Permanent Closure on Limit** | Once successful applications for a course reach its limit (e.g., 60 for Tally Basic), registration for that course must permanently close. |
 | BR-03 | **Rejected Applications Do Not Reopen Capacity** | Rejecting a submitted application later must **never** decrement the consumed application count or reopen closed registrations. |
 | BR-04 | **Capacity Count Basis** | Course application capacity is measured by **successfully recorded applications**, not by finally accepted applications. |
-| BR-05 | **Server-Side & Atomic Enforcement** | Limit enforcement must execute in server-side business logic using atomic Oracle transactions / row locking (`SELECT ... FOR UPDATE` or atomic conditional counter update). Frontend UI state alone is insufficient. |
+| BR-05 | **Server-Side & Atomic Enforcement** | Limit enforcement must execute in the authoritative External API Server using atomic Oracle 12c transactions / row locking (`SELECT ... FOR UPDATE`). Frontend and Portal UI state alone are insufficient. |
 | BR-06 | **Unique Application Number** | Every successfully recorded application must receive a unique Application Number. |
 | BR-07 | **Admin Scrutiny Decision** | Authorized municipal officials must be able to accept or reject applications. |
 | BR-08 | **Mandatory Rejection Reason** | Rejecting an application must require a non-empty rejection reason stored with decision history. |

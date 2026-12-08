@@ -5,7 +5,9 @@
 - **Organization:** Sangli, Miraj & Kupwad City Municipal Corporation (SMKC)
 - **Department:** Women and Child Development Department / Social Development Department
 - **Initial Programme:** `महिला कौशल्य प्रशिक्षण कार्यक्रम` (Women's Skill Training Programme)
-- **Architecture:** Modular Monolith using a single Next.js (App Router) application with strict TypeScript, CSS3 / CSS Modules, Node.js Route Handlers, bilingual Marathi (`mr`) and English (`en`) support, and future server-side Oracle Database integration.
+- **Architecture (Revised at Phase 4A):** Decoupled two-tier application architecture:
+  - **Portal:** SMKC e-Participation Next.js (App Router) application with strict TypeScript, CSS3 / CSS Modules, bilingual Marathi (`mr`) and English (`en`) support, and BFF/UI security controls (does **NOT** connect directly to Oracle Database or use `node-oracledb`).
+  - **Authoritative Backend & Persistence:** Separate SMKC e-Participation API Server (`/api/v1` over HTTPS/JSON) connected to **Oracle Database 12c** *(supersedes earlier Phase 0–3 notes assuming direct Next.js → Oracle integration)*.
 
 ## 2. Mandatory Pre-Work Rules
 - **Read existing project documentation before making changes:** Always consult relevant files in `docs/` (especially `docs/01-project-requirements.md`, `docs/02-system-architecture.md`, `docs/03-business-rules.md`, `docs/11-development-progress.md`, and `docs/12-pending-decisions.md`) before designing or modifying features.
@@ -30,7 +32,7 @@
 - **Respect pending business decisions:** Do not hardcode or enforce pending rules listed in `docs/12-pending-decisions.md`. When implemented in Phase 2+, application capacity limits and rejection reason rules must be enforced server-side with atomic Oracle transactions.
 
 ## 5. Security, Database & Deployment Restrictions
-- **Never expose database credentials or sensitive information:** Keep secrets in `.env.local` (never committed) and server-only code (`import "server-only"`). Never expose Aadhaar numbers, bank details, or private applicant documents in client bundles or `public/`.
+- **Never expose database credentials or sensitive information:** Keep secrets in `.env.local` (never committed) and server-only code (`import "server-only"`). The Next.js portal must **never** hold Oracle Database credentials or connect directly to Oracle; Oracle connectivity belongs strictly to the separate External API Server. Never expose Aadhaar numbers, bank details, or private applicant documents in client bundles or `public/`.
 - **Do not use real PII in mock data:** Never place real Aadhaar numbers, bank account numbers, phone numbers, or personal documents in `src/mocks/` or `tests/`.
 - **Do not connect to the production Oracle database:** Development and testing must never connect to any SMKC production database.
 - **Do not deploy without explicit authorization:** Never deploy to staging or production without explicit user and SMKC authorization.

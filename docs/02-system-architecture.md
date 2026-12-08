@@ -1,37 +1,34 @@
 # 02 — System Architecture
 
-**Document Status:** Approved Target Architecture (Phase 0 Skeleton Implemented)
+**Document Status:** Approved Revised Architecture (Updated at Phase 4A)  
+*(Supersedes earlier Phase 0–3 assumption of direct Next.js → Oracle Database connectivity via `node-oracledb`.)*
 
 ---
 
-## 1. Architectural Pattern: Modular Monolith
-
-The system follows a **Modular Monolith** architecture inside a single Next.js App Router application (`smkc-e-participation`), keeping UI routes, API Route Handlers, business services, validation, data access repositories, configuration, and translations strictly layered.
+## 1. Architectural Pattern: Portal + Separate External API Server + Oracle 12c
 
 ```text
-Browser (Public Citizen / Admin Official)
+Browser (Public Citizen / Municipal Official)
+   │  HTTPS (Cookies, CSRF, Security Headers)
+   ▼
+SMKC e-Participation Next.js Portal (Presentation + BFF / UX Layer)
+├── src/app/(public)/        Public Portal (SSR-first + minimal Client islands)
+├── src/app/(admin)/         Admin Portal (Dashboard, Scrutiny, Masters)
+├── src/app/api/             Portal BFF / Phase 2–3 Dev-Test Route Handlers
+├── src/validations/         UX & shared schema validation (non-authoritative)
+├── src/services/ & modules/ Phase 2–3 domain contracts, policies & test mocks
+└── src/lib/security/        Portal CSRF, headers, env & session presentation
+   │
+   │  HTTPS / JSON (/api/v1 — Versioned External API Contract)
+   ▼
+Separate SMKC e-Participation API Server (Authoritative Backend — Phase 4B)
+├── Request validation & API auth / RBAC enforcement
+├── Authoritative business services (capacity, idempotency, numbering, scrutiny)
+├── Parameterized Oracle 12c repositories (SELECT ... FOR UPDATE)
+└── Private document quarantine / malware scan / storage adapter
    │
    ▼
-Next.js App Router Layer
-├── src/app/(public)/        Public Portal (Server Components + minimal Client islands)
-├── src/app/(admin)/         Admin Portal (Phase 1.7 Guarded Dashboard & Application Scrutiny UI Preview)
-└── src/app/api/             API Route Handlers (/api/health active in Phase 0)
-   │
-   ▼
-Validation & Auth Layers
-├── src/validations/         Input & schema validation (server-enforced)
-└── src/lib/auth/            Authentication, sessions, RBAC (Phase 3)
-   │
-   ▼
-Business Logic / Service Layer
-├── src/services/            Application submission, atomic cap rules, scrutiny workflows
-└── src/modules/             Domain module boundaries (13 modules)
-   │
-   ▼
-Data Access & Integration Layers (Server-Only)
-├── src/repositories/        Abstracted repository interfaces (Mocks Phase 1 -> Oracle Phase 4)
-├── src/lib/documents/       Private server-side file storage abstraction (Phase 2/3)
-└── src/lib/db/              Server-only Oracle Database pool (Phase 4; placeholder in Phase 0)
+Oracle Database 12c (Authoritative Durable Persistence)
 ```
 
 ---
@@ -41,15 +38,15 @@ Data Access & Integration Layers (Server-Only)
 1. **Public Portal (`src/app/(public)`, `src/components/public`, `src/components/forms`):** Citizen-facing SSR-first pages and minimal client form/switcher/navigation components.
 2. **Admin Portal (`src/app/(admin)`, `src/components/admin`, `src/lib/admin`):** Development-only Admin UI preview (`/admin/login`, `/admin/dashboard`, `/admin/programmes`, `/admin/courses`, `/admin/applications`, `/admin/applications/[reference]`, deferred placeholders) guarded server-side by `isDevelopmentFormPreviewEnabled()`, backed by `AdminMockStateProvider` (shared in-memory session state resetting on reload; real auth & Oracle persistence deferred to Phase 2+).
 3. **Common Navigation Aids (`src/components/common/GoToTop.tsx`, `src/components/common/BackNavigation.tsx`, `src/lib/navigation/safe-back-navigation.ts`):** Accessible, reduced-motion aware navigation utilities integrated cleanly into public and admin shells without duplicate floating instances or open redirects.
-3. **API Layer (`src/app/api`):** Next.js Route Handlers exposing server endpoints without introducing Express or separate servers.
-4. **Business Logic / Service Layer (`src/services`, `src/modules`):** Domain orchestration, eligibility checks, and server-side capacity rules.
-5. **Data Access / Repository Layer (`src/repositories`):** Persistence boundary allowing Phase 1 mock repositories to transition cleanly to Phase 4 Oracle repositories.
-6. **Validation Layer (`src/validations`):** Server-side request and form validation backed by strict TypeScript contracts.
-7. **Authentication and Authorization Layer (`src/lib/auth`):** Admin authentication, session cookies, and RBAC (Phase 3).
-8. **Document Management Layer (`src/lib/documents`):** Validated private document upload and restricted retrieval outside `public/`.
+3. **API / BFF Layer (`src/app/api`):** Next.js Route Handlers exposing Portal BFF endpoints and Phase 2–3 isolated dev/test routes; communicates with the separate External API Server (`/api/v1`) in Phase 4C+.
+4. **Business Logic / Service Layer (`src/services`, `src/modules`):** Phase 2–3 domain contracts, policies, and test/dev mocks; authoritative production execution moves to the External API Server in Phase 4B.
+5. **Data Access / Repository Layer (`src/repositories`):** Abstracted interfaces and in-memory test/dev adapters *(direct Next.js → Oracle repositories are superseded; Oracle repositories live in the External API Server)*.
+6. **Validation Layer (`src/validations`):** UX and shared schema validation (authoritative server validation enforced by the External API Server).
+7. **Authentication and Authorization Layer (`src/lib/auth`, `src/lib/security`):** Portal session presentation, CSRF/Origin guards, and security headers; authoritative officer/session persistence moves to External API + Oracle in Phase 4B.
+8. **Document Management Layer (`src/lib/documents`, `src/services/document-security.service.ts`):** Client upload initiation and Phase 3 security contracts; authoritative quarantine/scan/private storage live behind the External API Server.
 9. **Configuration Layer (`src/config`):** Programme/course configurations, validated Excel master data, and navigation definitions.
 10. **Translation Layer (`src/translations`):** Symmetric Marathi (`mr`) and English (`en`) UI dictionaries with SSR-compatible locale resolution.
-11. **Oracle Database Integration Layer (`src/lib/db`, `database/`):** Server-only Oracle connectivity using `import "server-only"`; inactive placeholder in Phase 0.
+11. **Database Design & Oracle 12c Package (`database/oracle12c/`, `src/lib/db/oracle.placeholder.ts`):** Ordered Oracle 12c SQL specification for the External API Server (`node-oracledb` is **not** installed or used in Next.js).
 
 ---
 

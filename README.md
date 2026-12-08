@@ -2,8 +2,9 @@
 
 Official municipal citizen participation and online application portal for **Sangli, Miraj & Kupwad City Municipal Corporation (SMKC)** — initially supporting the **Women's Skill Training Programme (`महिला कौशल्य प्रशिक्षण कार्यक्रम`)** under the Women and Child Development Department / Social Development Department, and architected for future municipal competitions, training schemes, and public initiatives.
 
-> **Current Phase:** Phase 3 — Authentication and Security Development (Argon2id Password Hashing, Opaque Digest Sessions & Rotation, Proposed RBAC + Department/Programme/Record Authorization, CSRF/Origin/Rate-Limit/Security Headers, Citizen Verification Boundary, Private Document Security, Guarded Synthetic `/admin/login` & `/api/auth/*`; plus preserved Phase 1.7–Phase 2 features).  
-> Production officer authentication, Oracle persistence (`Phase 4`), real citizen registration/OTP, and deployment remain **disabled / fail-closed** pending departmental approvals.
+> **Current Phase:** Phase 4A — Architecture Change, Oracle 12c Database Design & External API Contract.  
+> **Approved Architecture:** `Citizen/Admin Browser` → `SMKC e-Participation Next.js Portal` → `HTTPS/JSON (/api/v1)` → `Separate SMKC e-Participation API Server` → `Oracle Database 12c`. The Next.js portal does **not** connect directly to Oracle Database.  
+> External API server implementation (`Phase 4B`), Portal-to-API integration (`Phase 4C`), Oracle connectivity, real citizen registration/OTP, and deployment remain **disabled / deferred** pending Phase 4A review and departmental approvals.
 
 ---
 
@@ -16,7 +17,7 @@ Official municipal citizen participation and online application portal for **San
 | TypeScript | `^5.9.3` | Strict mode (`strict: true`, `noUncheckedIndexedAccess: true`) |
 | ESLint / `eslint-config-next` | `^9.39.5` / `16.4.6` | Flat config (`core-web-vitals` + `typescript`) |
 | Node.js (Verified Local) | `v24.12.0` | **Do not assume SMKC production servers run Node 20/24 — verify before deployment** |
-| Database (Future Phase 4) | Oracle Database | Server-only integration planned; not connected in Phase 0 |
+| Database (Phase 4A/4B) | Oracle Database 12c | Accessed **only** by the separate External API Server (never directly from Next.js) |
 
 ---
 

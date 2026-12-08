@@ -1,7 +1,7 @@
 # 11 — Development Progress
 
-**Last Updated:** 2026-12-02  
-**Current Phase:** Phase 3 — Authentication and Security Development (Complete — Pending User Review)
+**Last Updated:** 2026-12-08  
+**Current Phase:** Phase 4A — Architecture Change, Oracle 12c Database Design & External API Contract (Complete — Pending User Review)
 
 ---
 
@@ -65,4 +65,17 @@
 | Auth provider, session lifecycle, RBAC & doc/OTP security | Completed | `src/services/auth.service.ts`, `src/services/session.service.ts`, `src/services/authorization.service.ts`, `src/services/applicant-verification.service.ts`, `src/services/document-security.service.ts`, `src/repositories/in-memory/in-memory-security-store.ts` |
 | Security headers, hardened APIs & guarded login UI | Completed | `src/proxy.ts`, `next.config.ts`, `src/lib/auth/server-auth.ts`, `src/app/api/auth/*`, `src/app/api/admin/*`, `src/components/admin/AdminLoginForm.tsx`, `AdminWorkspaceShell.tsx` |
 | Automated security tests, dependency audit & verification | Completed | `tests/security-architecture.test.mjs`, `npm audit` (`0` vulnerabilities), `courses:validate`, `test` (`59/59`), `typecheck`, `lint`, `build`, prod checks |
-| **Next Gate (Phase 4)** | Pending Approval | Await user review of Phase 3 before starting **Phase 4 — Oracle Database Integration** |
+| **Next Gate (Phase 4)** | Completed | Revised to Phase 4A/4B/4C decoupled External API architecture |
+
+---
+
+## Phase 4A Checklist (Architecture Change, Oracle 12c Design & External API Contract)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Roadmap & architecture boundary realignment | Completed | `AGENTS.md`, `README.md`, `docs/02`, `docs/03`, `docs/08`, `docs/09`, `docs/10`, `docs/12`, `docs/13`, `src/lib/db/oracle.placeholder.ts`, `.env.example` (direct Next.js → Oracle superseded) |
+| Ordered Oracle 12c SQL package (`01`–`15` + installer) | Completed | `database/oracle12c/` (`28` tables, `3` views, `16` sequences, non-destructive `install_all.sql`) |
+| Verified Oracle 12c course, criteria & RBAC seeds | Completed | `scripts/generate-oracle12c-seeds.mjs` (`19` courses, `1,170` seats, `96` criteria/notes, `209` doc reqs, `8` proposed roles, `19` perms, `0` citizen rows) |
+| External API `/api/v1`, Data Dictionary, ER & Tx specs | Completed | `docs/14-external-api-architecture.md`, `docs/15-oracle12c-data-dictionary-er.md`, `docs/16-external-api-v1-contract.md` |
+| Contract validation tests & regression checks | Completed | `tests/phase4a-oracle-contract.test.mjs`, `courses:validate`, `test`, `typecheck`, `lint`, `build`, `npm audit` |
+| **Next Gate (Phase 4B)** | Pending Approval | Await user review of Phase 4A before starting **Phase 4B — External API Server + Oracle 12c Implementation** |

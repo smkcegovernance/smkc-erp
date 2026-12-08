@@ -1,7 +1,7 @@
 # 13 — Security Architecture (Phase 3)
 
-**Document Status:** Phase 3 Implemented (Isolated Synthetic Test Mode) / Production Auth & Oracle Persistence Deferred  
-**Important Scope Notice:** Formal OWASP compliance certification, VAPT completion, and municipal production deployment are **not** claimed in this phase.
+**Document Status:** Phase 3 Implemented (Isolated Synthetic Test Mode) / Realigned at Phase 4A for External API + Oracle 12c  
+**Important Scope Notice:** Formal OWASP compliance certification, VAPT completion, and municipal production deployment are **not** claimed in this phase. Under the Phase 4A architecture, Portal-layer security handles cookies/CSRF/headers/UX, while authoritative authentication persistence, RBAC/IDOR checks, and Oracle security execute on the separate External API Server (Phase 4B).
 
 ---
 
