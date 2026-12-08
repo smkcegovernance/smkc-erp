@@ -1,0 +1,23 @@
+{
+  "name": "smkc-eparticipation-api-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Separate authoritative External API Server (/api/v1) for SMKC e-Participation backed by Oracle Database 12c.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.spec.ts"
+  },
+  "dependencies": {
+    "oracledb": "^6.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

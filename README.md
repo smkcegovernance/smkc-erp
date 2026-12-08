@@ -2,9 +2,9 @@
 
 Official municipal citizen participation and online application portal for **Sangli, Miraj & Kupwad City Municipal Corporation (SMKC)** — initially supporting the **Women's Skill Training Programme (`महिला कौशल्य प्रशिक्षण कार्यक्रम`)** under the Women and Child Development Department / Social Development Department, and architected for future municipal competitions, training schemes, and public initiatives.
 
-> **Current Phase:** Phase 4A — Architecture Change, Oracle 12c Database Design & External API Contract.  
-> **Approved Architecture:** `Citizen/Admin Browser` → `SMKC e-Participation Next.js Portal` → `HTTPS/JSON (/api/v1)` → `Separate SMKC e-Participation API Server` → `Oracle Database 12c`. The Next.js portal does **not** connect directly to Oracle Database.  
-> External API server implementation (`Phase 4B`), Portal-to-API integration (`Phase 4C`), Oracle connectivity, real citizen registration/OTP, and deployment remain **disabled / deferred** pending Phase 4A review and departmental approvals.
+> **Current Phase:** Phase 4B — External API Server Development (`services/smkc-api-server/`) + Oracle 12c Database Implementation *(Pending Dev/Test Oracle Environment Verification)*.  
+> **Approved Architecture:** `Citizen/Admin Browser` → `SMKC e-Participation Next.js Portal` → `HTTPS/JSON (/api/v1)` → `Separate SMKC e-Participation API Server` (`services/smkc-api-server/`, `oracledb`) → `Oracle Database 12c`.  
+> Portal-to-API integration (`Phase 4C`), live Oracle schema execution, real citizen registration/OTP, and deployment remain **disabled / deferred** until Phase 4B review and Oracle Dev/Test access.
 
 ---
 

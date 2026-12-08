@@ -1,7 +1,7 @@
 # 11 — Development Progress
 
 **Last Updated:** 2026-12-08  
-**Current Phase:** Phase 4A — Architecture Change, Oracle 12c Database Design & External API Contract (Complete — Pending User Review)
+**Current Phase:** Phase 4B — External API Server Development + Oracle 12c Implementation (Pending Oracle Environment Verification)
 
 ---
 
@@ -78,4 +78,17 @@
 | Verified Oracle 12c course, criteria & RBAC seeds | Completed | `scripts/generate-oracle12c-seeds.mjs` (`19` courses, `1,170` seats, `96` criteria/notes, `209` doc reqs, `8` proposed roles, `19` perms, `0` citizen rows) |
 | External API `/api/v1`, Data Dictionary, ER & Tx specs | Completed | `docs/14-external-api-architecture.md`, `docs/15-oracle12c-data-dictionary-er.md`, `docs/16-external-api-v1-contract.md` |
 | Contract validation tests & regression checks | Completed | `tests/phase4a-oracle-contract.test.mjs`, `courses:validate`, `test`, `typecheck`, `lint`, `build`, `npm audit` |
-| **Next Gate (Phase 4B)** | Pending Approval | Await user review of Phase 4A before starting **Phase 4B — External API Server + Oracle 12c Implementation** |
+| **Next Gate (Phase 4B)** | Completed | External API Server implemented (`services/smkc-api-server/`); Oracle execution pending Dev/Test instance |
+
+---
+
+## Phase 4B Checklist (External API Server & Oracle 12c Implementation)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Separate External API Server project | Completed | `services/smkc-api-server/` (`Node.js` + strict TypeScript + `oracledb` `^6.7.2`; Next.js portal untouched and free of `oracledb`) |
+| Bounded Oracle 12c pool & parameterized repositories | Completed | `src/db/oracle-pool.ts`, `src/repositories/oracle/oracle-repositories.ts` (`FOR UPDATE WAIT 5`, bind params only, allowlisted sorting) |
+| `/api/v1` services, HTTP router, CORS & security | Completed | `src/services/api-services.ts`, `src/http/router.ts`, `src/lib/security.ts` (Argon2id, opaque sessions, RBAC/scope, rate limits, correlation IDs) |
+| API & concurrency test suite (synthetic adapter) | Completed | `services/smkc-api-server/tests/api-server.test.ts` (`3/3` HTTP suites passed: race, idempotency, rollback, RBAC, concurrent decisions) |
+| Oracle 12c Dev/Test DDL install & Unicode round-trip | Pending Env Access | No Oracle 12c Dev/Test instance configured in environment yet (`209` doc req rows verified as `19 courses × 11 per-course docs`) |
+| **Next Gate (Phase 4C)** | Pending Approval | Await user review of Phase 4B & Oracle verification before **Phase 4C — Next.js Portal → External API Integration** |

@@ -46,3 +46,10 @@
 - **Citizen Operations:** Public catalogue endpoints (`GET /api/v1/programmes`, `/courses`) are unauthenticated read-only; submission and tracking require portal-to-API BFF forwarding, rate limiting, and (for tracking) verified reference-bound applicant challenge (`PD-06`).
 - **Administrative Operations:** Portal BFF forwards authenticated officer session/opaque bearer token over mutual/service-authenticated HTTPS to `/api/v1/admin/*` without trusting client-supplied `x-admin-role` or `x-officer-id` headers.
 - **Document Flow:** `Upload → Quarantine → Magic-Byte & Size Validation → Malware Scan → Private Storage Outside public/ → Oracle Metadata (EP_APPLICATION_DOCUMENTS) → Authorized Streaming Retrieval`.
+
+---
+
+## 5. Phase 4B External API Server Project (`services/smkc-api-server/`)
+- **Location & Independence:** Created in `services/smkc-api-server/` as an independently deployable Node.js (`>=20.9.0`) + strict TypeScript REST service using official `oracledb` (`^6.7.2`), keeping the Next.js portal (`src/`) completely decoupled from Oracle.
+- **209 Document Requirement Rows Rationale:** `13_document_requirement_seed.sql` contains `209` rows (`19 courses × 11 per-course requirements`), representing intentional per-course requirement expansion tailored to each course's educational standard and `आवश्यक`/`अपेक्षित` classification rather than accidental duplication.
+- **Oracle Execution Status:** `OraclePoolManager` and `OracleApiRepositories` are implemented with parameterized bind variables and `FOR UPDATE WAIT 5` row locks; live execution against Oracle 12c remains pending Dev/Test database access (`PD-18`).
