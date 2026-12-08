@@ -375,6 +375,8 @@ export interface TranslationDictionary {
     syntheticUserDisplay: string;
     syntheticUserHint: string;
     exitPreviewButton: string;
+    citizenPortalButton: string;
+    citizenPortalAriaLabel: string;
     nav: {
       dashboard: string;
       programmes: string;

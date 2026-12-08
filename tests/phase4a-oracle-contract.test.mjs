@@ -89,6 +89,83 @@ describe("Phase 4A Architecture Realignment, Oracle 12c Package & /api/v1 Contra
     assert.equal((rbacSeed.match(/INSERT INTO EP_ROLES\b/g) ?? []).length, 8);
     assert.equal((rbacSeed.match(/INSERT INTO EP_PERMISSIONS\b/g) ?? []).length, 19);
     assert.equal(/INSERT INTO EP_ADMIN_USERS\b/.test(rbacSeed), false);
+
+    // Verify 209 unique document requirement rows (19 courses x 11)
+    const docSeed = fs.readFileSync(
+      path.join(sqlDir, "13_document_requirement_seed.sql"),
+      "utf8"
+    );
+    const docPairs = [
+      ...docSeed.matchAll(/VALUES \('([^']+)', (\d+), '([^']+)'/g),
+    ];
+    assert.equal(docPairs.length, 209);
+    assert.equal(new Set(docPairs.map((m) => m[1])).size, 209);
+    assert.equal(new Set(docPairs.map((m) => `${m[2]}:${m[3]}`)).size, 209);
+  });
+
+  it("keeps Oracle repository SQL table, view, and sequence names synchronized with Phase 4A DDL", () => {
+    const sqlDir = path.join(ROOT_DIR, "database", "oracle12c");
+    const allSql = fs
+      .readdirSync(sqlDir)
+      .filter((f) => f.endsWith(".sql"))
+      .map((f) => fs.readFileSync(path.join(sqlDir, f), "utf8"))
+      .join("\n");
+
+    const definedTables = new Set(
+      [...allSql.matchAll(/CREATE TABLE\s+([A-Z0-9_]+)/g)].map((m) => m[1])
+    );
+    const definedViews = new Set(
+      [...allSql.matchAll(/CREATE OR REPLACE VIEW\s+([A-Z0-9_]+)/g)].map(
+        (m) => m[1]
+      )
+    );
+    const definedSeqs = new Set(
+      [...allSql.matchAll(/CREATE SEQUENCE\s+([A-Z0-9_]+)/g)].map((m) => m[1])
+    );
+
+    assert.equal(definedTables.size, 30);
+    assert.equal(definedViews.size, 3);
+    assert.equal(definedSeqs.size, 16);
+
+    const repoSrc = fs.readFileSync(
+      path.join(
+        ROOT_DIR,
+        "services",
+        "smkc-api-server",
+        "src",
+        "repositories",
+        "oracle",
+        "oracle-repositories.ts"
+      ),
+      "utf8"
+    );
+    const usedTables = [
+      ...new Set(
+        [...repoSrc.matchAll(/\b(EP_[A-Z0-9_]+|VW_EP_[A-Z0-9_]+)\b/g)].map(
+          (m) => m[1]
+        )
+      ),
+    ];
+    const usedSeqs = [
+      ...new Set(
+        [...repoSrc.matchAll(/\b(SEQ_EP_[A-Z0-9_]+)\b/g)].map((m) => m[1])
+      ),
+    ];
+
+    for (const tbl of usedTables) {
+      assert.equal(
+        definedTables.has(tbl) || definedViews.has(tbl),
+        true,
+        `Oracle repository references undefined table/view: ${tbl}`
+      );
+    }
+    for (const seq of usedSeqs) {
+      assert.equal(
+        definedSeqs.has(seq),
+        true,
+        `Oracle repository references undefined sequence: ${seq}`
+      );
+    }
   });
 
   it("documents all required /api/v1 endpoints in the External API contract", () => {

@@ -242,4 +242,29 @@ describe("Phase 1.7 Additional Admin Keyboard Shortcut (Alt + Shift + A)", () =>
     assert.ok(shortcutComponent.includes("return null;"));
     assert.equal(navConfig.includes("/admin"), false);
   });
+
+  it("provides bilingual Citizen Portal navigation in AdminWorkspaceShell opening /?lang=<locale> in a new isolated tab without admin query leakage", () => {
+    const adminShell = fs.readFileSync(
+      path.join(ROOT_DIR, "src/components/admin/AdminWorkspaceShell.tsx"),
+      "utf8"
+    );
+    const enJson = JSON.parse(
+      fs.readFileSync(path.join(ROOT_DIR, "src/translations/en.json"), "utf8")
+    );
+    const mrJson = JSON.parse(
+      fs.readFileSync(path.join(ROOT_DIR, "src/translations/mr.json"), "utf8")
+    );
+
+    assert.equal(enJson.adminPortal.citizenPortalButton, "Citizen Portal");
+    assert.equal(mrJson.adminPortal.citizenPortalButton, "नागरिक पोर्टल");
+    assert.ok(enJson.adminPortal.citizenPortalAriaLabel.length > 0);
+    assert.ok(mrJson.adminPortal.citizenPortalAriaLabel.length > 0);
+
+    assert.ok(adminShell.includes("href={`/?lang=${locale}`}"));
+    assert.ok(adminShell.includes('target="_blank"'));
+    assert.ok(adminShell.includes('rel="noopener noreferrer"'));
+    assert.ok(adminShell.includes("dict.adminPortal.citizenPortalButton"));
+    assert.ok(adminShell.includes("dict.adminPortal.citizenPortalAriaLabel"));
+    assert.equal(adminShell.includes("searchParams.toString()"), false);
+  });
 });

@@ -369,6 +369,8 @@
     "syntheticUserDisplay": "प्रात्यक्षिक अधिकारी (केवळ वाचन)",
     "syntheticUserHint": "नमुना अधिकारी दर्शक — प्रत्यक्ष प्रमाणीकरण टप्पा २+ साठी नियोजित",
     "exitPreviewButton": "प्रात्यक्षिक बंद करा",
+    "citizenPortalButton": "नागरिक पोर्टल",
+    "citizenPortalAriaLabel": "नागरिक पोर्टल नवीन टॅबमध्ये उघडा",
     "nav": {
       "dashboard": "डॅशबोर्ड",
       "programmes": "कार्यक्रम मास्टर",

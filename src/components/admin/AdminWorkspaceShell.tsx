@@ -241,6 +241,16 @@ export function AdminWorkspaceShell({
               variant="header"
             />
 
+            <a
+              href={`/?lang=${locale}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={dict.adminPortal.citizenPortalAriaLabel}
+              className={styles.exitLink}
+            >
+              {dict.adminPortal.citizenPortalButton}
+            </a>
+
             {authenticatedProfile ? (
               <button
                 type="button"

@@ -76,7 +76,7 @@ erDiagram
 | `EP_APPLICATION_AUDIT_LOGS` | Append-only domain audit trail | `AUDIT_EVENT_ID` | `IDX(ENTITY_ID, OCCURRED_AT)` | Audit / Audit Service |
 | `EP_SECURITY_AUDIT_LOGS` | Append-only security audit trail | `SEC_AUDIT_ID` | `IDX(OCCURRED_AT, EVENT_TYPE)` | Audit / Security Service |
 
-*(Total: 28 tables across Master, Application, Scrutiny, Security, and Audit domains + 3 reporting views + 16 sequences.)*
+*(Total: 30 tables across Master, Application, Scrutiny, Security, and Audit domains + 3 reporting views + 16 sequences.)*
 
 ---
 

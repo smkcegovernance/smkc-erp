@@ -369,6 +369,8 @@
     "syntheticUserDisplay": "Preview Officer (Read-Only)",
     "syntheticUserHint": "Synthetic preview label — real authentication deferred to Phase 2+",
     "exitPreviewButton": "Exit Preview",
+    "citizenPortalButton": "Citizen Portal",
+    "citizenPortalAriaLabel": "Open Citizen Portal in a new browser tab",
     "nav": {
       "dashboard": "Dashboard",
       "programmes": "Programme Master",
