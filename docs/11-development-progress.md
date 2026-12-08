@@ -106,4 +106,15 @@
 | External API Server Dev Adapter Support | Completed | `services/smkc-api-server/src/server.ts` & `src/http/router.ts` (`InMemoryApiRepositories` when Oracle unconfigured in synthetic dev mode + `POST /api/v1/applications/track/challenge`) |
 | Integration Tests & Live E2E Browser QA | Completed | `tests/phase4c-api-integration.test.mjs` (`69/69` portal tests, `3/3` API server tests), `courses:validate`, `typecheck`, `lint`, `build`, and live E2E Browser QA across desktop & mobile (`390x844`) |
 | Documentation | Completed | `docs/17-portal-api-integration.md`, `docs/11-development-progress.md`, `.env.example` |
-| **Next Gate (Phase 5)** | Pending Approval | Await user review of Phase 4C and authorized Dev/Test Oracle 12c verification before **Phase 5** |
+| **Next Gate (Phase 5)** | Completed (Track A) | **Phase 5 — E2E Integration, Security, Concurrency & UAT Testing** Track A completed (`73/73` portal tests, `3/3` API server tests, live E2E Browser QA); Track B (live Oracle 12c) pending Dev/Test Oracle access |
+
+---
+
+## Phase 5 Checklist (E2E Integration, Security, Concurrency & UAT Testing)
+
+| Task | Status | Notes / Artifacts |
+| --- | --- | --- |
+| Concurrency, Idempotency & Security Suite | Completed | `tests/phase5-e2e-security-concurrency.test.mjs` (`73/73` portal tests: final-slot race, idempotency replay/conflict, concurrent Accept+Reject, RBAC, SQLi-style input, OTP attempt limit, capacity preservation) |
+| UAT Plan, Checklist, Defect Register & Readiness | Completed | `docs/18-phase5-uat-plan.md`, `docs/19-uat-checklist.md`, `docs/20-phase5-defect-register.md`, `docs/21-production-readiness-checklist.md` |
+| Track B (Live Oracle 12c Validation) | Pending Env Access | Prepared (`15_verification.sql`, Marathi `AL32UTF8` round-trip, `FOR UPDATE WAIT 5`); awaiting authorized SMKC Dev/Test Oracle 12c instance |
+| **Next Gate (Phase 6)** | Pending Approval | Await user review of Phase 5, Track B Oracle verification, and explicit Go-Live authorization before **Phase 6 — Deployment** |
