@@ -126,6 +126,32 @@ export function hasMenuAccess(
   if (perms.isAdmin) return true
   const allowed = perms.rights[deptKey]
   if (!allowed) return false
+  // Backward compatibility: allow the new Accounts report menu for users who
+  // already have any Accounts rights, even if this specific key is not yet
+  // present in older ERP_USER_RIGHTS rows.
+  if (
+    deptKey === 'accounts' &&
+    (
+      menuItemKey === 'primary-budget-entry' ||
+      menuItemKey === 'final-budget-entry' ||
+      menuItemKey === 'final-budget-revision' ||
+      menuItemKey === 'budget-book-list' ||
+      menuItemKey === 'budget-cap' ||
+      menuItemKey === 'budget-liability-report' ||
+      menuItemKey === 'fund-wise-budget-liability-report' ||
+      menuItemKey === 'ward-wise-expenditure-report' ||
+      menuItemKey === 'department-expenditure-dashboard' ||
+      menuItemKey === 'bill-payment-report' ||
+      menuItemKey === 'bmt-dashboard' ||
+      menuItemKey === 'bmt-legacy-mapping' ||
+      menuItemKey === 'bmt-direct-bills' ||
+      menuItemKey === 'bmt-history'
+    ) &&
+    Array.isArray(allowed) &&
+    allowed.length > 0
+  ) {
+    return true
+  }
   return allowed.includes(menuItemKey)
 }
 
