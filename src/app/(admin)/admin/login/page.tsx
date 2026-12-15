@@ -199,11 +199,11 @@ export default async function AdminLoginPage({
               {dict.adminPortal.openDashboardPreviewButton}
             </Link>
           </div>
-        ) : (
+        ) : !isExternalApiMode ? (
           <Alert variant="warning">
             {dict.adminPortal.loginUnavailableInProdNotice}
           </Alert>
-        )}
+        ) : null}
 
         <div style={{ textAlign: "center", paddingTop: "0.25rem" }}>
           <Link

@@ -41,6 +41,11 @@ export function AdminLoginForm({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage(null);
+    if (!username.trim() || !password) {
+      setErrorMessage(authErrorFallback);
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -50,7 +55,7 @@ export function AdminLoginForm({
           "content-type": "application/json",
         },
         body: JSON.stringify({
-          username,
+          username: username.trim(),
           password,
         }),
       });

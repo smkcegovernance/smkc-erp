@@ -17,6 +17,7 @@ import {
   type ExternalCourseAvailabilityDto,
 } from "@/lib/api/public-api";
 import { getCourseDetailBySlug } from "@/lib/courses/course-detail";
+import { mergeExternalCourseDetail } from "@/lib/api/course-mapper";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
@@ -36,7 +37,7 @@ export default async function CourseDetailPage({
   const { locale, dict } = await getServerLocaleContext(
     resolvedSearchParams.lang
   );
-  const course = getCourseDetailBySlug(slug);
+  let course = getCourseDetailBySlug(slug);
   const previewEnabled = isDevelopmentFormPreviewEnabled();
 
   let availability: ExternalCourseAvailabilityDto | undefined;
@@ -46,13 +47,24 @@ export default async function CourseDetailPage({
 
   if (getPortalDataMode() === "external-api") {
     try {
-      const [, availRes] = await Promise.all([
+      const [detailRes, availRes] = await Promise.all([
         fetchExternalCourseDetail(slug),
         fetchExternalCourseAvailability(slug),
       ]);
+      if (!course) {
+        throw new PortalApiError({
+          code: "MALFORMED_API_RESPONSE",
+          messageEn: "Course exists in Oracle but is missing from the frontend presentation master.",
+          messageMr: "अभ्यासक्रम Oracle मध्ये उपलब्ध आहे, परंतु फ्रंटएंड प्रस्तुती मास्टरमध्ये उपलब्ध नाही.",
+        });
+      }
+      course = mergeExternalCourseDetail(course, detailRes.data);
       availability = availRes.data;
     } catch (err) {
-      if (err instanceof PortalApiError && err.code === "UNKNOWN_COURSE") {
+      if (
+        err instanceof PortalApiError &&
+        (err.code === "UNKNOWN_COURSE" || err.code === "COURSE_NOT_FOUND")
+      ) {
         isNotFound = true;
       } else {
         apiFailed = true;

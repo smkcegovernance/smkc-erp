@@ -30,7 +30,9 @@ export interface CourseApplicationStatRow {
   acceptedCount: number;
   rejectedCount: number;
   pendingScrutinyCount: number;
-  registrationStatus: "NOT_YET_OPEN";
+  registrationStatus: "OPEN" | "NOT_YET_OPEN" | "CLOSED";
+  programmeRegistrationOpen?: boolean;
+  courseRegistrationClosed?: boolean;
 }
 
 export interface ProgrammeMasterSummary {
@@ -44,7 +46,7 @@ export interface ProgrammeMasterSummary {
   courseCount: number;
   totalListedCapacity: number;
   syntheticApplicationCount: number;
-  registrationStatus: "NOT_YET_OPEN";
+  registrationStatus: "OPEN" | "NOT_YET_OPEN" | "CLOSED";
 }
 
 export type AdminApplicationStatusFilter = "ALL" | ApplicationStatusCode;

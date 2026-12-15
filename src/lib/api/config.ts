@@ -4,6 +4,8 @@ export interface PortalApiConfig {
   mode: PortalDataMode;
   externalApiBaseUrl: string;
   timeoutMs: number;
+  portalClientId: string;
+  portalClientSecret: string;
 }
 
 export function getPortalDataMode(
@@ -24,5 +26,7 @@ export function getPortalApiConfig(
     externalApiBaseUrl: rawUrl,
     timeoutMs:
       Number.isFinite(rawTimeout) && rawTimeout >= 500 ? rawTimeout : 8000,
+    portalClientId: (env.EXTERNAL_API_PORTAL_CLIENT_ID ?? "").trim(),
+    portalClientSecret: (env.EXTERNAL_API_PORTAL_CLIENT_SECRET ?? "").trim(),
   };
 }

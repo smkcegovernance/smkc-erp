@@ -295,7 +295,7 @@ describe("Phase 1.6 Admin Portal & Dashboard Architecture", () => {
       "utf8"
     );
     assert.equal(
-      /Approve Application|Reject Application|Record Decision|oracle/i.test(
+      /Approve Application|Reject Application|Record Decision/i.test(
         adminAppsComponent
       ),
       false

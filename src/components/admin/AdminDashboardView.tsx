@@ -31,6 +31,7 @@ interface AdminDashboardViewProps {
   applications: readonly ApplicationTrackingRecord[];
   metrics: AdminDashboardMetrics;
   courseStats: readonly CourseApplicationStatRow[];
+  dataMode?: "mock" | "external-api";
 }
 
 export function AdminDashboardView({
@@ -41,6 +42,7 @@ export function AdminDashboardView({
   applications: initialApplications,
   metrics: initialMetrics,
   courseStats: initialCourseStats,
+  dataMode = "mock",
 }: AdminDashboardViewProps) {
   const mockState = useOptionalAdminMockState();
   const activeProgrammeCode = initialMetrics.selectedProgramme.programmeCode;
@@ -69,6 +71,10 @@ export function AdminDashboardView({
   const courseLabelsMr = new Map(
     courses.map((course) => [course.slug, course.courseLabelMr])
   );
+  const programmeRegistrationOpen =
+    dataMode === "external-api"
+      ? courseStats.some((row) => row.registrationStatus === "OPEN")
+      : false;
 
   const maxReceivedInCourse = Math.max(
     1,
@@ -89,7 +95,11 @@ export function AdminDashboardView({
       <PageHeading
         eyebrow={dict.adminPortal.dashboard.eyebrow}
         title={dict.adminPortal.dashboard.title}
-        subtitle={dict.adminPortal.dashboard.subtitle}
+        subtitle={dataMode === "external-api"
+          ? locale === "mr"
+            ? "Oracle डेटाबेसमधील थेट अर्ज, क्षमता आणि स्थिती सारांश."
+            : "Live application, capacity, and status summary from the Oracle database."
+          : dict.adminPortal.dashboard.subtitle}
         actions={
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
             {mockState?.hasSessionModifications ? (
@@ -100,8 +110,12 @@ export function AdminDashboardView({
                 {dict.adminPortal.scrutiny.resetDemoButton}
               </Button>
             ) : null}
-            <StatusBadge variant="pending">
-              {dict.adminPortal.dashboard.registrationNotOpenBadge}
+            <StatusBadge variant={programmeRegistrationOpen ? "open" : "pending"}>
+              {programmeRegistrationOpen
+                ? locale === "mr"
+                  ? "कार्यक्रम नोंदणी सुरू"
+                  : "Programme Registration Open"
+                : dict.adminPortal.dashboard.registrationNotOpenBadge}
             </StatusBadge>
           </div>
         }
@@ -130,7 +144,13 @@ export function AdminDashboardView({
             </div>
             <div className={styles.summaryKvItem}>
               <dt>{dict.adminPortal.dashboard.registrationStateLabel}</dt>
-              <dd>{dict.catalogue.card.registrationNotOpen}</dd>
+              <dd>
+                {programmeRegistrationOpen
+                  ? locale === "mr"
+                    ? "नोंदणी सुरू"
+                    : "Registration Open"
+                  : dict.catalogue.card.registrationNotOpen}
+              </dd>
             </div>
           </dl>
         </div>
@@ -159,9 +179,11 @@ export function AdminDashboardView({
           accent="red"
         />
         <DashboardMetricCard
-          label={dict.adminPortal.dashboard.kpiApplicationsLabel}
+          label={dataMode === "external-api"
+            ? locale === "mr" ? "अर्ज" : "Applications"
+            : dict.adminPortal.dashboard.kpiApplicationsLabel}
           value={numberFormatter.format(metrics.totalSyntheticApplications)}
-          subnote={`${dict.adminPortal.dashboard.kpiApplicationsSub} · ${dict.adminPortal.dashboard.kpiPendingScrutinyNote}: ${numberFormatter.format(metrics.pendingScrutinyCount)}`}
+          subnote={`${dataMode === "external-api" ? (locale === "mr" ? "Oracle डेटाबेस नोंदी" : "Oracle database records") : dict.adminPortal.dashboard.kpiApplicationsSub} · ${dict.adminPortal.dashboard.kpiPendingScrutinyNote}: ${numberFormatter.format(metrics.pendingScrutinyCount)}`}
           accent="gold"
         />
       </section>
@@ -171,25 +193,33 @@ export function AdminDashboardView({
         aria-label={dict.adminPortal.dashboard.statusChartTitle}
       >
         <DashboardMetricCard
-          label={dict.adminPortal.dashboard.kpiSubmittedLabel}
+          label={dataMode === "external-api"
+            ? locale === "mr" ? "सबमिट केलेले" : "Submitted"
+            : dict.adminPortal.dashboard.kpiSubmittedLabel}
           value={numberFormatter.format(metrics.submittedCount)}
-          subnote={dict.adminPortal.dashboard.syntheticMetricNote}
+          subnote={dataMode === "external-api" ? (locale === "mr" ? "Oracle डेटाबेस" : "Oracle database") : dict.adminPortal.dashboard.syntheticMetricNote}
         />
         <DashboardMetricCard
-          label={dict.adminPortal.dashboard.kpiUnderReviewLabel}
+          label={dataMode === "external-api"
+            ? locale === "mr" ? "पडताळणीखाली" : "Under Review"
+            : dict.adminPortal.dashboard.kpiUnderReviewLabel}
           value={numberFormatter.format(metrics.underReviewCount)}
-          subnote={dict.adminPortal.dashboard.syntheticMetricNote}
+          subnote={dataMode === "external-api" ? (locale === "mr" ? "Oracle डेटाबेस" : "Oracle database") : dict.adminPortal.dashboard.syntheticMetricNote}
           accent="gold"
         />
         <DashboardMetricCard
-          label={dict.adminPortal.dashboard.kpiAcceptedLabel}
+          label={dataMode === "external-api"
+            ? locale === "mr" ? "मंजूर" : "Accepted"
+            : dict.adminPortal.dashboard.kpiAcceptedLabel}
           value={numberFormatter.format(metrics.acceptedCount)}
-          subnote={dict.adminPortal.dashboard.syntheticMetricNote}
+          subnote={dataMode === "external-api" ? (locale === "mr" ? "Oracle डेटाबेस" : "Oracle database") : dict.adminPortal.dashboard.syntheticMetricNote}
         />
         <DashboardMetricCard
-          label={dict.adminPortal.dashboard.kpiRejectedLabel}
+          label={dataMode === "external-api"
+            ? locale === "mr" ? "नामंजूर" : "Rejected"
+            : dict.adminPortal.dashboard.kpiRejectedLabel}
           value={numberFormatter.format(metrics.rejectedCount)}
-          subnote={dict.adminPortal.dashboard.syntheticMetricNote}
+          subnote={dataMode === "external-api" ? (locale === "mr" ? "Oracle डेटाबेस" : "Oracle database") : dict.adminPortal.dashboard.syntheticMetricNote}
           accent="gold"
         />
       </section>
@@ -266,7 +296,9 @@ export function AdminDashboardView({
 
       <Card>
         <CardHeader
-          title={dict.adminPortal.dashboard.recentAppsTitle}
+          title={dataMode === "external-api"
+            ? locale === "mr" ? "अलीकडील अर्ज" : "Recent Applications"
+            : dict.adminPortal.dashboard.recentAppsTitle}
           badge={
             <Link
               href={`/admin/applications?lang=${locale}`}
@@ -284,7 +316,11 @@ export function AdminDashboardView({
             color: "var(--smkc-text-secondary)",
           }}
         >
-          {dict.adminPortal.dashboard.recentAppsSubtitle}
+          {dataMode === "external-api"
+            ? locale === "mr"
+              ? "Oracle डेटाबेसमधील अलीकडील अर्ज नोंदी."
+              : "Recent application records from the Oracle database."
+            : dict.adminPortal.dashboard.recentAppsSubtitle}
         </p>
 
         <ul className={styles.legendList}>

@@ -4,9 +4,13 @@ import { AdminPreviewUnavailable } from "@/components/admin/AdminPreviewUnavaila
 import { ApiServiceUnavailableNotice } from "@/components/common/ApiServiceUnavailableNotice";
 import { Card, CardHeader } from "@/components/common/Card";
 import { PageHeading } from "@/components/common/PageHeading";
+import ui from "@/components/common/ui.module.css";
+import Link from "next/link";
 import {
   fetchExternalCourseReports,
+  fetchExternalProgrammeReport,
   type ExternalCourseReportingRowDto,
+  type ExternalDashboardReportDto,
 } from "@/lib/api/admin-api";
 import { getBffSessionToken } from "@/lib/api/bff-helpers";
 import { getPortalDataMode } from "@/lib/api/config";
@@ -33,13 +37,18 @@ export default async function AdminReportsPage({
     }
 
     let rows: ExternalCourseReportingRowDto[] = [];
+    let programmeReport: ExternalDashboardReportDto | null = null;
     let redirectExpired = false;
     let apiFailed = false;
     let apiErr: PortalApiError | null = null;
 
     try {
-      const reportRes = await fetchExternalCourseReports(token);
+      const [reportRes, programmeRes] = await Promise.all([
+        fetchExternalCourseReports(token),
+        fetchExternalProgrammeReport(token),
+      ]);
       rows = reportRes.data;
+      programmeReport = programmeRes.data;
     } catch (err) {
       if (
         err instanceof PortalApiError &&
@@ -76,7 +85,51 @@ export default async function AdminReportsPage({
           eyebrow={dict.organization.department}
           title={dict.portalApi.apiReportsTitle}
           subtitle={dict.portalApi.apiReportsSubtitle}
+          actions={
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <Link
+                href="/api/bff/admin/reports?format=csv"
+                className={`${ui.btn} ${ui.btnOutline}`}
+              >
+                {locale === "mr" ? "CSV डाउनलोड" : "Download CSV"}
+              </Link>
+              <Link
+                href="/api/bff/admin/reports?format=pdf"
+                className={`${ui.btn} ${ui.btnOutline}`}
+              >
+                {locale === "mr" ? "PDF डाउनलोड" : "Download PDF"}
+              </Link>
+            </div>
+          }
         />
+
+        {programmeReport ? (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+              gap: "0.75rem",
+            }}
+          >
+            {[
+              [dict.adminPortal.courses.colCapacity, programmeReport.totalListedCapacity],
+              [dict.adminPortal.dashboard.kpiApplicationsLabel, programmeReport.totalReceivedCount],
+              [dict.adminPortal.dashboard.kpiSubmittedLabel, programmeReport.submittedCount],
+              [dict.adminPortal.dashboard.kpiUnderReviewLabel, programmeReport.underReviewCount],
+              [dict.adminPortal.dashboard.kpiAcceptedLabel, programmeReport.acceptedCount],
+              [dict.adminPortal.dashboard.kpiRejectedLabel, programmeReport.rejectedCount],
+            ].map(([label, value]) => (
+              <Card key={String(label)}>
+                <div style={{ fontSize: "0.75rem", color: "var(--smkc-text-secondary)" }}>
+                  {label}
+                </div>
+                <strong style={{ fontSize: "1.5rem" }}>
+                  {numFmt.format(Number(value))}
+                </strong>
+              </Card>
+            ))}
+          </div>
+        ) : null}
 
         <Card elevated>
           <CardHeader title={dict.portalApi.apiReportsTitle} />
@@ -119,6 +172,9 @@ export default async function AdminReportsPage({
                   <th style={{ padding: "0.625rem" }}>
                     {dict.adminPortal.dashboard.kpiRejectedLabel}
                   </th>
+                  <th style={{ padding: "0.625rem" }}>
+                    {locale === "mr" ? "उरलेली क्षमता" : "Remaining Seats"}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -154,6 +210,12 @@ export default async function AdminReportsPage({
                     </td>
                     <td style={{ padding: "0.625rem" }}>
                       {numFmt.format(r.rejectedCount)}
+                    </td>
+                    <td style={{ padding: "0.625rem" }}>
+                      {numFmt.format(
+                        r.remainingSeats ??
+                          Math.max(0, r.listedSeatCapacity - r.receivedCount)
+                      )}
                     </td>
                   </tr>
                 ))}

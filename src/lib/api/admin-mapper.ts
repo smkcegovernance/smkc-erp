@@ -187,6 +187,9 @@ export function mapExternalDetailToScrutinyRecord(
         descriptionMr: req?.descriptionMr ?? "",
         descriptionEn: req?.descriptionEn ?? "",
         isApplicable: doc?.isApplicable ?? true,
+        downloadUrl: doc
+          ? `/api/bff/admin/applications/${encodeURIComponent(detail.application.applicationNumber)}/documents/${doc.appDocumentId}/download`
+          : undefined,
         syntheticAttachment: doc
           ? {
               fileName: doc.normalizedFilename,

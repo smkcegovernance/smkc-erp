@@ -445,10 +445,6 @@ export function createSyntheticDemoState(
 function classifyCriterionResponseType(
   criterion: CourseCriterionDetail
 ): EligibilityResponseType {
-  if (criterion.order === 1) {
-    return "education_level";
-  }
-
   if (criterion.requirementClassification === "required_aavashyak") {
     return "yes_no";
   }
@@ -471,7 +467,9 @@ function classifyCriterionResponseType(
 export function buildCourseEligibilityQuestions(
   course: CourseDetailViewModel
 ): readonly EligibilityQuestionItem[] {
-  return course.generalCriteria.map((criterion) => {
+  return course.generalCriteria
+    .filter((criterion) => criterion.order !== 1)
+    .map((criterion) => {
     const criterionId = `${course.courseCode}-CR-${criterion.order}`;
     const responseType = classifyCriterionResponseType(criterion);
 

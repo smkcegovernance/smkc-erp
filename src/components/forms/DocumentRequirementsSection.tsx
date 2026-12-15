@@ -27,6 +27,11 @@ interface DocumentRequirementsSectionProps {
   locale: SupportedLocale;
   dict: TranslationDictionary;
   headingRef: RefObject<HTMLHeadingElement | null>;
+  dataMode: "mock" | "external-api";
+  onUploadDocument: (
+    docId: string,
+    file: File
+  ) => Promise<MockUploadedAttachment>;
   onAttachMock: (docId: string, record: MockUploadedAttachment) => void;
   onRemoveMock: (docId: string) => void;
   onChangeDeclaration: (nextValue: boolean) => void;
@@ -64,6 +69,8 @@ export function DocumentRequirementsSection({
   locale,
   dict,
   headingRef,
+  dataMode,
+  onUploadDocument,
   onAttachMock,
   onRemoveMock,
   onChangeDeclaration,
@@ -120,6 +127,8 @@ export function DocumentRequirementsSection({
                     attachment={mockAttachments[doc.id]}
                     locale={locale}
                     dict={dict}
+                    dataMode={dataMode}
+                    onUploadDocument={onUploadDocument}
                     onAttachMock={onAttachMock}
                     onRemoveMock={onRemoveMock}
                   />

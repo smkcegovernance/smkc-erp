@@ -32,6 +32,8 @@ export interface ExternalCourseSummaryDto {
   durationMr: string;
   durationEn: string;
   listedSeatCapacity: number;
+  applicationLimit?: number;
+  qualificationBlock?: string | null;
   isActive: boolean;
 }
 
@@ -79,6 +81,7 @@ export interface ExternalCourseAvailabilityDto {
 
 export interface ExternalSubmitApplicationRequest {
   idempotencyKey: string;
+  mobileVerificationChallengeId: string;
   programmeCode: string;
   courseSlug: string;
   applicant: {
@@ -99,6 +102,7 @@ export interface ExternalSubmitApplicationRequest {
     selectedEducationCode?: string;
   }>;
   documents: Array<{
+    uploadId: string;
     docRequirementId: string;
     originalFileName: string;
     contentType: string;
@@ -151,6 +155,38 @@ export interface ExternalApplicationTrackingDto {
     remarksEn: string | null;
     remarksMr: string | null;
   }>;
+}
+
+export interface ExternalHealthDto {
+  status: string;
+  apiVersion: string;
+  databaseHealthy: boolean;
+}
+
+export interface ExternalContactDto {
+  departmentCode: string;
+  departmentNameMr: string;
+  departmentNameEn: string;
+  officeAddressMr: string | null;
+  officeAddressEn: string | null;
+  phone: string | null;
+  email: string | null;
+  helpdeskHours: string | null;
+  detailsConfirmed: boolean;
+}
+
+export async function fetchExternalContact(correlationId?: string) {
+  return externalApiFetch<ExternalContactDto>("/api/v1/contact", {
+    method: "GET",
+    correlationId,
+  });
+}
+
+export async function fetchExternalHealth(correlationId?: string) {
+  return externalApiFetch<ExternalHealthDto>("/api/v1/health", {
+    method: "GET",
+    correlationId,
+  });
 }
 
 export async function fetchExternalProgrammes(correlationId?: string) {
@@ -221,6 +257,66 @@ export async function submitExternalApplication(
     {
       method: "POST",
       body: payload,
+      correlationId,
+    }
+  );
+}
+
+export interface ExternalRegistrationOtpDto {
+  challengeId: string;
+  syntheticTestOtp?: string | null;
+}
+
+export async function sendExternalRegistrationOtp(
+  mobileNumber: string,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalRegistrationOtpDto>(
+    "/api/v1/applications/registration-otp",
+    {
+      method: "POST",
+      body: { mobileNumber },
+      correlationId,
+    }
+  );
+}
+
+export async function verifyExternalRegistrationOtp(
+  payload: {
+    mobileNumber: string;
+    challengeId: string;
+    otpCode: string;
+  },
+  correlationId?: string
+) {
+  return externalApiFetch<{
+    challengeId: string;
+    mobileVerified: boolean;
+  }>("/api/v1/applications/registration-otp/verify", {
+    method: "POST",
+    body: payload,
+    correlationId,
+  });
+}
+
+export interface ExternalDocumentUploadDto {
+  uploadId: string;
+  docRequirementId: string;
+  originalFileName: string;
+  contentType: string;
+  fileSizeBytes: number;
+  sha256Digest: string;
+}
+
+export async function uploadExternalApplicationDocument(
+  formData: FormData,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalDocumentUploadDto>(
+    "/api/v1/applications/documents/upload",
+    {
+      method: "POST",
+      body: formData,
       correlationId,
     }
   );

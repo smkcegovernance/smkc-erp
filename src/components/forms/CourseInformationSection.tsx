@@ -26,9 +26,6 @@ export function CourseInformationSection({
     locale === "mr" ? "mr-IN" : "en-IN"
   );
   const durationText = locale === "mr" ? course.durationMr : course.durationEn;
-  const isRequired =
-    course.educationRequirementClassification === "required_aavashyak";
-
   return (
     <Card elevated>
       <div className={styles.sectionHeadingRow}>
@@ -105,30 +102,6 @@ export function CourseInformationSection({
           </dd>
         </div>
       </dl>
-
-      <div className={styles.questionCard}>
-        <div className={styles.questionTop}>
-          <span className={styles.infoLabel}>
-            {dict.courseDetail.primaryEducationLabel}
-          </span>
-          <StatusBadge variant={isRequired ? "closed" : "pending"}>
-            {isRequired
-              ? dict.catalogue.card.requiredBadge
-              : dict.catalogue.card.expectedBadge}
-          </StatusBadge>
-        </div>
-        <p className={styles.infoValue} lang={locale}>
-          {locale === "mr"
-            ? course.educationCriterionMr
-            : course.educationCriterionEn}
-        </p>
-        {locale === "en" ? (
-          <p className={styles.sourceEnglishQuote}>
-            {dict.catalogue.card.translationReviewNote} —{" "}
-            <span lang="mr">{course.educationCriterionMr}</span>
-          </p>
-        ) : null}
-      </div>
 
       <div className={styles.navButtonGroup} style={{ marginTop: "1rem" }}>
         <Link

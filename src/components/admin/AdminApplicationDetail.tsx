@@ -233,13 +233,19 @@ export function AdminApplicationDetail({
           <CardHeader
             title={s.sections.overviewTitle}
             badge={
-              <StatusBadge variant="pending">
-                {dict.adminPortal.applications.summarySyntheticBadge}
+              <StatusBadge variant={dataMode === "external-api" ? "open" : "pending"}>
+                {dataMode === "external-api"
+                  ? locale === "mr"
+                    ? "थेट डेटाबेस नोंद"
+                    : "LIVE DATABASE RECORD"
+                  : dict.adminPortal.applications.summarySyntheticBadge}
               </StatusBadge>
             }
           />
 
-          <Alert variant="info">{s.overview.devOnlyNotice}</Alert>
+          {dataMode === "mock" ? (
+            <Alert variant="info">{s.overview.devOnlyNotice}</Alert>
+          ) : null}
 
           <dl className={styles.summaryKvGrid} style={{ marginTop: "var(--smkc-space-3)" }}>
             <div className={styles.summaryKvItem}>

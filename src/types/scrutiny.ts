@@ -80,6 +80,7 @@ export interface DocumentVerificationItem {
   alternativesMr?: readonly string[];
   alternativesEn?: readonly string[];
   isApplicable: boolean;
+  downloadUrl?: string;
   syntheticAttachment?: SyntheticAttachmentDetail;
   verificationStatus: VerificationStatusCode;
   remarks: string;

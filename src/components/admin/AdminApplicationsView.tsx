@@ -48,6 +48,7 @@ interface AdminApplicationsViewProps {
   initialCourseSlug?: string;
   initialProgrammeCode?: string;
   initialSelectedRef?: string;
+  dataMode?: "mock" | "external-api";
 }
 
 export function AdminApplicationsView({
@@ -60,6 +61,7 @@ export function AdminApplicationsView({
   initialCourseSlug = "all",
   initialProgrammeCode = "all",
   initialSelectedRef = "",
+  dataMode = "mock",
 }: AdminApplicationsViewProps) {
   const router = useRouter();
   const mockState = useOptionalAdminMockState();
@@ -204,7 +206,11 @@ export function AdminApplicationsView({
             {row.syntheticApplicantName}
           </div>
           <div style={{ fontSize: "0.7rem", color: "var(--smkc-text-muted)" }}>
-            {dict.adminPortal.applications.summarySyntheticBadge}
+            {dataMode === "external-api"
+              ? locale === "mr"
+                ? "थेट डेटाबेस नोंद"
+                : "LIVE DATABASE RECORD"
+              : dict.adminPortal.applications.summarySyntheticBadge}
           </div>
         </div>
       ),
@@ -309,14 +315,22 @@ export function AdminApplicationsView({
       </div>
 
       <PageHeading
-        eyebrow={dict.adminPortal.applications.eyebrow}
-        title={dict.adminPortal.applications.title}
-        subtitle={dict.adminPortal.applications.subtitle}
+        eyebrow={dataMode === "external-api"
+          ? locale === "mr" ? "थेट प्रशासनिक नोंदी" : "Live Administrative Records"
+          : dict.adminPortal.applications.eyebrow}
+        title={dataMode === "external-api"
+          ? locale === "mr" ? "अर्ज निर्देशिका" : "Applications Directory"
+          : dict.adminPortal.applications.title}
+        subtitle={dataMode === "external-api"
+          ? locale === "mr" ? "Oracle डेटाबेसमधील थेट अर्ज नोंदी शोधा व तपासा." : "Search, filter, and review live Oracle database application records."
+          : dict.adminPortal.applications.subtitle}
       />
 
-      <Alert variant="info">
-        {dict.adminPortal.applications.scrutinyDeferredNotice}
-      </Alert>
+      {dataMode === "mock" ? (
+        <Alert variant="info">
+          {dict.adminPortal.applications.scrutinyDeferredNotice}
+        </Alert>
+      ) : null}
 
       <Card>
         <div className={styles.appFilterGrid}>
@@ -517,7 +531,9 @@ export function AdminApplicationsView({
             {numberFormatter.format(paginated.items.length)}{" "}
             {dict.adminPortal.applications.showingSummaryOf}{" "}
             {numberFormatter.format(filtered.length)}{" "}
-            {dict.adminPortal.applications.showingSummarySuffix}
+            {dataMode === "external-api"
+              ? locale === "mr" ? "नोंदी" : "records"
+              : dict.adminPortal.applications.showingSummarySuffix}
           </span>
 
           <Button variant="outline" onClick={resetAllFilters}>
@@ -558,7 +574,11 @@ export function AdminApplicationsView({
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <StatusBadge variant="pending">
-                {dict.adminPortal.applications.summarySyntheticBadge}
+                {dataMode === "external-api"
+                  ? locale === "mr"
+                    ? "थेट डेटाबेस नोंद"
+                    : "LIVE DATABASE RECORD"
+                  : dict.adminPortal.applications.summarySyntheticBadge}
               </StatusBadge>
               <Button variant="secondary" onClick={() => setSelectedRef("")}>
                 {dict.adminPortal.applications.closeSummaryButton}
@@ -620,7 +640,9 @@ export function AdminApplicationsView({
             selectedApplication.rejectionReasonEn) ? (
             <Alert
               variant="error"
-              title={`${dict.adminPortal.applications.summaryRejectionTitle} (${dict.adminPortal.applications.summaryRejectionSyntheticTag})`}
+              title={dataMode === "external-api"
+                ? dict.adminPortal.applications.summaryRejectionTitle
+                : `${dict.adminPortal.applications.summaryRejectionTitle} (${dict.adminPortal.applications.summaryRejectionSyntheticTag})`}
             >
               {locale === "mr"
                 ? selectedApplication.rejectionReasonMr

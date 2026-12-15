@@ -267,6 +267,7 @@ export interface TranslationDictionary {
       invalid_date_format: string;
       future_date: string;
       invalid_mobile: string;
+      mobile_not_verified: string;
       invalid_email: string;
       invalid_pin: string;
       invalid_option: string;

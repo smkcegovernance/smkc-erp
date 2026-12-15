@@ -109,6 +109,9 @@ export interface MockUploadedAttachment {
   fileSizeLabel: string;
   mimeType: string;
   attachedAtLabel: string;
+  file?: File;
+  uploadId?: string;
+  sha256Digest?: string;
 }
 
 export interface SyntheticDocumentFixture {
@@ -124,6 +127,7 @@ export interface ApplicationPersonalData {
   mobileNumber: string;
   email: string;
   highestEducation: string;
+  mobileVerificationChallengeId?: string;
 }
 
 export interface ApplicationResidentialData {
@@ -164,6 +168,7 @@ export type ValidationErrorKey =
   | "invalid_date_format"
   | "future_date"
   | "invalid_mobile"
+  | "mobile_not_verified"
   | "invalid_email"
   | "invalid_pin"
   | "invalid_option"

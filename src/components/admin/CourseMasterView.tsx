@@ -26,6 +26,7 @@ interface CourseMasterViewProps {
   courseStats: readonly CourseApplicationStatRow[];
   locale: SupportedLocale;
   dict: TranslationDictionary;
+  registrationControlsEnabled?: boolean;
 }
 
 export function CourseMasterView({
@@ -33,15 +34,19 @@ export function CourseMasterView({
   courseStats: initialCourseStats,
   locale,
   dict,
+  registrationControlsEnabled = false,
 }: CourseMasterViewProps) {
   const mockState = useOptionalAdminMockState();
+  const [liveCourseStats, setLiveCourseStats] = useState(initialCourseStats);
   const courseStats = mockState
     ? mockState.getCourseStatsForProgramme(DEFAULT_PROGRAMME_CODE)
-    : initialCourseStats;
+    : liveCourseStats;
   const [searchQuery, setSearchQuery] = useState("");
   const [educationFilter, setEducationFilter] = useState("all");
   const [durationFilter, setDurationFilter] = useState("all");
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [registrationBusySlug, setRegistrationBusySlug] = useState<string | null>(null);
+  const [registrationError, setRegistrationError] = useState<string | null>(null);
 
   const numberFormatter = new Intl.NumberFormat(
     locale === "mr" ? "mr-IN" : "en-IN"
@@ -107,6 +112,72 @@ export function CourseMasterView({
     setDurationFilter("all");
   }
 
+  async function setCourseRegistration(
+    slug: string,
+    registrationOpen: boolean
+  ) {
+    setRegistrationBusySlug(slug);
+    setRegistrationError(null);
+    try {
+      const response = await fetch(
+        `/api/bff/admin/courses/${encodeURIComponent(slug)}/registration?programmeCode=${encodeURIComponent(DEFAULT_PROGRAMME_CODE)}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ registrationOpen }),
+        }
+      );
+      const payload = await response.json();
+      if (!response.ok || !payload.ok) {
+        setRegistrationError(
+          locale === "mr"
+            ? payload.error?.messageMr
+            : payload.error?.messageEn
+        );
+        return;
+      }
+
+      const updated = payload.data as {
+        permanentlyClosed?: boolean;
+        registrationOpen?: boolean;
+        programmeRegistrationOpen?: boolean;
+      };
+      setLiveCourseStats((current) =>
+        current.map((row) => {
+          const programmeRegistrationOpen =
+            registrationOpen
+              ? updated.programmeRegistrationOpen ?? true
+              : row.programmeRegistrationOpen;
+          if (row.slug !== slug) {
+            return {
+              ...row,
+              programmeRegistrationOpen,
+              registrationStatus:
+                programmeRegistrationOpen && !row.courseRegistrationClosed
+                  ? "OPEN"
+                  : "CLOSED",
+            };
+          }
+          return {
+            ...row,
+            courseRegistrationClosed:
+              updated.permanentlyClosed ?? !registrationOpen,
+            programmeRegistrationOpen,
+            registrationStatus: updated.registrationOpen ? "OPEN" : "CLOSED",
+          };
+        })
+      );
+    } catch {
+      setRegistrationError(
+        locale === "mr"
+          ? "अभ्यासक्रम स्थिती अद्यतनित करता आली नाही."
+          : "Unable to update course registration status."
+      );
+    } finally {
+      setRegistrationBusySlug(null);
+    }
+  }
+
   const columns: readonly TableColumn<CourseDetailViewModel>[] = [
     {
       key: "srNo",
@@ -146,8 +217,15 @@ export function CourseMasterView({
     {
       key: "capacity",
       header: dict.adminPortal.courses.colCapacity,
-      render: (row) =>
-        `${numberFormatter.format(row.seatCapacity)} / ${numberFormatter.format(row.applicationLimit)}`,
+      render: (row) => {
+        const stat = statsBySlug.get(row.slug);
+        const receivedCount = stat?.receivedCount ?? 0;
+        const remainingSeats = Math.max(
+          0,
+          row.applicationLimit - receivedCount
+        );
+        return `${numberFormatter.format(remainingSeats)} / ${numberFormatter.format(row.applicationLimit)}`;
+      },
     },
     {
       key: "education",
@@ -169,11 +247,22 @@ export function CourseMasterView({
     {
       key: "status",
       header: dict.adminPortal.courses.colStatus,
-      render: () => (
-        <StatusBadge variant="pending">
-          {dict.catalogue.card.registrationNotOpen}
-        </StatusBadge>
-      ),
+      render: (row) => {
+        const stat = statsBySlug.get(row.slug);
+        const isOpen = stat?.registrationStatus === "OPEN";
+        const programmeClosed = stat?.programmeRegistrationOpen === false;
+        return (
+          <div style={{ display: "grid", gap: "0.35rem" }}>
+            <StatusBadge variant={isOpen ? "open" : "pending"}>
+              {isOpen
+                ? locale === "mr" ? "नोंदणी सुरू" : "Registration Open"
+                : programmeClosed
+                  ? locale === "mr" ? "कार्यक्रम बंद" : "Programme Closed"
+                  : locale === "mr" ? "अभ्यासक्रम बंद" : "Course Closed"}
+            </StatusBadge>
+          </div>
+        );
+      },
     },
     {
       key: "actions",
@@ -198,6 +287,26 @@ export function CourseMasterView({
           >
             {dict.adminPortal.courses.filterApplicationsButton}
           </Link>
+          {registrationControlsEnabled ? (
+            <Button
+              variant="outline"
+              disabled={registrationBusySlug === row.slug}
+              onClick={() => {
+                const stat = statsBySlug.get(row.slug);
+                void setCourseRegistration(
+                  row.slug,
+                  stat?.registrationStatus !== "OPEN"
+                );
+              }}
+              style={{ minHeight: "34px", padding: "0.3rem 0.65rem", fontSize: "0.75rem" }}
+            >
+              {registrationBusySlug === row.slug
+                ? locale === "mr" ? "अद्यतनित..." : "Updating..."
+                : statsBySlug.get(row.slug)?.registrationStatus !== "OPEN"
+                  ? locale === "mr" ? "अभ्यासक्रम सुरू करा" : "Open Course"
+                  : locale === "mr" ? "अभ्यासक्रम बंद करा" : "Close Course"}
+            </Button>
+          ) : null}
         </div>
       ),
     },
@@ -219,6 +328,20 @@ export function CourseMasterView({
         title={dict.adminPortal.courses.title}
         subtitle={dict.adminPortal.courses.subtitle}
       />
+
+      {registrationError ? <Alert variant="error">{registrationError}</Alert> : null}
+      {registrationControlsEnabled &&
+      courseStats.some((stat) => stat.programmeRegistrationOpen === false) ? (
+        <Alert variant="info">
+          {locale === "mr"
+            ? "प्रत्येक अभ्यासक्रम स्वतंत्रपणे सुरू/बंद करता येतो, परंतु सार्वजनिक नोंदणीसाठी कार्यक्रमही सुरू करणे आवश्यक आहे. "
+            : "Courses can be opened or closed individually, but programme registration must also be open for public applications. "}
+          <Link href="/admin/settings">
+            {locale === "mr" ? "कार्यक्रम सेटिंग्ज उघडा" : "Open programme settings"}
+          </Link>
+          .
+        </Alert>
+      ) : null}
 
       <Card>
         <div className={styles.filterGrid}>

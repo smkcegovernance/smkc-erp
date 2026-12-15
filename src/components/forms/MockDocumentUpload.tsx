@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { Button } from "@/components/common/Button";
 import { StatusBadge, type StatusVariant } from "@/components/common/Feedback";
 import {
@@ -20,6 +21,11 @@ interface MockDocumentUploadProps {
   attachment: MockUploadedAttachment | undefined;
   locale: SupportedLocale;
   dict: TranslationDictionary;
+  dataMode: "mock" | "external-api";
+  onUploadDocument: (
+    docId: string,
+    file: File
+  ) => Promise<MockUploadedAttachment>;
   onAttachMock: (docId: string, record: MockUploadedAttachment) => void;
   onRemoveMock: (docId: string) => void;
 }
@@ -51,9 +57,14 @@ export function MockDocumentUpload({
   attachment,
   locale,
   dict,
+  dataMode,
+  onUploadDocument,
   onAttachMock,
   onRemoveMock,
 }: MockDocumentUploadProps) {
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
   const badge = getDocBadge(doc.status, dict);
   const title = locale === "mr" ? doc.titleMr : doc.titleEn;
   const description = locale === "mr" ? doc.descriptionMr : doc.descriptionEn;
@@ -116,7 +127,48 @@ export function MockDocumentUpload({
       )}
 
       <div className={styles.docActionRow}>
-        {!attachment ? (
+        {dataMode === "external-api" ? (
+          <>
+            <input
+              ref={inputRef}
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+              hidden
+              onChange={async (event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (!file) return;
+                setIsUploading(true);
+                setUploadError(null);
+                try {
+                  const record = await onUploadDocument(doc.id, file);
+                  onAttachMock(doc.id, record);
+                } catch (error) {
+                  setUploadError(
+                    error instanceof Error ? error.message : "Upload failed"
+                  );
+                } finally {
+                  setIsUploading(false);
+                }
+              }}
+            />
+            <Button
+              variant={attachment ? "secondary" : "outline"}
+              disabled={isUploading}
+              onClick={() =>
+                attachment
+                  ? onRemoveMock(doc.id)
+                  : inputRef.current?.click()
+              }
+            >
+              {isUploading
+                ? "Uploading..."
+                : attachment
+                  ? dict.applicationForm.documentSection.removeSampleButton
+                  : "Upload document"}
+            </Button>
+          </>
+        ) : !attachment ? (
           <Button
             variant="outline"
             onClick={() =>
@@ -137,6 +189,11 @@ export function MockDocumentUpload({
           </Button>
         )}
       </div>
+      {uploadError ? (
+        <p role="alert" style={{ color: "var(--smkc-danger, #b42318)" }}>
+          {uploadError}
+        </p>
+      ) : null}
     </div>
   );
 }

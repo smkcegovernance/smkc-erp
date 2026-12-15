@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { AdminApplicationsView } from "@/components/admin/AdminApplicationsView";
 import { AdminPreviewUnavailable } from "@/components/admin/AdminPreviewUnavailable";
 import { ApiServiceUnavailableNotice } from "@/components/common/ApiServiceUnavailableNotice";
-import { DEFAULT_PROGRAMME_CODE } from "@/config/programme.config";
 import { getAdminPortalDataset } from "@/lib/admin/admin-portal-data";
 import { fetchExternalAdminApplications } from "@/lib/api/admin-api";
 import { mapExternalSummaryToScrutinyRecord } from "@/lib/api/admin-mapper";
@@ -67,9 +66,8 @@ export default async function AdminApplicationsPage({
     try {
       const appsRes = await fetchExternalAdminApplications(token, {
         programmeCode:
-          initialProgrammeCode !== "all"
-            ? initialProgrammeCode
-            : DEFAULT_PROGRAMME_CODE,
+          initialProgrammeCode !== "all" ? initialProgrammeCode : undefined,
+        status: initialStatus !== "ALL" ? initialStatus : undefined,
       });
       const courses = getAllCourseDetails();
       liveApps = appsRes.data.map(
@@ -117,6 +115,7 @@ export default async function AdminApplicationsPage({
         initialCourseSlug={initialCourseSlug}
         initialProgrammeCode={initialProgrammeCode}
         initialSelectedRef={initialSelectedRef}
+        dataMode="external-api"
       />
     );
   }
@@ -139,6 +138,7 @@ export default async function AdminApplicationsPage({
       initialCourseSlug={initialCourseSlug}
       initialProgrammeCode={initialProgrammeCode}
       initialSelectedRef={initialSelectedRef}
+      dataMode="mock"
     />
   );
 }

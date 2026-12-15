@@ -35,19 +35,6 @@ interface ApplicationFormShellProps {
   dataMode?: "mock" | "external-api";
 }
 
-async function computeMetadataSha256(input: string): Promise<string> {
-  if (typeof window !== "undefined" && window.crypto?.subtle) {
-    const buf = await window.crypto.subtle.digest(
-      "SHA-256",
-      new TextEncoder().encode(input)
-    );
-    return Array.from(new Uint8Array(buf))
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-  }
-  return "0".repeat(64);
-}
-
 export function ApplicationFormShell({
   course,
   locale,
@@ -137,6 +124,16 @@ export function ApplicationFormShell({
       focusErrorBannerNextFrame();
       return;
     }
+    if (
+      dataMode === "external-api" &&
+      activeStep.id === "personal_info" &&
+      !formState.personal.mobileVerificationChallengeId
+    ) {
+      setSectionErrors({ mobileNumber: "mobile_not_verified" });
+      setHasSectionErrorBanner(true);
+      focusErrorBannerNextFrame();
+      return;
+    }
 
     setCompletedSteps((prev) => {
       const next = new Set(prev);
@@ -165,6 +162,16 @@ export function ApplicationFormShell({
       );
       if (!validation.valid) {
         setSectionErrors(validation.fieldErrors);
+        setHasSectionErrorBanner(true);
+        focusErrorBannerNextFrame();
+        return;
+      }
+      if (
+        dataMode === "external-api" &&
+        currentStep.id === "personal_info" &&
+        !formState.personal.mobileVerificationChallengeId
+      ) {
+        setSectionErrors({ mobileNumber: "mobile_not_verified" });
         setHasSectionErrorBanner(true);
         focusErrorBannerNextFrame();
         return;
@@ -226,6 +233,7 @@ export function ApplicationFormShell({
       const mappedDocsMap = new Map<
         string,
         {
+          uploadId: string;
           docRequirementId: string;
           originalFileName: string;
           contentType: string;
@@ -237,19 +245,18 @@ export function ApplicationFormShell({
 
       for (const [rawDocId, att] of Object.entries(formState.mockAttachments)) {
         if (!att) continue;
-        const mappedDocId = rawDocId.includes("residence")
-          ? `${course.courseCode}-doc-residence`
-          : `${course.courseCode}-doc-identity`;
+        if (!att.uploadId) {
+          throw new Error(`Document ${rawDocId} has not been uploaded`);
+        }
+        const mappedDocId = `${course.courseCode}-doc-${rawDocId}`;
         if (!mappedDocsMap.has(mappedDocId)) {
-          const digest = await computeMetadataSha256(
-            `${mappedDocId}:${att.fileName}:${att.mimeType}:${att.sizeBytes}`
-          );
           mappedDocsMap.set(mappedDocId, {
+            uploadId: att.uploadId,
             docRequirementId: mappedDocId,
             originalFileName: att.fileName,
             contentType: att.mimeType,
             fileSizeBytes: att.sizeBytes,
-            sha256Digest: digest,
+            sha256Digest: att.sha256Digest ?? "",
             isApplicable: true,
           });
         }
@@ -259,6 +266,8 @@ export function ApplicationFormShell({
 
       const payload = {
         idempotencyKey: idempotencyKeyRef.current,
+        mobileVerificationChallengeId:
+          formState.personal.mobileVerificationChallengeId ?? "",
         programmeCode: course.programmeCode,
         courseSlug: course.slug,
         applicant: {
@@ -311,10 +320,29 @@ export function ApplicationFormShell({
 
       const appNumber = json.data?.acknowledgement?.applicationNumber;
       if (!res.ok || !json.ok || !appNumber) {
-        const msg =
+        const rawMessage =
           locale === "mr"
             ? (json.error?.messageMr ?? dict.portalApi.serviceUnavailableBody)
             : (json.error?.messageEn ?? dict.portalApi.serviceUnavailableBody);
+        const mobileVerificationExpired =
+          json.error?.messageEn
+            ?.toLowerCase()
+            .includes("mobile verification") === true;
+        const msg = mobileVerificationExpired
+          ? locale === "mr"
+            ? "मोबाईल पडताळणी कालबाह्य झाली आहे. कृपया पुन्हा OTP पडताळा."
+            : "Mobile verification has expired. Please verify the OTP again."
+          : rawMessage;
+        if (mobileVerificationExpired) {
+          setFormState((prev) => ({
+            ...prev,
+            personal: {
+              ...prev.personal,
+              mobileVerificationChallengeId: undefined,
+            },
+          }));
+          transitionToStep(1);
+        }
         setSubmitError({
           message: msg,
           correlationId: json.error?.correlationId,
@@ -342,6 +370,53 @@ export function ApplicationFormShell({
         [docId]: record,
       },
     }));
+  }
+
+  async function handleUploadDocument(
+    docId: string,
+    file: File
+  ): Promise<MockUploadedAttachment> {
+    const formData = new FormData();
+    formData.append("programmeCode", course.programmeCode);
+    formData.append("courseSlug", course.slug);
+    formData.append(
+      "documentRequirementId",
+      `${course.courseCode}-doc-${docId}`
+    );
+    formData.append("file", file, file.name);
+    const response = await fetch("/api/bff/applications/documents/upload", {
+      method: "POST",
+      body: formData,
+    });
+    const json = (await response.json()) as {
+      ok: boolean;
+      data?: {
+        uploadId: string;
+        sha256Digest: string;
+        fileSizeBytes: number;
+        originalFileName: string;
+        contentType: string;
+      };
+      error?: { messageEn?: string; messageMr?: string };
+    };
+    if (!response.ok || !json.ok || !json.data) {
+      throw new Error(
+        (locale === "mr" ? json.error?.messageMr : json.error?.messageEn) ??
+          dict.portalApi.serviceUnavailableBody
+      );
+    }
+    const uploaded = json.data;
+    return {
+      documentId: docId,
+      fileName: uploaded.originalFileName,
+      sizeBytes: uploaded.fileSizeBytes,
+      fileSizeLabel: `${Math.ceil(uploaded.fileSizeBytes / 1024)} KB`,
+      mimeType: uploaded.contentType,
+      attachedAtLabel: new Date().toLocaleString(),
+      file,
+      uploadId: uploaded.uploadId,
+      sha256Digest: uploaded.sha256Digest,
+    };
   }
 
   function handleRemoveMock(docId: string) {
@@ -407,6 +482,7 @@ export function ApplicationFormShell({
           locale={locale}
           dict={dict}
           headingRef={sectionHeadingRef}
+          dataMode={dataMode}
           onChange={(nextPersonal) =>
             setFormState((prev) => ({ ...prev, personal: nextPersonal }))
           }
@@ -457,6 +533,8 @@ export function ApplicationFormShell({
           locale={locale}
           dict={dict}
           headingRef={sectionHeadingRef}
+          dataMode={dataMode}
+          onUploadDocument={handleUploadDocument}
           onAttachMock={handleAttachMock}
           onRemoveMock={handleRemoveMock}
           onChangeDeclaration={(nextVal) =>

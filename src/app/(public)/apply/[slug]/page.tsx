@@ -5,8 +5,15 @@ import { ApplicationFormShell } from "@/components/forms/ApplicationFormShell";
 import { RegistrationUnavailableNotice } from "@/components/forms/RegistrationUnavailableNotice";
 import { getPortalDataMode } from "@/lib/api/config";
 import { PortalApiError } from "@/lib/api/errors";
-import { fetchExternalCourseAvailability } from "@/lib/api/public-api";
+import {
+  fetchExternalCourseAvailability,
+  fetchExternalCourseDetail,
+} from "@/lib/api/public-api";
 import { getCourseDetailBySlug } from "@/lib/courses/course-detail";
+import {
+  isSameExternalCourse,
+  mergeExternalCourseDetail,
+} from "@/lib/api/course-mapper";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
@@ -23,7 +30,7 @@ export default async function ApplyCourseFormPage({
 }: ApplyCourseFormPageProps) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
-  const course = getCourseDetailBySlug(slug);
+  let course = getCourseDetailBySlug(slug);
 
   if (!course) {
     notFound();
@@ -41,10 +48,26 @@ export default async function ApplyCourseFormPage({
     let apiErr: PortalApiError | null = null;
 
     try {
-      const availRes = await fetchExternalCourseAvailability(slug);
+      const [courseRes, availRes] = await Promise.all([
+        fetchExternalCourseDetail(slug),
+        fetchExternalCourseAvailability(slug),
+      ]);
+      if (!course || !isSameExternalCourse(course, courseRes.data.course)) {
+        throw new PortalApiError({
+          code: "MALFORMED_API_RESPONSE",
+          messageEn: "Backend course data does not match the configured form.",
+          messageMr: "बॅकएंड अभ्यासक्रम माहिती व कॉन्फिगर केलेल्या फॉर्ममध्ये तफावत आहे.",
+        });
+      }
+      if (course) {
+        course = mergeExternalCourseDetail(course, courseRes.data);
+      }
       isOpen = availRes.data.isOpen;
     } catch (err) {
-      if (err instanceof PortalApiError && err.code === "UNKNOWN_COURSE") {
+      if (
+        err instanceof PortalApiError &&
+        (err.code === "UNKNOWN_COURSE" || err.code === "COURSE_NOT_FOUND")
+      ) {
         isNotFound = true;
       } else {
         apiFailed = true;

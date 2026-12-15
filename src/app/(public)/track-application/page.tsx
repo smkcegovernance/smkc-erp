@@ -1,5 +1,4 @@
 import ui from "@/components/common/ui.module.css";
-import { ApplicationTrackingShell } from "@/components/public/ApplicationTrackingShell";
 import { TrackingUnavailableNotice } from "@/components/public/TrackingUnavailableNotice";
 import { getPortalDataMode } from "@/lib/api/config";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
@@ -20,19 +19,10 @@ export default async function TrackApplicationPage({
   );
   const dataMode = getPortalDataMode();
 
-  const rawRef = Array.isArray(resolvedSearchParams.ref)
-    ? resolvedSearchParams.ref[0]
-    : resolvedSearchParams.ref;
-
   if (dataMode === "external-api") {
     return (
       <div className={ui.container}>
-        <ApplicationTrackingShell
-          initialDemoRef={rawRef?.trim() ?? ""}
-          locale={locale}
-          dict={dict}
-          dataMode="external-api"
-        />
+        <TrackingUnavailableNotice locale={locale} dict={dict} />
       </div>
     );
   }
@@ -48,12 +38,7 @@ export default async function TrackApplicationPage({
 
   return (
     <div className={ui.container}>
-      <ApplicationTrackingShell
-        initialDemoRef={rawRef?.trim() ?? ""}
-        locale={locale}
-        dict={dict}
-        dataMode="mock"
-      />
+      <TrackingUnavailableNotice locale={locale} dict={dict} />
     </div>
   );
 }

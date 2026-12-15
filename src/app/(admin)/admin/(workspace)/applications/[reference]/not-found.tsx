@@ -3,6 +3,7 @@ import { BackNavigation } from "@/components/common/BackNavigation";
 import { Card, CardHeader } from "@/components/common/Card";
 import { Alert, StatusBadge } from "@/components/common/Feedback";
 import { PageHeading } from "@/components/common/PageHeading";
+import { getPortalDataMode } from "@/lib/api/config";
 import { isDevelopmentFormPreviewEnabled } from "@/lib/env/preview-guard";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
@@ -11,7 +12,10 @@ export const dynamic = "force-dynamic";
 export default async function AdminApplicationNotFoundPage() {
   const { locale, dict } = await getServerLocaleContext();
 
-  if (!isDevelopmentFormPreviewEnabled()) {
+  if (
+    getPortalDataMode() !== "external-api" &&
+    !isDevelopmentFormPreviewEnabled()
+  ) {
     return <AdminPreviewUnavailable locale={locale} dict={dict} />;
   }
 

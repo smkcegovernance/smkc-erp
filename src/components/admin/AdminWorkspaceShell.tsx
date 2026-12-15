@@ -164,13 +164,7 @@ export function AdminWorkspaceShell({
     pathname.startsWith(item.href)
   );
 
-  return (
-    <AdminMockStateProvider
-      initialScrutinyRecords={initialScrutinyRecords}
-      programmes={programmes}
-      courses={courses}
-      defaultProgrammeCode={defaultProgrammeCode}
-    >
+  const workspace = (
       <div className={styles.workspaceShell} lang={locale}>
       <header className={styles.adminHeader}>
         <div className={styles.adminHeaderInner}>
@@ -216,9 +210,13 @@ export function AdminWorkspaceShell({
           <div className={styles.headerRight}>
             <span className={styles.previewPill}>
               {authenticatedProfile
-                ? locale === "mr"
-                  ? "प्रायोगिक सत्र (अधिकृत चाचणी)"
-                  : "Synthetic Auth Session"
+                ? authenticatedProfile.isSyntheticTestAccount
+                  ? locale === "mr"
+                    ? "प्रायोगिक सत्र (अधिकृत चाचणी)"
+                    : "Synthetic Auth Session"
+                  : locale === "mr"
+                    ? "अधिकृत सत्र"
+                    : "Authenticated Session"
                 : dict.adminPortal.previewModeBadge}
             </span>
 
@@ -390,6 +388,18 @@ export function AdminWorkspaceShell({
         tooltip={dict.navigationAids.goToTopTooltip}
       />
     </div>
+  );
+
+  return dataMode === "external-api" ? (
+    workspace
+  ) : (
+    <AdminMockStateProvider
+      initialScrutinyRecords={initialScrutinyRecords}
+      programmes={programmes}
+      courses={courses}
+      defaultProgrammeCode={defaultProgrammeCode}
+    >
+      {workspace}
     </AdminMockStateProvider>
   );
 }

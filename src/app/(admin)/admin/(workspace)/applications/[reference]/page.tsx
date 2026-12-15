@@ -59,7 +59,10 @@ export default async function AdminApplicationDetailPage({
           err.code === "FORBIDDEN_OPERATION"
         ) {
           redirectExpired = true;
-        } else if (err.code === "INVALID_APPLICATION_REFERENCE") {
+        } else if (
+          err.code === "INVALID_APPLICATION_REFERENCE" ||
+          err.code === "APPLICATION_NOT_FOUND"
+        ) {
           isNotFound = true;
         } else {
           apiFailed = true;

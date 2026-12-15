@@ -6,11 +6,14 @@ import { ProgrammeOverview } from "@/components/public/ProgrammeOverview";
 import { getPortalDataMode } from "@/lib/api/config";
 import { PortalApiError } from "@/lib/api/errors";
 import {
+  type ExternalCourseSummaryDto,
   fetchExternalProgrammeByCode,
   fetchExternalProgrammeCourses,
 } from "@/lib/api/public-api";
 import { getProgrammeSummaryStats } from "@/lib/courses/catalogue";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
+
+export const dynamic = "force-dynamic";
 
 interface HomePageProps {
   searchParams: Promise<{ lang?: string | string[] }>;
@@ -27,6 +30,7 @@ export default async function PublicHomePage({ searchParams }: HomePageProps) {
     let registrationOpen = false;
     let apiErr: PortalApiError | null = null;
     let failed = false;
+    let liveCourses: ExternalCourseSummaryDto[] | undefined;
 
     try {
       const [progRes, coursesRes] = await Promise.all([
@@ -43,6 +47,7 @@ export default async function PublicHomePage({ searchParams }: HomePageProps) {
         ),
       };
       registrationOpen = progRes.data.programme.registrationOpen;
+      liveCourses = coursesRes.data;
     } catch (err) {
       failed = true;
       apiErr = err instanceof PortalApiError ? err : null;
@@ -70,7 +75,11 @@ export default async function PublicHomePage({ searchParams }: HomePageProps) {
           stats={liveStats}
           registrationOpen={registrationOpen}
         />
-        <CourseCatalogue locale={locale} dict={dict} />
+        <CourseCatalogue
+          locale={locale}
+          dict={dict}
+          liveCourses={liveCourses}
+        />
       </div>
     );
   }

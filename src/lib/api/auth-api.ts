@@ -70,3 +70,17 @@ export async function logoutExternalAdmin(
     correlationId,
   });
 }
+
+export async function changeExternalAdminPassword(
+  bearerToken: string,
+  currentPassword: string,
+  newPassword: string,
+  correlationId?: string
+) {
+  return externalApiFetch<{ changed: boolean }>("/api/v1/auth/change-password", {
+    method: "POST",
+    bearerToken,
+    body: { currentPassword, newPassword },
+    correlationId,
+  });
+}

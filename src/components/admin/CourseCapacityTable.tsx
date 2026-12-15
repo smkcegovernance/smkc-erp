@@ -70,8 +70,13 @@ export function CourseCapacityTable({
     {
       key: "capacity",
       header: dict.adminPortal.courses.colCapacity,
-      render: (row) =>
-        `${numberFormatter.format(row.seatCapacity)} / ${numberFormatter.format(row.applicationLimit)}`,
+      render: (row) => {
+        const remainingSeats = Math.max(
+          0,
+          row.applicationLimit - row.receivedCount
+        );
+        return `${numberFormatter.format(remainingSeats)} / ${numberFormatter.format(row.applicationLimit)}`;
+      },
     },
     {
       key: "received",
@@ -90,11 +95,24 @@ export function CourseCapacityTable({
     {
       key: "status",
       header: dict.adminPortal.courses.colStatus,
-      render: () => (
-        <StatusBadge variant="pending">
-          {dict.catalogue.card.registrationNotOpen}
-        </StatusBadge>
-      ),
+      render: (row) => {
+        const isOpen = row.registrationStatus === "OPEN";
+        return (
+          <StatusBadge variant={isOpen ? "open" : "pending"}>
+            {isOpen
+              ? locale === "mr"
+                ? "नोंदणी सुरू"
+                : "Registration Open"
+              : row.programmeRegistrationOpen === false
+                ? locale === "mr"
+                  ? "कार्यक्रम बंद"
+                  : "Programme Closed"
+                : locale === "mr"
+                  ? "अभ्यासक्रम बंद"
+                  : "Course Closed"}
+          </StatusBadge>
+        );
+      },
     },
     {
       key: "actions",

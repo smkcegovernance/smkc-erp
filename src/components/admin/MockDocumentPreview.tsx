@@ -105,30 +105,55 @@ export function MockDocumentPreview({
 
         <div className={styles.modalBody}>
           <div className={styles.syntheticPreviewSheet}>
-            <span className={styles.previewWatermark}>{p.watermarkText}</span>
+            {item.downloadUrl && attachment ? (
+              <>
+                <iframe
+                  title={attachment.fileName}
+                  src={item.downloadUrl}
+                  style={{
+                    width: "100%",
+                    minHeight: "520px",
+                    border: 0,
+                    background: "#fff",
+                  }}
+                />
+                <a
+                  href={item.downloadUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  download={attachment.fileName}
+                >
+                  Download {attachment.fileName}
+                </a>
+              </>
+            ) : (
+              <>
+                <span className={styles.previewWatermark}>{p.watermarkText}</span>
 
-            <svg
-              width="72"
-              height="72"
-              viewBox="0 0 72 72"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect
-                x="12"
-                y="8"
-                width="48"
-                height="56"
-                rx="6"
-                fill="#ffffff"
-                stroke="#be3426"
-                strokeWidth="2.5"
-              />
-              <line x1="22" y1="24" x2="50" y2="24" stroke="#d8b62d" strokeWidth="3" />
-              <line x1="22" y1="34" x2="50" y2="34" stroke="#9aa6b2" strokeWidth="2.5" />
-              <line x1="22" y1="43" x2="42" y2="43" stroke="#9aa6b2" strokeWidth="2.5" />
-              <line x1="22" y1="52" x2="36" y2="52" stroke="#d4dadf" strokeWidth="2.5" />
-            </svg>
+                <svg
+                  width="72"
+                  height="72"
+                  viewBox="0 0 72 72"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="12"
+                    y="8"
+                    width="48"
+                    height="56"
+                    rx="6"
+                    fill="#ffffff"
+                    stroke="#be3426"
+                    strokeWidth="2.5"
+                  />
+                  <line x1="22" y1="24" x2="50" y2="24" stroke="#d8b62d" strokeWidth="3" />
+                  <line x1="22" y1="34" x2="50" y2="34" stroke="#9aa6b2" strokeWidth="2.5" />
+                  <line x1="22" y1="43" x2="42" y2="43" stroke="#9aa6b2" strokeWidth="2.5" />
+                  <line x1="22" y1="52" x2="36" y2="52" stroke="#d4dadf" strokeWidth="2.5" />
+                </svg>
+              </>
+            )}
 
             {attachment ? (
               <>
@@ -223,7 +248,9 @@ export function MockDocumentPreview({
           </div>
 
           <div className={styles.scrutinyHeaderActions}>
-            <StatusBadge variant="pending">{p.noRealFileNotice}</StatusBadge>
+            {!item.downloadUrl ? (
+              <StatusBadge variant="pending">{p.noRealFileNotice}</StatusBadge>
+            ) : null}
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               <Button variant="outline" onClick={onClose}>
                 {p.backToScrutinyButton}

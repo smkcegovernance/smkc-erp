@@ -1,12 +1,19 @@
+import "./helpers/register-backend-loader.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
 import test from "node:test";
-import { getPortalApiConfig, getPortalDataMode } from "../src/lib/api/config.ts";
-import { PortalApiError } from "../src/lib/api/errors.ts";
 import { hashPasswordArgon2id } from "../services/smkc-api-server/src/lib/security.ts";
 import { InMemoryApiRepositories } from "../services/smkc-api-server/src/repositories/memory/in-memory-repositories.ts";
 import { SmkcApiServices } from "../services/smkc-api-server/src/services/api-services.ts";
+
+const { getPortalApiConfig, getPortalDataMode } = await import(
+  "../src/lib/api/config.ts"
+);
+const { externalApiFetch } = await import("../src/lib/api/client.ts");
+const { assertSameOrigin } = await import("../src/lib/api/origin.ts");
+const { PortalApiError } = await import("../src/lib/api/errors.ts");
 
 test("Phase 4C: Portal data mode defaults to mock and parses EXTERNAL_API_BASE_URL + timeout", () => {
   assert.equal(getPortalDataMode({}), "mock");
@@ -29,10 +36,77 @@ test("Phase 4C: Portal data mode defaults to mock and parses EXTERNAL_API_BASE_U
     SMKC_PORTAL_DATA_MODE: "external-api",
     EXTERNAL_API_BASE_URL: "http://127.0.0.1:4000/",
     EXTERNAL_API_TIMEOUT_MS: "5000",
+    EXTERNAL_API_PORTAL_CLIENT_ID: "smkc-portal-1",
+    EXTERNAL_API_PORTAL_CLIENT_SECRET: "secret-abc",
   });
   assert.equal(valid.mode, "external-api");
   assert.equal(valid.externalApiBaseUrl, "http://127.0.0.1:4000");
   assert.equal(valid.timeoutMs, 5000);
+  assert.equal(valid.portalClientId, "smkc-portal-1");
+  assert.equal(valid.portalClientSecret, "secret-abc");
+});
+
+test("Phase 4C: externalApiFetch sends X-EP-Client-ID and X-EP-Client-Secret headers to apismkc-1", async () => {
+  let receivedHeaders = null;
+  const server = http.createServer((req, res) => {
+    receivedHeaders = req.headers;
+    res.setHeader("content-type", "application/json");
+    res.end(
+      JSON.stringify({
+        ok: true,
+        data: { status: "available", apiVersion: "v1", databaseHealthy: true },
+      })
+    );
+  });
+
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const addr = server.address();
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  const prevId = process.env.EXTERNAL_API_PORTAL_CLIENT_ID;
+  const prevSecret = process.env.EXTERNAL_API_PORTAL_CLIENT_SECRET;
+  process.env.EXTERNAL_API_PORTAL_CLIENT_ID = "smkc-ep-portal";
+  process.env.EXTERNAL_API_PORTAL_CLIENT_SECRET = "test-portal-secret";
+
+  try {
+    const result = await externalApiFetch("/api/v1/health", {
+      baseUrlOverride: baseUrl,
+      correlationId: "corr-apismkc-1",
+    });
+    assert.equal(result.data.apiVersion, "v1");
+    assert.equal(receivedHeaders["x-ep-client-id"], "smkc-ep-portal");
+    assert.equal(receivedHeaders["x-ep-client-secret"], "test-portal-secret");
+    assert.equal(receivedHeaders["x-correlation-id"], "corr-apismkc-1");
+  } finally {
+    if (prevId === undefined) delete process.env.EXTERNAL_API_PORTAL_CLIENT_ID;
+    else process.env.EXTERNAL_API_PORTAL_CLIENT_ID = prevId;
+    if (prevSecret === undefined) delete process.env.EXTERNAL_API_PORTAL_CLIENT_SECRET;
+    else process.env.EXTERNAL_API_PORTAL_CLIENT_SECRET = prevSecret;
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("Phase 4C: assertSameOrigin honors Vercel x-forwarded-host and blocks mismatched origins", () => {
+  const vercelReq = new Request("https://internal.vercel.local/api/bff/auth/login", {
+    method: "POST",
+    headers: {
+      origin: "https://smkc-eparticipation.vercel.app",
+      "x-forwarded-host": "smkc-eparticipation.vercel.app",
+      host: "internal.vercel.local",
+    },
+  });
+  assert.doesNotThrow(() => assertSameOrigin(vercelReq, "corr-vercel-ok"));
+
+  const crossOriginReq = new Request("https://smkc-eparticipation.vercel.app/api/bff/auth/login", {
+    method: "POST",
+    headers: {
+      origin: "https://evil.example.com",
+      "x-forwarded-host": "smkc-eparticipation.vercel.app",
+    },
+  });
+  assert.throws(() => assertSameOrigin(crossOriginReq, "corr-vercel-bad"), {
+    code: "FORBIDDEN_OPERATION",
+  });
 });
 
 test("Phase 4C: PortalApiError maps bilingual error codes and preserves correlationId", () => {

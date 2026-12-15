@@ -1,5 +1,7 @@
 import "server-only";
 import { externalApiFetch } from "./client";
+import type { ExternalAdminUserDto } from "./auth-api";
+import type { ExternalAdminRole } from "./auth-api";
 
 export type ExternalApplicationStatus =
   | "SUBMITTED"
@@ -28,6 +30,9 @@ export interface ExternalCourseReportingRowDto {
   rejectedCount: number;
   pendingScrutinyCount?: number;
   remainingSeats?: number;
+  programmeRegistrationOpen?: boolean;
+  permanentlyClosed?: boolean;
+  registrationOpen?: boolean;
 }
 
 export interface ExternalDashboardReportDto {
@@ -41,6 +46,21 @@ export interface ExternalDashboardReportDto {
   rejectedCount: number;
   pendingScrutinyCount: number;
   courses: ExternalCourseReportingRowDto[];
+}
+
+export interface ExternalPolicySettingDto {
+  key: string;
+  value: string | null;
+  isActive: boolean;
+  updatedAtIso: string;
+}
+
+export interface ExternalAdminSettingsDto {
+  programmeCode: string;
+  registrationOpen: boolean;
+  registrationStatus: string;
+  syntheticAuthEnabled: boolean;
+  policies: ExternalPolicySettingDto[];
 }
 
 export interface ExternalAdminApplicationSummaryDto {
@@ -130,7 +150,9 @@ export async function fetchExternalAdminApplications(
   correlationId?: string
 ) {
   const params = new URLSearchParams();
-  params.set("programmeCode", options?.programmeCode ?? "SMKC-WCD-SKILL-2026");
+  if (options?.programmeCode) {
+    params.set("programmeCode", options.programmeCode);
+  }
   if (options?.status) {
     params.set("status", options.status);
   }
@@ -254,6 +276,163 @@ export async function fetchExternalCourseReports(
     {
       method: "GET",
       bearerToken,
+      correlationId,
+    }
+  );
+}
+
+export async function updateExternalCourseRegistration(
+  bearerToken: string,
+  slug: string,
+  registrationOpen: boolean,
+  programmeCode = "SMKC-WCD-SKILL-2026",
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalCourseReportingRowDto>(
+    `/api/v1/admin/courses/${encodeURIComponent(slug)}/registration?programmeCode=${encodeURIComponent(programmeCode)}`,
+    {
+      method: "PUT",
+      bearerToken,
+      body: { registrationOpen },
+      correlationId,
+    }
+  );
+}
+
+export async function fetchExternalProgrammeReport(
+  bearerToken: string,
+  programmeCode = "SMKC-WCD-SKILL-2026",
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalDashboardReportDto>(
+    `/api/v1/admin/reports/programme?programmeCode=${encodeURIComponent(programmeCode)}`,
+    {
+      method: "GET",
+      bearerToken,
+      correlationId,
+    }
+  );
+}
+
+export async function fetchExternalAdminSettings(
+  bearerToken: string,
+  programmeCode = "SMKC-WCD-SKILL-2026",
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminSettingsDto>(
+    `/api/v1/admin/settings?programmeCode=${encodeURIComponent(programmeCode)}`,
+    {
+      method: "GET",
+      bearerToken,
+      correlationId,
+    }
+  );
+}
+
+export async function fetchExternalAdminUsers(
+  bearerToken: string,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminUserDto[]>("/api/v1/admin/users", {
+    method: "GET",
+    bearerToken,
+    correlationId,
+  });
+}
+
+export async function updateExternalAdminUserStatus(
+  bearerToken: string,
+  userId: number,
+  accountStatus: string,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminUserDto>(
+    `/api/v1/admin/users/${userId}/status`,
+    {
+      method: "PUT",
+      bearerToken,
+      body: { accountStatus },
+      correlationId,
+    }
+  );
+}
+
+export interface ExternalCreateAdminUserRequest {
+  username: string;
+  displayNameMr: string;
+  displayNameEn: string;
+  departmentCode?: string;
+  initialPassword: string;
+  accountStatus?: "ACTIVE" | "DISABLED" | "LOCKED_TEMP" | "PASSWORD_RESET_REQUIRED";
+  roles: ExternalAdminRole[];
+  allowedProgrammeCodes: string[];
+}
+
+export interface ExternalUpdateAdminUserRequest {
+  displayNameMr: string;
+  displayNameEn: string;
+  departmentCode?: string;
+  accountStatus?: "ACTIVE" | "DISABLED" | "LOCKED_TEMP" | "PASSWORD_RESET_REQUIRED";
+  roles: ExternalAdminRole[];
+  allowedProgrammeCodes: string[];
+}
+
+export async function createExternalAdminUser(
+  bearerToken: string,
+  payload: ExternalCreateAdminUserRequest,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminUserDto>("/api/v1/admin/users", {
+    method: "POST",
+    bearerToken,
+    body: payload,
+    correlationId,
+  });
+}
+
+export async function updateExternalAdminUser(
+  bearerToken: string,
+  userId: number,
+  payload: ExternalUpdateAdminUserRequest,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminUserDto>(`/api/v1/admin/users/${userId}`, {
+    method: "PUT",
+    bearerToken,
+    body: payload,
+    correlationId,
+  });
+}
+
+export async function resetExternalAdminUserPassword(
+  bearerToken: string,
+  userId: number,
+  newPassword: string,
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminUserDto>(
+    `/api/v1/admin/users/${userId}/reset-password`,
+    {
+      method: "POST",
+      bearerToken,
+      body: { newPassword },
+      correlationId,
+    }
+  );
+}
+
+export async function updateExternalAdminSettings(
+  bearerToken: string,
+  registrationOpen: boolean,
+  programmeCode = "SMKC-WCD-SKILL-2026",
+  correlationId?: string
+) {
+  return externalApiFetch<ExternalAdminSettingsDto>(
+    `/api/v1/admin/settings?programmeCode=${encodeURIComponent(programmeCode)}`,
+    {
+      method: "PUT",
+      bearerToken,
+      body: { registrationOpen },
       correlationId,
     }
   );

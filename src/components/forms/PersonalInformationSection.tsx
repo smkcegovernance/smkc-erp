@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import { Button } from "@/components/common/Button";
 import type { RefObject } from "react";
 import { Card } from "@/components/common/Card";
-import { Alert } from "@/components/common/Feedback";
+import { Alert, StatusBadge } from "@/components/common/Feedback";
 import {
   FormField,
   SelectInput,
@@ -26,6 +28,7 @@ interface PersonalInformationSectionProps {
   locale: SupportedLocale;
   dict: TranslationDictionary;
   headingRef: RefObject<HTMLHeadingElement | null>;
+  dataMode: "mock" | "external-api";
   onChange: (nextData: ApplicationPersonalData) => void;
 }
 
@@ -35,8 +38,121 @@ export function PersonalInformationSection({
   locale,
   dict,
   headingRef,
+  dataMode,
   onChange,
 }: PersonalInformationSectionProps) {
+  const [challengeId, setChallengeId] = useState("");
+  const [otpCode, setOtpCode] = useState("");
+  const [isOtpLoading, setIsOtpLoading] = useState(false);
+  const [otpMessage, setOtpMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+  const mobileVerified = Boolean(data.mobileVerificationChallengeId);
+
+  function resetMobileVerification() {
+    setChallengeId("");
+    setOtpCode("");
+    setOtpMessage(null);
+    onChange({
+      ...data,
+      mobileVerificationChallengeId: undefined,
+    });
+  }
+
+  async function sendOtp() {
+    setIsOtpLoading(true);
+    setOtpMessage(null);
+    try {
+      const response = await fetch("/api/bff/applications/registration-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mobileNumber: data.mobileNumber }),
+      });
+      const json = (await response.json()) as {
+        ok: boolean;
+        data?: { challengeId: string; syntheticTestOtp?: string | null };
+        error?: { messageEn?: string; messageMr?: string };
+      };
+      if (!response.ok || !json.ok || !json.data) {
+        throw new Error(
+          (locale === "mr" ? json.error?.messageMr : json.error?.messageEn) ??
+            "Unable to send OTP."
+        );
+      }
+      setChallengeId(json.data.challengeId);
+      setOtpCode("");
+      setOtpMessage({
+        type: "success",
+        text:
+          json.data.syntheticTestOtp
+            ? `Test OTP: ${json.data.syntheticTestOtp}`
+            : locale === "mr"
+              ? "OTP मोबाईलवर पाठवला आहे."
+              : "OTP has been sent to your mobile.",
+      });
+    } catch (error) {
+      setOtpMessage({
+        type: "error",
+        text: error instanceof Error ? error.message : "Unable to send OTP.",
+      });
+    } finally {
+      setIsOtpLoading(false);
+    }
+  }
+
+  async function verifyOtp() {
+    setIsOtpLoading(true);
+    setOtpMessage(null);
+    try {
+      const response = await fetch(
+        "/api/bff/applications/registration-otp/verify",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mobileNumber: data.mobileNumber,
+            challengeId,
+            otpCode,
+          }),
+        }
+      );
+      const json = (await response.json()) as {
+        ok: boolean;
+        data?: { challengeId: string; mobileVerified: boolean };
+        error?: { messageEn?: string; messageMr?: string };
+      };
+      if (
+        !response.ok ||
+        !json.ok ||
+        !json.data?.mobileVerified
+      ) {
+        throw new Error(
+          (locale === "mr" ? json.error?.messageMr : json.error?.messageEn) ??
+            "OTP verification failed."
+        );
+      }
+      onChange({
+        ...data,
+        mobileVerificationChallengeId: json.data.challengeId,
+      });
+      setOtpMessage({
+        type: "success",
+        text:
+          locale === "mr"
+            ? "मोबाईल क्रमांक पडताळला."
+            : "Mobile number verified.",
+      });
+    } catch (error) {
+      setOtpMessage({
+        type: "error",
+        text:
+          error instanceof Error ? error.message : "OTP verification failed.",
+      });
+    } finally {
+      setIsOtpLoading(false);
+    }
+  }
   const ageCheck =
     data.dateOfBirth.trim().length > 0
       ? calculateAgeFromIsoDate(data.dateOfBirth)
@@ -198,10 +314,101 @@ export function PersonalInformationSection({
             value={data.mobileNumber}
             placeholder={dict.applicationForm.personalSection.mobilePlaceholder}
             autoComplete="off"
-            onChange={(event) =>
-              onChange({ ...data, mobileNumber: event.target.value })
-            }
+            onChange={(event) => {
+              setChallengeId("");
+              setOtpCode("");
+              setOtpMessage(null);
+              onChange({
+                ...data,
+                mobileNumber: event.target.value,
+                mobileVerificationChallengeId: undefined,
+              });
+            }}
           />
+          {dataMode === "external-api" ? (
+            <div style={{ marginTop: "0.75rem" }}>
+              {!mobileVerified ? (
+                <div style={{ display: "grid", gap: "0.5rem" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.5rem",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <Button
+                      variant="outline"
+                      disabled={
+                        isOtpLoading || !/^\d{10}$/.test(data.mobileNumber)
+                      }
+                      onClick={sendOtp}
+                    >
+                      {isOtpLoading
+                        ? dict.portalApi.requestingOtpButton
+                        : dict.portalApi.requestOtpButton}
+                    </Button>
+                    {challengeId ? (
+                      <Button
+                        variant="secondary"
+                        disabled={
+                          isOtpLoading || !/^\d{6}$/.test(otpCode.trim())
+                        }
+                        onClick={verifyOtp}
+                      >
+                        {dict.portalApi.verifyAndTrackButton}
+                      </Button>
+                    ) : null}
+                  </div>
+                  {challengeId ? (
+                    <TextInput
+                      aria-label={dict.portalApi.otpCodeLabel}
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={otpCode}
+                      placeholder={dict.portalApi.otpCodePlaceholder}
+                      onChange={(event) =>
+                        setOtpCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+                      }
+                    />
+                  ) : null}
+                </div>
+              ) : (
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "0.5rem",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <StatusBadge variant="open">
+                    {locale === "mr" ? "मोबाईल पडताळला" : "Mobile verified"}
+                  </StatusBadge>
+                  <Button
+                    variant="outline"
+                    disabled={isOtpLoading}
+                    onClick={resetMobileVerification}
+                  >
+                    {locale === "mr" ? "पुन्हा पडताळा" : "Verify again"}
+                  </Button>
+                </div>
+              )}
+              {otpMessage ? (
+                <p
+                  role={otpMessage.type === "error" ? "alert" : "status"}
+                  style={{
+                    margin: "0.5rem 0 0",
+                    color:
+                      otpMessage.type === "error"
+                        ? "var(--smkc-danger, #b42318)"
+                        : "var(--smkc-success, #067647)",
+                  }}
+                >
+                  {otpMessage.text}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </FormField>
 
         <FormField

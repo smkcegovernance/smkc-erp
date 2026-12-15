@@ -15,12 +15,14 @@ interface ProgrammeMasterTableProps {
   rows: readonly ProgrammeMasterSummary[];
   locale: SupportedLocale;
   dict: TranslationDictionary;
+  dataMode?: "mock" | "external-api";
 }
 
 export function ProgrammeMasterTable({
   rows: initialRows,
   locale,
   dict,
+  dataMode = "mock",
 }: ProgrammeMasterTableProps) {
   const mockState = useOptionalAdminMockState();
   const rows = mockState ? mockState.programmeSummaries : initialRows;
@@ -86,15 +88,24 @@ export function ProgrammeMasterTable({
     },
     {
       key: "apps",
-      header: dict.adminPortal.programmes.colApplications,
+      header:
+        dataMode === "external-api"
+          ? locale === "mr"
+            ? "अर्ज"
+            : "Applications"
+          : dict.adminPortal.programmes.colApplications,
       render: (row) => numberFormatter.format(row.syntheticApplicationCount),
     },
     {
       key: "status",
       header: dict.adminPortal.programmes.colStatus,
-      render: () => (
-        <StatusBadge variant="pending">
-          {dict.catalogue.card.registrationNotOpen}
+      render: (row) => (
+        <StatusBadge variant={row.registrationStatus === "OPEN" ? "open" : "pending"}>
+          {row.registrationStatus === "OPEN"
+            ? locale === "mr"
+              ? "नोंदणी सुरू"
+              : "Registration Open"
+            : dict.catalogue.card.registrationNotOpen}
         </StatusBadge>
       ),
     },

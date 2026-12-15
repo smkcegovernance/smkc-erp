@@ -6,8 +6,15 @@ import ui from "@/components/common/ui.module.css";
 import styles from "@/components/public/HomePage.module.css";
 import { getServerLocaleContext } from "@/lib/i18n/server-locale";
 
-export default async function CourseNotFoundPage() {
-  const { locale, dict } = await getServerLocaleContext();
+interface CourseNotFoundPageProps {
+  searchParams?: Promise<{ lang?: string | string[] }>;
+}
+
+export default async function CourseNotFoundPage({
+  searchParams,
+}: CourseNotFoundPageProps = {}) {
+  const resolved = searchParams ? await searchParams : {};
+  const { locale, dict } = await getServerLocaleContext(resolved.lang);
 
   return (
     <div className={`${ui.container} ${styles.stack}`}>
