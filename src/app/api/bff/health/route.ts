@@ -82,6 +82,10 @@ export async function GET(request: Request) {
       throw new PortalApiError({
         code: "API_UNAVAILABLE",
         httpStatus: 503,
+        messageEn:
+          "Vercel could not establish an HTTPS connection to the apismkc host. Verify public DNS, port 5443, TLS certificate, and Windows firewall.",
+        messageMr:
+          "Vercel ला apismkc सर्व्हरशी HTTPS जोडणी करता आली नाही. सार्वजनिक DNS, port 5443, TLS प्रमाणपत्र आणि Windows firewall तपासा.",
         correlationId,
       });
     } finally {
