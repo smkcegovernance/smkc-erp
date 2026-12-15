@@ -32,7 +32,7 @@ Phase 4C connects the SMKC e-Participation Next.js Portal to the separate SMKC e
    - Compute the lowercase SHA-256 hex digest of the secret and set `Ep_PortalClientId` and `Ep_PortalClientSecretHash` in `apismkc-1` `Web.config`.
 3. **Configure Vercel Project Environment Variables (Server-Side — never `NEXT_PUBLIC_*`):**
    - `SMKC_PORTAL_DATA_MODE=external-api`
-   - `EXTERNAL_API_BASE_URL=https://<your-apismkc-https-origin>` (no trailing slash)
+   - `EXTERNAL_API_BASE_URL=https://smkc.gov.in:5443` (no trailing slash)
    - `EXTERNAL_API_TIMEOUT_MS=8000`
    - `EXTERNAL_API_PORTAL_CLIENT_ID=<same as Ep_PortalClientId>`
    - `EXTERNAL_API_PORTAL_CLIENT_SECRET=<plaintext secret matching Ep_PortalClientSecretHash>`

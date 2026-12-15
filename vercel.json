@@ -3,5 +3,11 @@
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "env": {
+    "SMKC_PORTAL_DATA_MODE": "external-api",
+    "EXTERNAL_API_BASE_URL": "https://smkc.gov.in:5443",
+    "EXTERNAL_API_TIMEOUT_MS": "8000",
+    "EXTERNAL_API_PORTAL_CLIENT_ID": "smkc-ep-portal"
+  }
 }

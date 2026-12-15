@@ -90,7 +90,7 @@ Configure these server-side environment variables in Vercel:
 
 ```text
 SMKC_PORTAL_DATA_MODE=external-api
-EXTERNAL_API_BASE_URL=https://<your-apismkc-api-host>
+EXTERNAL_API_BASE_URL=https://smkc.gov.in:5443
 EXTERNAL_API_TIMEOUT_MS=8000
 EXTERNAL_API_PORTAL_CLIENT_ID=<portal-client-id>
 EXTERNAL_API_PORTAL_CLIENT_SECRET=<portal-client-secret>
