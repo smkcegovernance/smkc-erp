@@ -68,6 +68,42 @@ smkc-e-participation/ (workspace root)
 
 ---
 
+## Vercel Deployment
+
+Import the repository
+[`smkcegovernance/smkc-eparticipation`](https://github.com/smkcegovernance/smkc-eparticipation)
+as a Next.js project and use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | `Next.js` |
+| Root Directory | Repository root (`.`) |
+| Build Command | `npm run build` |
+| Install Command | `npm install` |
+| Node.js Version | `20.x` or later |
+
+Do not set the Root Directory to `SMKC e-Participation` in the Vercel
+`smkc-eparticipation` repository. That folder name belongs only to the outer
+multi-project ERP repository and is not present in this deployment repository.
+
+Configure these server-side environment variables in Vercel:
+
+```text
+SMKC_PORTAL_DATA_MODE=external-api
+EXTERNAL_API_BASE_URL=https://<your-apismkc-api-host>
+EXTERNAL_API_TIMEOUT_MS=8000
+EXTERNAL_API_PORTAL_CLIENT_ID=<portal-client-id>
+EXTERNAL_API_PORTAL_CLIENT_SECRET=<portal-client-secret>
+NEXT_PUBLIC_APP_NAME=SMKC e-Participation
+NEXT_PUBLIC_DEFAULT_LOCALE=mr
+```
+
+After saving environment variables, use **Redeploy** with the latest Git
+commit. Do not reuse an earlier deployment containing an incorrect framework
+or output configuration.
+
+---
+
 ## Documentation Index
 
 All detailed documentation is maintained under [`docs/`](docs/):
