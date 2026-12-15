@@ -49,21 +49,45 @@ export async function GET(request: Request) {
         correlationId,
       });
     }
-    const credentialProbe = await fetch(
-      `${apiConfig.externalApiBaseUrl}/api/v1/applications/track/challenge`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-EP-Client-ID": apiConfig.portalClientId,
-          "X-EP-Client-Secret": apiConfig.portalClientSecret,
-          "X-Correlation-ID": correlationId,
-        },
-        body: JSON.stringify({ applicationNumber: "HEALTH-PROBE" }),
-        cache: "no-store",
-        signal: AbortSignal.timeout(apiConfig.timeoutMs),
-      }
+    const credentialController = new AbortController();
+    const credentialTimer = setTimeout(
+      () => credentialController.abort(),
+      apiConfig.timeoutMs
     );
+    let credentialProbe: Response;
+    try {
+      credentialProbe = await fetch(
+        `${apiConfig.externalApiBaseUrl}/api/v1/applications/track/challenge`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-EP-Client-ID": apiConfig.portalClientId,
+            "X-EP-Client-Secret": apiConfig.portalClientSecret,
+            "X-Correlation-ID": correlationId,
+          },
+          body: JSON.stringify({ applicationNumber: "HEALTH-PROBE" }),
+          cache: "no-store",
+          signal: credentialController.signal,
+        }
+      );
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") {
+        throw new PortalApiError({
+          code: "API_TIMEOUT",
+          httpStatus: 504,
+          correlationId,
+        });
+      }
+      throw new PortalApiError({
+        code: "API_UNAVAILABLE",
+        httpStatus: 503,
+        correlationId,
+      });
+    } finally {
+      clearTimeout(credentialTimer);
+    }
+
     if (credentialProbe.status === 401) {
       throw new PortalApiError({
         code: "PORTAL_UNAUTHORIZED",
