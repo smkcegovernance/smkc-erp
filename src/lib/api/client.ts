@@ -110,6 +110,23 @@ export async function externalApiFetch<T>(
         correlationId,
       });
     }
+    const transportError =
+      err instanceof Error
+        ? (err as Error & { cause?: { code?: string; errno?: string } }).cause
+        : undefined;
+    const transportCode =
+      transportError?.code ??
+      transportError?.errno ??
+      (err instanceof Error ? err.name : undefined);
+    if (transportCode) {
+      throw new PortalApiError({
+        code: "API_UNAVAILABLE",
+        httpStatus: 503,
+        messageEn: `Vercel could not connect to the apismkc host. Transport error: ${transportCode}.`,
+        messageMr: `Vercel ला apismkc सर्व्हरशी जोडणी करता आली नाही. Transport त्रुटी: ${transportCode}.`,
+        correlationId,
+      });
+    }
     throw new PortalApiError({
       code: "API_UNAVAILABLE",
       correlationId,
