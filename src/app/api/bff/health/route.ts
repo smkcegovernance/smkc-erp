@@ -35,6 +35,46 @@ export async function GET(request: Request) {
         correlationId,
       });
     }
+    if (
+      !apiConfig.portalClientId ||
+      !apiConfig.portalClientSecret
+    ) {
+      throw new PortalApiError({
+        code: "API_UNAVAILABLE",
+        httpStatus: 503,
+        messageEn:
+          "EXTERNAL_API_PORTAL_CLIENT_ID or EXTERNAL_API_PORTAL_CLIENT_SECRET is missing in Vercel.",
+        messageMr:
+          "Vercel मध्ये EXTERNAL_API_PORTAL_CLIENT_ID किंवा EXTERNAL_API_PORTAL_CLIENT_SECRET उपलब्ध नाही.",
+        correlationId,
+      });
+    }
+    const credentialProbe = await fetch(
+      `${apiConfig.externalApiBaseUrl}/api/v1/applications/track/challenge`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-EP-Client-ID": apiConfig.portalClientId,
+          "X-EP-Client-Secret": apiConfig.portalClientSecret,
+          "X-Correlation-ID": correlationId,
+        },
+        body: JSON.stringify({ applicationNumber: "HEALTH-PROBE" }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(apiConfig.timeoutMs),
+      }
+    );
+    if (credentialProbe.status === 401) {
+      throw new PortalApiError({
+        code: "PORTAL_UNAUTHORIZED",
+        httpStatus: 503,
+        messageEn:
+          "Vercel portal credentials do not match apismkc Web.config Ep_PortalClientSecretHash.",
+        messageMr:
+          "Vercel ची पोर्टल माहिती apismkc Web.config मधील Ep_PortalClientSecretHash शी जुळत नाही.",
+        correlationId,
+      });
+    }
     const result = await fetchExternalHealth(correlationId);
     return bffJsonSuccess(result.data, result.correlationId);
   } catch (err) {
