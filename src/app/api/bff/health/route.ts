@@ -79,13 +79,20 @@ export async function GET(request: Request) {
           correlationId,
         });
       }
+      const cause = err instanceof Error
+        ? (err as Error & { cause?: { code?: string; errno?: string } }).cause
+        : undefined;
+      const transportCode =
+        cause?.code ??
+        cause?.errno ??
+        (err instanceof Error ? err.name : "UNKNOWN_TRANSPORT_ERROR");
       throw new PortalApiError({
         code: "API_UNAVAILABLE",
         httpStatus: 503,
         messageEn:
-          "Vercel could not establish an HTTPS connection to the apismkc host. Verify public DNS, port 5443, TLS certificate, and Windows firewall.",
+          `Vercel could not establish an HTTPS connection to the apismkc host. Transport error: ${transportCode}. Verify DNS, port 5443, TLS certificate, and Windows firewall.`,
         messageMr:
-          "Vercel ला apismkc सर्व्हरशी HTTPS जोडणी करता आली नाही. सार्वजनिक DNS, port 5443, TLS प्रमाणपत्र आणि Windows firewall तपासा.",
+          `Vercel ला apismkc सर्व्हरशी HTTPS जोडणी करता आली नाही. Transport त्रुटी: ${transportCode}. सार्वजनिक DNS, port 5443, TLS प्रमाणपत्र आणि Windows firewall तपासा.`,
         correlationId,
       });
     } finally {
