@@ -100,7 +100,18 @@ export default function FinalBudgetRevisionPage() {
 
     try {
       const res = await fetch(`/api/accounts/budget-book/primary/${encodeURIComponent(value)}`)
-      const json = await res.json()
+      const responseText = await res.text()
+      let json: { success?: boolean; message?: string; data?: BudgetEntry } | null = null
+      try {
+        json = responseText ? JSON.parse(responseText) : null
+      } catch {
+        json = null
+      }
+
+      if (res.status === 404) {
+        setSearchError('ही प्राथमिक किंवा अंतिम बुक एंट्री नोंद सापडली नाही.')
+        return
+      }
       if (!res.ok || !json?.success) {
         setSearchError(json?.message ?? 'नोंद सापडली नाही.')
         return
@@ -259,7 +270,7 @@ export default function FinalBudgetRevisionPage() {
 
             <div style={{ padding: '18px 22px' }}>
               <label style={{ display: 'block', marginBottom: 6, fontSize: '0.82rem', fontWeight: 600, color: '#3d4f60' }}>
-                Primary Book Entry No. <span style={{ color: '#c0392b' }}>*</span>
+                Primary / Final Book Entry No. <span style={{ color: '#c0392b' }}>*</span>
               </label>
               <div style={{ display: 'flex', gap: 10 }}>
                 <input
@@ -268,7 +279,7 @@ export default function FinalBudgetRevisionPage() {
                   onChange={e => { setBookEntryNo(e.target.value); setSearchError('') }}
                   onKeyDown={e => e.key === 'Enter' && doSearch()}
                   min={1}
-                  placeholder="Enter Book Entry No"
+                  placeholder="Enter Primary or Final Book Entry No"
                   style={{ width: '100%', padding: '9px 12px', borderRadius: 8, border: '1.5px solid #d5e1ea', fontSize: '0.92rem', color: '#18324a', outline: 'none', background: '#fff' }}
                 />
                 <button
