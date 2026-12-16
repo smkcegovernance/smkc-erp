@@ -4,3 +4,6 @@
 [submodule "duplicate-voter-verification"]
 	path = duplicate-voter-verification
 	url = git@github.com:smkcegovernance/duplicate-voter-verification.git
+[submodule "SMKC e-Participation"]
+	path = SMKC e-Participation
+	url = https://github.com/smkcegovernance/smkc-eparticipation.git
